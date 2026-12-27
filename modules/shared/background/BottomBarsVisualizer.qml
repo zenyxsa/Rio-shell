@@ -40,6 +40,9 @@ PanelWindow {
     visible: root.wanted
     color: "transparent"
     exclusiveZone: 0
+    // Ignore panel/chassis reservation zones so this overlay always spans the
+    // full output width (0..screenWidth) and stays centered on the Dock.
+    exclusionMode: ExclusionMode.Ignore
     WlrLayershell.layer: WlrLayer.Bottom
     WlrLayershell.namespace: "rio:bottom-bars"
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
@@ -52,35 +55,32 @@ PanelWindow {
     }
     implicitHeight: 220
 
-    readonly property int groupCount: root.isLedMode ? 24 : 32
-    readonly property int barCount: root.groupCount * 2
     readonly property int ledSegments: 12
-    readonly property int dockClearHalf: 280
+    readonly property int dockClearHalf: 250
     readonly property int sidePad: 24
-    readonly property int barGap: root.isLedMode ? 6 : 4
-    readonly property int groupAvailableW: Math.max(100, Math.floor(root.width / 2 - root.dockClearHalf - root.sidePad))
-    readonly property int barW: Math.max(5, Math.floor((root.groupAvailableW - (root.groupCount - 1) * root.barGap) / root.groupCount))
-    readonly property int groupW: root.groupCount * root.barW + (root.groupCount - 1) * root.barGap
-    readonly property int stripH: Math.max(40, root.height - 20)
 
     CavaProcess {
         id: cava
         active: root.wanted && root.visible
+        sampleCount: 64
     }
 
-    function levelAt(index: int): real {
+    function levelAt(index: int, count: int): real {
         const pts = cava.points ?? []
-        if (pts.length === 0) return 0
+        if (pts.length === 0 || count <= 0) return 0
         const ceiling = Math.max(1, cava.normalizationCeiling ?? 1)
-        const src = Math.floor(index * pts.length / Math.max(1, root.barCount))
-        const raw = Math.min(1, (pts[Math.min(pts.length - 1, Math.max(0, src))] ?? 0) / ceiling)
-        return Math.min(1, Math.pow(raw, 0.72) * 1.45)
+        const span = cava.mirrored ? Math.max(1, Math.floor(pts.length / 2)) : pts.length
+        const t = (index + 0.5) / count
+        const src = Math.min(span - 1, Math.max(0, Math.floor(t * span)))
+        const raw = Math.min(1, (pts[src] ?? 0) / ceiling)
+        // Slight lift on quiet bins so inner columns near the Dock stay active.
+        return Math.min(1, Math.pow(raw, 0.68) * 1.55)
     }
 
     // Separate Components loaded exclusively via Loader so switching between
     // "Bottom Bars" and "LED Blocks" cleanly tears down the previous mode
     // before constructing the new one — preventing delegate teardown races,
-    // mid-flight animation overlap, and stale Row layout offsets.
+    // mid-flight animation overlap, and stale layout offsets.
     Component {
         id: barsModeComponent
 
@@ -94,12 +94,13 @@ PanelWindow {
             readonly property int colW: Math.max(5, Math.floor((barsScene.availW - (barsScene.count - 1) * barsScene.gap) / barsScene.count))
             readonly property int grpW: barsScene.count * barsScene.colW + (barsScene.count - 1) * barsScene.gap
             readonly property int grpH: Math.max(40, barsScene.height - 20)
+            readonly property int centerX: Math.round(barsScene.width / 2)
 
             Item {
                 id: leftBars
                 width: barsScene.grpW
                 height: barsScene.grpH
-                x: Math.floor(barsScene.width / 2) - root.dockClearHalf - barsScene.grpW
+                x: barsScene.centerX - root.dockClearHalf - barsScene.grpW
                 y: barsScene.height - 16 - barsScene.grpH
 
                 Repeater {
@@ -107,7 +108,7 @@ PanelWindow {
                     Item {
                         id: leftBarSlot
                         required property int index
-                        readonly property real lvl: root.levelAt(index)
+                        readonly property real lvl: root.levelAt(index, barsScene.count)
                         x: index * (barsScene.colW + barsScene.gap)
                         y: 0
                         width: barsScene.colW
@@ -115,14 +116,14 @@ PanelWindow {
 
                         Rectangle {
                             width: leftBarSlot.width
-                            height: Math.max(3, Math.round(leftBarSlot.lvl * leftBarSlot.height))
+                            height: Math.max(4, Math.round(leftBarSlot.lvl * leftBarSlot.height))
                             y: leftBarSlot.height - height
                             radius: Math.floor(width / 2)
                             gradient: Gradient {
                                 GradientStop { position: 0.0; color: FamilyStyle.secondaryAccent }
                                 GradientStop { position: 1.0; color: FamilyStyle.accent }
                             }
-                            opacity: leftBarSlot.lvl > 0.03 ? (0.45 + 0.55 * leftBarSlot.lvl) : 0.16
+                            opacity: leftBarSlot.lvl > 0.03 ? (0.48 + 0.52 * leftBarSlot.lvl) : 0.22
                             Behavior on height { NumberAnimation { duration: 75; easing.type: Easing.OutCubic } }
                         }
                     }
@@ -133,7 +134,7 @@ PanelWindow {
                 id: rightBars
                 width: barsScene.grpW
                 height: barsScene.grpH
-                x: Math.ceil(barsScene.width / 2) + root.dockClearHalf
+                x: barsScene.centerX + root.dockClearHalf
                 y: barsScene.height - 16 - barsScene.grpH
 
                 Repeater {
@@ -141,7 +142,7 @@ PanelWindow {
                     Item {
                         id: rightBarSlot
                         required property int index
-                        readonly property real lvl: root.levelAt(barsScene.count - 1 - index)
+                        readonly property real lvl: root.levelAt(barsScene.count - 1 - index, barsScene.count)
                         x: index * (barsScene.colW + barsScene.gap)
                         y: 0
                         width: barsScene.colW
@@ -149,14 +150,14 @@ PanelWindow {
 
                         Rectangle {
                             width: rightBarSlot.width
-                            height: Math.max(3, Math.round(rightBarSlot.lvl * rightBarSlot.height))
+                            height: Math.max(4, Math.round(rightBarSlot.lvl * rightBarSlot.height))
                             y: rightBarSlot.height - height
                             radius: Math.floor(width / 2)
                             gradient: Gradient {
                                 GradientStop { position: 0.0; color: FamilyStyle.secondaryAccent }
                                 GradientStop { position: 1.0; color: FamilyStyle.accent }
                             }
-                            opacity: rightBarSlot.lvl > 0.03 ? (0.45 + 0.55 * rightBarSlot.lvl) : 0.16
+                            opacity: rightBarSlot.lvl > 0.03 ? (0.48 + 0.52 * rightBarSlot.lvl) : 0.22
                             Behavior on height { NumberAnimation { duration: 75; easing.type: Easing.OutCubic } }
                         }
                     }
@@ -180,12 +181,13 @@ PanelWindow {
             readonly property int grpW: ledScene.count * ledScene.colW + (ledScene.count - 1) * ledScene.gap
             readonly property int grpH: Math.max(40, ledScene.height - 20)
             readonly property int segH: Math.max(4, Math.floor((ledScene.grpH - (root.ledSegments - 1) * ledScene.segGap) / root.ledSegments))
+            readonly property int centerX: Math.round(ledScene.width / 2)
 
             Item {
                 id: leftLeds
                 width: ledScene.grpW
                 height: ledScene.grpH
-                x: Math.floor(ledScene.width / 2) - root.dockClearHalf - ledScene.grpW
+                x: ledScene.centerX - root.dockClearHalf - ledScene.grpW
                 y: ledScene.height - 16 - ledScene.grpH
 
                 Repeater {
@@ -193,7 +195,7 @@ PanelWindow {
                     Item {
                         id: leftLedCol
                         required property int index
-                        readonly property real lvl: root.levelAt(index)
+                        readonly property real lvl: root.levelAt(index, ledScene.count)
                         x: index * (ledScene.colW + ledScene.gap)
                         y: 0
                         width: ledScene.colW
@@ -211,7 +213,7 @@ PanelWindow {
                                 y: leftLedCol.height - (index + 1) * ledScene.segH - index * ledScene.segGap
                                 radius: 3
                                 color: ratio > 0.65 ? FamilyStyle.secondaryAccent : FamilyStyle.accent
-                                opacity: lit ? (0.68 + 0.32 * ratio) : 0.09
+                                opacity: lit ? (0.68 + 0.32 * ratio) : 0.12
                                 Behavior on opacity { NumberAnimation { duration: 65 } }
                             }
                         }
@@ -223,7 +225,7 @@ PanelWindow {
                 id: rightLeds
                 width: ledScene.grpW
                 height: ledScene.grpH
-                x: Math.ceil(ledScene.width / 2) + root.dockClearHalf
+                x: ledScene.centerX + root.dockClearHalf
                 y: ledScene.height - 16 - ledScene.grpH
 
                 Repeater {
@@ -231,7 +233,7 @@ PanelWindow {
                     Item {
                         id: rightLedCol
                         required property int index
-                        readonly property real lvl: root.levelAt(ledScene.count - 1 - index)
+                        readonly property real lvl: root.levelAt(ledScene.count - 1 - index, ledScene.count)
                         x: index * (ledScene.colW + ledScene.gap)
                         y: 0
                         width: ledScene.colW
@@ -249,7 +251,7 @@ PanelWindow {
                                 y: rightLedCol.height - (index + 1) * ledScene.segH - index * ledScene.segGap
                                 radius: 3
                                 color: ratio > 0.65 ? FamilyStyle.secondaryAccent : FamilyStyle.accent
-                                opacity: lit ? (0.68 + 0.32 * ratio) : 0.09
+                                opacity: lit ? (0.68 + 0.32 * ratio) : 0.12
                                 Behavior on opacity { NumberAnimation { duration: 65 } }
                             }
                         }
