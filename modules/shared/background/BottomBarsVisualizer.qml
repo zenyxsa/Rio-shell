@@ -56,7 +56,7 @@ PanelWindow {
     implicitHeight: 220
 
     readonly property int ledSegments: 12
-    readonly property int dockClearHalf: 250
+    readonly property int dockClearHalf: 190
     readonly property int sidePad: 24
 
     CavaProcess {
