@@ -1,9 +1,157 @@
 #!/usr/bin/env bash
-# Rio Shell CLI wrapper — delegates to the installed launcher binary.
+# Rio Shell CLI — independent updater & launcher for github.com/zenyxsa/Rio-shell.
 set -euo pipefail
 
+RIO_REPO_URL="https://github.com/zenyxsa/Rio-shell"
+RIO_BRANCH="main"
+RIO_CHANNEL="stable"
+RUNTIME_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/inir"
+CACHE_FILE="${XDG_CACHE_HOME:-$HOME/.cache}/inir/version-cache.json"
+
+_rio_find_repo() {
+    local cand
+    for cand in \
+        "${RIO_REPO_ROOT:-}" \
+        "${INIR_REPO_ROOT:-}" \
+        "$HOME/Projects/Rio-shell" \
+        "$HOME/Projects/iNiR" \
+        "$HOME/Rio-shell" \
+        "$RUNTIME_DIR"; do
+        if [[ -n "$cand" && -d "$cand/.git" ]]; then
+            printf '%s\n' "$cand"
+            return 0
+        fi
+    done
+    return 1
+}
+
+_rio_sync_runtime() {
+    local repo="$1"
+    local target="$RUNTIME_DIR"
+    mkdir -p "$target"
+    local item
+    for item in shell.qml VERSION modules services scripts sdata assets defaults; do
+        if [[ -e "$repo/$item" ]]; then
+            rm -rf "${target:?}/$item"
+            cp -a "$repo/$item" "$target/$item"
+        fi
+    done
+    if [[ -f "$repo/scripts/rio" ]]; then
+        install -Dm755 "$repo/scripts/rio" "$HOME/.local/bin/rio"
+    fi
+}
+
+_rio_update() {
+    local check_only=0 force_sync=0
+    local arg
+    for arg in "$@"; do
+        case "$arg" in
+            --check|-c) check_only=1 ;;
+            --sync|-s) force_sync=1 ;;
+            --help|-h)
+                cat <<'EOF'
+Usage: rio update [--check] [--sync]
+
+Update Rio Shell directly from https://github.com/zenyxsa/Rio-shell (stable).
+  --check, -c   Check for updates without pulling or restarting
+  --sync,  -s   Re-sync runtime files and restart Rio Shell even if up to date
+EOF
+                return 0
+                ;;
+        esac
+    done
+
+    local repo
+    if ! repo="$(_rio_find_repo)"; then
+        printf '\033[1;31m✗\033[0m Could not locate your Rio Shell git checkout.\n' >&2
+        printf '  Set RIO_REPO_ROOT=/path/to/Rio-shell or clone %s\n' "$RIO_REPO_URL" >&2
+        return 1
+    fi
+
+    local ver="unknown"
+    [[ -f "$repo/VERSION" ]] && ver="$(tr -d '[:space:]' < "$repo/VERSION")"
+
+    printf '\n\033[1;35mrio update\033[0m   \033[1mRio Shell %s\033[0m · %s · zenyxsa/Rio-shell\n\n' "$ver" "$RIO_CHANNEL"
+    printf '  \033[36m→\033[0m Checking \033[1m%s\033[0m (%s)...\n' "$RIO_REPO_URL" "$RIO_BRANCH"
+    printf '  \033[36m→\033[0m Repo: %s\n' "$repo"
+
+    local origin_url
+    origin_url="$(git -C "$repo" remote get-url origin 2>/dev/null || true)"
+    if [[ "$origin_url" != *"zenyxsa/Rio-shell"* ]]; then
+        printf '  \033[33m!\033[0m Switching origin remote to %s.git\n' "$RIO_REPO_URL"
+        if [[ -n "$origin_url" ]]; then
+            git -C "$repo" remote set-url origin "${RIO_REPO_URL}.git"
+        else
+            git -C "$repo" remote add origin "${RIO_REPO_URL}.git"
+        fi
+    fi
+
+    if ! git -C "$repo" fetch --quiet origin "$RIO_BRANCH"; then
+        printf '\n  \033[1;31m✗\033[0m Could not fetch from %s. Check your internet connection.\n' "$RIO_REPO_URL" >&2
+        return 1
+    fi
+
+    local local_sha remote_sha
+    local_sha="$(git -C "$repo" rev-parse --short HEAD)"
+    remote_sha="$(git -C "$repo" rev-parse --short "origin/$RIO_BRANCH")"
+
+    if [[ "$local_sha" == "$remote_sha" ]]; then
+        printf '  \033[1;32m✓\033[0m Rio Shell is up to date (\033[1m%s\033[0m).\n' "$local_sha"
+        if ((force_sync)); then
+            printf '  \033[36m→\033[0m Re-syncing runtime files...\n'
+            _rio_sync_runtime "$repo"
+            rm -f "$CACHE_FILE"
+            if systemctl --user is-enabled inir.service >/dev/null 2>&1 || systemctl --user is-active inir.service >/dev/null 2>&1; then
+                systemctl --user restart inir.service
+                printf '  \033[1;32m✓\033[0m Rio Shell restarted.\n'
+            fi
+        fi
+        printf '\n'
+        return 0
+    fi
+
+    local ahead behind
+    read -r ahead behind <<<"$(git -C "$repo" rev-list --left-right --count "HEAD...origin/$RIO_BRANCH")"
+    printf '  \033[1;35m•\033[0m New update available: \033[2m%s\033[0m → \033[1m%s\033[0m (%s commit(s))\n' "$local_sha" "$remote_sha" "$behind"
+    git -C "$repo" log --oneline "HEAD..origin/$RIO_BRANCH" | head -n 8 | sed 's/^/      /'
+
+    if ((check_only)); then
+        printf '\n  Run \033[1mrio update\033[0m to install.\n\n'
+        return 0
+    fi
+
+    if [[ -n "$(git -C "$repo" status --porcelain)" ]]; then
+        printf '\n  \033[1;31m✗\033[0m Uncommitted local changes detected in %s.\n' "$repo" >&2
+        printf '    Commit or stash them first, then run \033[1mrio update\033[0m again.\n\n' >&2
+        return 1
+    fi
+
+    if ((ahead > 0)); then
+        local backup="backup/rio-pre-update-$(date +%Y%m%d-%H%M%S)"
+        git -C "$repo" branch -f "$backup" HEAD
+        printf '  \033[36m→\033[0m Saved local commits to \033[1m%s\033[0m and aligning to zenyxsa/Rio-shell...\n' "$backup"
+        git -C "$repo" reset --hard "origin/$RIO_BRANCH"
+    else
+        printf '  \033[36m→\033[0m Pulling updates from zenyxsa/Rio-shell...\n'
+        git -C "$repo" pull --ff-only origin "$RIO_BRANCH"
+    fi
+
+    printf '  \033[36m→\033[0m Syncing Rio Shell files to %s...\n' "$RUNTIME_DIR"
+    _rio_sync_runtime "$repo"
+    rm -f "$CACHE_FILE"
+
+    if systemctl --user is-enabled inir.service >/dev/null 2>&1 || systemctl --user is-active inir.service >/dev/null 2>&1; then
+        printf '  \033[36m→\033[0m Restarting Rio Shell...\n'
+        systemctl --user restart inir.service
+    fi
+
+    printf '\n  \033[1;32m✓\033[0m Rio Shell updated to \033[1m%s\033[0m (stable · zenyxsa/Rio-shell).\n\n' "$remote_sha"
+}
+
 if [[ "${1:-}" == "update" ]]; then
-    printf '\n\033[1;35mRio Shell\033[0m · updating from https://github.com/zenyxsa/Rio-shell\n'
+    shift
+    _rio_update "$@"
+    exit $?
 fi
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
