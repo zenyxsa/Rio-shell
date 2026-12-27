@@ -87,7 +87,7 @@ PanelWindow {
             id: barsScene
             anchors.fill: parent
 
-            readonly property int count: 32
+            readonly property int count: 33
             readonly property int gap: 5
             readonly property int availW: Math.max(100, Math.floor(barsScene.width / 2 - root.dockClearHalf - root.sidePad))
             readonly property int colW: Math.max(5, Math.floor((barsScene.availW - (barsScene.count - 1) * barsScene.gap) / barsScene.count))
@@ -170,7 +170,7 @@ PanelWindow {
             id: ledScene
             anchors.fill: parent
 
-            readonly property int count: 24
+            readonly property int count: 25
             readonly property int gap: 7
             readonly property int segGap: 5
             readonly property int availW: Math.max(100, Math.floor(ledScene.width / 2 - root.dockClearHalf - root.sidePad))
