@@ -140,7 +140,7 @@ case "${SKIP_QUICKSHELL}" in
 
     # The base carries no family: the binary brings them from the hub (sdata/lib/hub-plugins.sh)
     if ! require_inir_cli_binary; then
-      log_error "Could not install the inir command iNiR runs on (the reason is just above); run ./setup install again once it is solved"
+      log_error "Could not install the launcher command Rio Shell runs on (the reason is just above); run ./setup install again once it is solved"
       return 1
     fi
     # shellcheck disable=SC2086
@@ -282,7 +282,7 @@ if compositor_umbriel_wanted && { [[ "${INSTALL_COMPOSITOR:-niri}" != niri || "$
       replaced) log_success "Umbriel config replaced; the old one is in $COMPOSITOR_CONFIG_BACKUP" ;;
       updated) log_success "Umbriel config refreshed" ;;
       current) log_success "Umbriel config current" ;;
-      foreign) log_warning "Your own ~/.config/umbriel is kept; iNiR's is in defaults/umbriel" ;;
+      foreign) log_warning "Your own ~/.config/umbriel is kept; Rio Shell's is in defaults/umbriel" ;;
     esac
     [[ -n "$COMPOSITOR_CONFIG_KEPT" ]] && log_success "Kept your Umbriel edits: $COMPOSITOR_CONFIG_KEPT"
     [[ "$COMPOSITOR_CONFIG_RESULT" != foreign ]] && compositor_sync_umbriel_from_niri "${XDG_CONFIG_HOME}/umbriel" >/dev/null 2>&1 || true
@@ -301,7 +301,7 @@ if [[ "${INSTALL_COMPOSITOR:-}" == hyprland || "$(compositor_choice)" == hyprlan
   fi
   compositor_install_hyprland_config "defaults/hyprland" "${XDG_CONFIG_HOME}/hypr" || return 1
   if [[ "$COMPOSITOR_CONFIG_RESULT" == foreign ]]; then
-    log_warning "Your own Hyprland config is kept; use 'inir compositor add hyprland' to opt into iNiR's configuration."
+    log_warning "Your own Hyprland config is kept; use 'rio compositor add hyprland' to opt into Rio Shell's configuration."
   else
     compositor_enable_hyprland || return 1
     log_success "Hyprland configuration ready ($COMPOSITOR_CONFIG_RESULT)"
@@ -321,7 +321,7 @@ if [[ "${INSTALL_COMPOSITOR:-}" == jay || "$(compositor_choice)" == jay ]]; then
   case "$COMPOSITOR_CONFIG_RESULT" in
     installed) log_success "Jay config installed (defaults)" ;;
     current) log_success "Jay config current" ;;
-    foreign) log_warning "Your Jay configuration is kept; see defaults/jay/config.toml for iNiR's startup and shortcuts" ;;
+    foreign) log_warning "Your Jay configuration is kept; see defaults/jay/config.toml for Rio Shell's startup and shortcuts" ;;
   esac
 fi
 
@@ -329,7 +329,7 @@ fi
 source "$REPO_ROOT/sdata/lib/functions.sh" 2>/dev/null || true
 local _selected_supervisor
 if ! _selected_supervisor="$(reconcile_inir_supervisor)"; then
-  log_error "Could not configure the iNiR supervisor; see why with: ./setup doctor"
+  log_error "Could not configure the Rio Shell supervisor; see why with: ./setup doctor"
   return 1
 fi
 log_success "Startup: selected ${_selected_supervisor} supervisor"
@@ -349,7 +349,7 @@ if command -v sddm &>/dev/null && ! is_packaged_setup; then
     log_info "Skipping ii-pixel-sddm setup"
   elif [[ "${INSTALL_FIRSTRUN}" == true ]]; then
     if [[ "${ask}" == "true" && -z "${INIR_INSTALL_SDDM_THEME:-}" ]]; then
-      tui_info "Recommended: install ii-pixel-sddm login theme (matches iNiR lockscreen)."
+      tui_info "Recommended: install the SDDM login theme (matches Rio Shell lockscreen)."
       if tui_confirm "Install ii-pixel-sddm now?" "yes"; then
         extras_install_sddm_theme "yes" no
       else
@@ -420,13 +420,13 @@ fi
 # Optional extra wallpapers (fresh install interactive only)
 INIR_WALLS_DEFAULT_OVERRIDE=""
 if [[ "${INSTALL_FIRSTRUN}" == true && ( "${INIR_INSTALL_WALLS:-}" == yes || ( "${ask}" == "true" && -z "${INIR_INSTALL_WALLS:-}" ) ) ]]; then
-  if [[ "${INIR_INSTALL_WALLS:-}" == yes ]] || tui_confirm "Download and install iNiR-Walls wallpapers?" "no"; then
+  if [[ "${INIR_INSTALL_WALLS:-}" == yes ]] || tui_confirm "Download and install optional wallpapers?" "no"; then
     EXTRAS_INIR_WALLS_FIRST_IMAGE=""
     extras_install_inir_walls
     INIR_WALLS_FIRST="${EXTRAS_INIR_WALLS_FIRST_IMAGE}"
-    if [[ -n "$INIR_WALLS_FIRST" ]] && { [[ "${INIR_INSTALL_WALLS:-}" == yes ]] || tui_confirm "Replace iNiR default wallpaper selection with an iNiR-Walls wallpaper?" "yes"; }; then
+    if [[ -n "$INIR_WALLS_FIRST" ]] && { [[ "${INIR_INSTALL_WALLS:-}" == yes ]] || tui_confirm "Replace default wallpaper selection with one from the wallpaper pack?" "yes"; }; then
       INIR_WALLS_DEFAULT_OVERRIDE="$INIR_WALLS_FIRST"
-      log_success "Default wallpaper source switched to iNiR-Walls"
+      log_success "Default wallpaper source switched to wallpaper pack"
     fi
   fi
 fi
@@ -632,9 +632,9 @@ fi
 # In quiet mode, just print a simple status line
 if ${quiet:-false}; then
   if [[ "${IS_UPDATE}" == "true" ]]; then
-    echo "iNiR: update complete"
+    echo "Rio Shell: update complete"
   else
-    echo "iNiR: install complete"
+    echo "Rio Shell: install complete"
   fi
 else
   echo ""
