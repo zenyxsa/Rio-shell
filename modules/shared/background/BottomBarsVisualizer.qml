@@ -87,10 +87,12 @@ PanelWindow {
             id: barsScene
             anchors.fill: parent
 
-            readonly property int count: 33
+            readonly property int count: 34
             readonly property int gap: 5
             readonly property int availW: Math.max(100, Math.floor(barsScene.width / 2 - root.dockClearHalf - root.sidePad))
-            readonly property int colW: Math.max(5, Math.floor((barsScene.availW - (barsScene.count - 1) * barsScene.gap) / barsScene.count))
+            // Compute bar width from the original 33-column fit so adding one
+            // column extends only toward the Dock without moving the outer edges.
+            readonly property int colW: Math.max(5, Math.floor((barsScene.availW - 32 * barsScene.gap) / 33))
             readonly property int grpW: barsScene.count * barsScene.colW + (barsScene.count - 1) * barsScene.gap
             readonly property int grpH: Math.max(40, barsScene.height - root.bottomPad - 6)
             readonly property int centerX: Math.round(barsScene.width / 2)
