@@ -16,7 +16,8 @@ _hub_native() {
 hub_plugins_needed() {
     local list
     list="$(_hub_native needed "$1" "$2")" || return
-    printf '%s\n' "$list" | grep -vxE 'ii|waffle|nihil' || true
+    # Rio Shell only ships the iris family; exclude unrelated upstream families.
+    printf '%s\n' "$list" | grep -vxE 'ii|waffle|nihil|ansi' || true
 }
 
 # Carry the exact checked candidate set across the base sync. An older CLI that cannot
