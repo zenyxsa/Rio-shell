@@ -46,6 +46,7 @@ say "Running Rio Shell setup..."
 cd "$INSTALL_DIR"
 export RIO_REPO_ROOT="$INSTALL_DIR"
 export INIR_REPO_ROOT="$INSTALL_DIR"
+export INIR_CLI_DELEGATED=1
 bash ./setup install "$@"
 
 # Ensure ~/.local/bin/rio always points to the independent Rio Shell updater/CLI.
