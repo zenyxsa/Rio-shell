@@ -53,12 +53,12 @@ PanelWindow {
         right: true
         bottom: true
     }
-    implicitHeight: 220
+    implicitHeight: 232
 
     readonly property int ledSegments: 12
     readonly property int dockClearHalf: 225
     readonly property int sidePad: 28
-    readonly property int bottomPad: 18
+    readonly property int bottomPad: 30
 
     CavaProcess {
         id: cava
