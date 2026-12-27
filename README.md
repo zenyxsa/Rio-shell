@@ -93,7 +93,11 @@ rio mascot poke  # Summon the Rio mascot on screen
 
 ## License
 
-- **Rio Shell additions & modifications:** Copyright © 2026 **zenyxsa** — licensed under **GPL-3.0-or-later** ([LICENSE-RIO](LICENSE-RIO)).
-- **Full license & inherited base:** **GPL-3.0** ([LICENSE](LICENSE)) with additional terms in [NOTICE](NOTICE).
+Licensed under **GPL-3.0** ([LICENSE](LICENSE) · [LICENSE-RIO](LICENSE-RIO)).
 
-Based on iNiR by snowarch (https://github.com/snowarch/inir).
+<details>
+<summary><sub>Credits &amp; Notices</sub></summary>
+
+<sub>Based on iNiR by snowarch (https://github.com/snowarch/inir). Full terms preserved in [NOTICE](NOTICE) and [LICENSE](LICENSE). Rio Shell additions &amp; modifications: Copyright © 2026 zenyxsa ([LICENSE-RIO](LICENSE-RIO)).</sub>
+
+</details>
