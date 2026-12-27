@@ -1,4 +1,6 @@
-https://github.com/zenyxsa/Rio-shell/raw/main/docs/shots/rio-demo.mp4
+<p align="center">
+  <img src="docs/shots/rio-demo.gif" alt="Rio Shell Demo" width="100%">
+</p>
 
 <h1 align="center">Rio Shell</h1>
 
