@@ -42,7 +42,7 @@ PanelWindow {
     exclusiveZone: 0
     // Ignore panel/chassis reservation zones so this overlay always spans the
     // full output width (0..screenWidth) and stays centered on the Dock.
-    exclusionMode: ExclusionMode.Ignore
+    WlrLayershell.exclusionMode: ExclusionMode.Ignore
     WlrLayershell.layer: WlrLayer.Bottom
     WlrLayershell.namespace: "rio:bottom-bars"
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
