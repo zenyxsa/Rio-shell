@@ -170,7 +170,7 @@ PanelWindow {
             id: ledScene
             anchors.fill: parent
 
-            readonly property int count: 25
+            readonly property int count: 26
             readonly property int gap: 7
             readonly property int segGap: 5
             readonly property int availW: Math.max(100, Math.floor(ledScene.width / 2 - root.dockClearHalf - root.sidePad))
