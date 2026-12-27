@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
-# Rio Shell CLI wrapper — delegates to the installed inir launcher binary.
+# Rio Shell CLI wrapper — delegates to the installed launcher binary.
 set -euo pipefail
+
+if [[ "${1:-}" == "update" ]]; then
+    printf '\n\033[1;35mRio Shell\033[0m · updating from https://github.com/zenyxsa/Rio-shell\n'
+fi
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 if [[ -x "${script_dir}/inir" ]]; then
@@ -9,5 +13,5 @@ fi
 if command -v inir >/dev/null 2>&1; then
     exec inir "$@"
 fi
-echo "rio: underlying launcher 'inir' not found. Run ./setup install first." >&2
+echo "rio: underlying launcher not found. Run ./setup install first." >&2
 exit 1
