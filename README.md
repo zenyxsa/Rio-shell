@@ -10,10 +10,10 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Maintainer-zenyxsa-0d1117?style=flat-square" alt="Maintainer: zenyxsa">
-  <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="License: GPL-3.0">
-  <img src="https://img.shields.io/badge/Compositor-Niri%20%7C%20Umbriel-6c5ce7?style=flat-square" alt="Compositor: Niri | Umbriel">
-  <a href="https://github.com/zenyxsa/Rio-shell/issues"><img src="https://img.shields.io/github/issues/zenyxsa/Rio-shell?style=flat-square" alt="Issues"></a>
+  <b>Maintainer:</b> <a href="https://github.com/zenyxsa">zenyxsa</a> &nbsp;·&nbsp;
+  <b>License:</b> <a href="LICENSE">GPL-3.0</a> &nbsp;·&nbsp;
+  <b>Compositors:</b> Niri · Umbriel · Hyprland · Jay &nbsp;·&nbsp;
+  <b>Issues:</b> <a href="https://github.com/zenyxsa/Rio-shell/issues">Open Tracker</a>
 </p>
 
 <p align="center">
