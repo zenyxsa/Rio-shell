@@ -83,18 +83,6 @@ rio settings     # Open Rio Shell Settings
 rio mascot poke  # Summon the Rio mascot on screen
 ```
 
-## Runtime Dependencies
-
-Rio Shell builds on the following upstream prebuilt runtime components (SHA-256 verified in [`sdata/prebuilt.json`](sdata/prebuilt.json)):
-
-| Component | Repository | Purpose |
-|---|---|---|
-| `inir-cli` | [snowarch/inir-cli](https://github.com/snowarch/inir-cli) | Native CLI, IPC, doctor, update, and plugin host |
-| `qs-rs` | [snowarch/qs-rs](https://github.com/snowarch/qs-rs) | Quickshell runtime (Rust + Qt) |
-| `inir-accel` | [snowarch/inir-accel](https://github.com/snowarch/inir-accel) | Background helper (colors, thumbnails, sensors, search) |
-| `inir-files` | [snowarch/inir-files](https://github.com/snowarch/inir-files) | Companion file manager |
-| Desktop plugin | [snowarch/inir-hub](https://github.com/snowarch/inir-hub) | Underlying desktop surface plugin |
-
 ## License
 
 - **Rio Shell additions & modifications:** Copyright © 2026 **zenyxsa** — licensed under **GPL-3.0-or-later** ([LICENSE-RIO](LICENSE-RIO)).
