@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="docs/shots/rio-desktop.jpg" alt="Rio Shell Desktop" width="100%">
-</p>
+https://github.com/zenyxsa/Rio-shell/raw/main/docs/shots/rio-demo.mp4
 
 <h1 align="center">Rio Shell</h1>
 
@@ -17,7 +15,6 @@
 </p>
 
 <p align="center">
-  <a href="docs/shots/rio-demo.mp4">Watch Demo</a> ·
   <a href="#screenshots">Screenshots</a> ·
   <a href="#features">Features</a> ·
   <a href="#install">Install</a> ·
@@ -26,16 +23,6 @@
 </p>
 
 ---
-
-## Demo Video
-
-<p align="center">
-  <a href="docs/shots/rio-demo.mp4">
-    <img src="docs/shots/rio-desktop.jpg" alt="Watch Rio Shell Demo Video" width="88%">
-  </a>
-  <br>
-  <sub>Click to open the full demo video (<code>docs/shots/rio-demo.mp4</code>)</sub>
-</p>
 
 ## Screenshots
 
