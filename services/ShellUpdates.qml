@@ -387,7 +387,11 @@ Singleton {
         const statusPath = Directories.updateStatusPath
         const repoDir = root.repoPath
         const useTerminal = Config.options?.shellUpdates?.openTerminalOnUpdate ?? true
-        const updateCommand = ["/usr/bin/env", "INIR_SETUP_DIR=" + repoDir, Directories.inir, "update", "-y", "-q"]
+        const rioBin = Quickshell.shellPath("scripts/rio")
+        const updateCommand = useTerminal
+            ? ["/usr/bin/env", "RIO_REPO_ROOT=" + repoDir, "bash", "-c",
+                "\"$1\" update; printf '\\nPress Enter to close...'; read -r _", "--", rioBin]
+            : ["/usr/bin/env", "RIO_REPO_ROOT=" + repoDir, rioBin, "update"]
 
         if (useTerminal) {
             // First token of the configured terminal command (e.g. "kitty -1" -> "kitty").
