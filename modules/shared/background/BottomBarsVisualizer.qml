@@ -56,7 +56,7 @@ PanelWindow {
     implicitHeight: 232
 
     readonly property int ledSegments: 12
-    readonly property int dockClearHalf: 260
+    readonly property int dockClearHalf: 230
     readonly property int sidePad: 38
     readonly property int bottomPad: 30
 
@@ -171,7 +171,7 @@ PanelWindow {
             anchors.fill: parent
 
             readonly property int count: 26
-            readonly property int gap: 7
+            readonly property int gap: 6
             readonly property int segGap: 5
             readonly property int availW: Math.max(100, Math.floor(ledScene.width / 2 - root.dockClearHalf - root.sidePad))
             readonly property int colW: Math.max(5, Math.floor((ledScene.availW - (ledScene.count - 1) * ledScene.gap) / ledScene.count))
