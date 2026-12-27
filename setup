@@ -2711,13 +2711,10 @@ fi
 ###############################################################################
 # Run
 ###############################################################################
-# A person at a terminal gets the inir binary's wizard when it is here: it asks
-# everything first and runs this same pipeline back (INIR_CLI_DELEGATED).
+# Rio Shell runs its own setup/update flow directly instead of handing over to
+# the upstream inir-cli wizard TUI.
 hand_to_inir_cli() {
-    [[ -z "${INIR_CLI_DELEGATED:-}" ]] && $ask && [ -t 1 ] || return 0
-    local cli
-    cli="$(inir_native_find setup-stages)" || return 0
-    INIR_SETUP_DIR="$SCRIPT_DIR" exec "$cli" "$@"
+    return 0
 }
 
 inir_setup_cli || exit $?
