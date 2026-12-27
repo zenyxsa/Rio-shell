@@ -1,61 +1,50 @@
 # shellcheck shell=bash
-# The base carries no family: every plugin comes from inir-hub through the inir binary (`inir hub`). Install and
-# update bring the ones this person has, fetched before anything is synced (a miss stops with the old runtime
-# untouched) and installed right after the sync, before the shell restarts.
+# Rio Shell bundles its own customized iris + prism plugins in assets/rio-plugins.tar.gz
+# so installs and updates never download upstream snowarch/inir-hub packages or hit
+# upstream version mismatches (e.g. "iris needs iNiR 3.3.2").
 
-_hub_native() {
-    INIR_HUB_FROM_SHELL=1 INIR_HUB_CANDIDATE_BASE=1 INIR_REPO_ROOT="${REPO_ROOT:-}" \
-        inir_native_cli hub-plugins "$@"
+_rio_plugin_dir() {
+    printf '%s\n' "${XDG_DATA_HOME:-$HOME/.local/share}/inir/plugins"
 }
 
-# hub_plugins_needed RUNTIME TREE: one id per line, fails when the catalogue can't be read.
-# Needed: every family the hub lists (each machine carries all three), what the hub installed, what the old runtime
-# still holds as a real folder at a plugin's path (a v2.33 install carried its families in its own tree) and what the
-# config wears (a Design picked before it came from the hub). Nothing else: a component or Design comes only when the
-# person installs it.
+_rio_extract_bundled_plugins() {
+    local archive="${REPO_ROOT:-}/assets/rio-plugins.tar.gz"
+    local dest
+    dest="$(_rio_plugin_dir)"
+    [[ -f "$archive" ]] || return 1
+    mkdir -p "$dest"
+    tar -xzf "$archive" -C "$dest"
+    printf 'iris\n' > "${XDG_DATA_HOME:-$HOME/.local/share}/inir/plugins.list"
+    return 0
+}
+
+# hub_plugins_needed RUNTIME TREE: return empty when Rio's bundled plugins are available
+# so setup does not fetch upstream snowarch/inir-hub families.
 hub_plugins_needed() {
-    local list
-    list="$(_hub_native needed "$1" "$2")" || return
-    # Rio Shell only ships the iris family; exclude unrelated upstream families.
-    printf '%s\n' "$list" | grep -vxE 'ii|waffle|nihil|ansi' || true
+    local plugin_dir
+    plugin_dir="$(_rio_plugin_dir)"
+    if [[ -f "${REPO_ROOT:-}/assets/rio-plugins.tar.gz" ]]; then
+        if [[ ! -d "${plugin_dir}/iris" ]]; then
+            _rio_extract_bundled_plugins || true
+        fi
+        return 0
+    fi
+    return 0
 }
 
-# Carry the exact checked candidate set across the base sync. An older CLI that cannot
-# provide a preparation token must fail before the sync, not silently bypass the gate.
 hub_fetch_plugins() {
-    local version="$1" reply; shift
-    HUB_PREPARED_TOKEN="" HUB_PREPARED_REGISTRY="" HUB_INSTALLED_REGISTRY="" HUB_SKIP_INSTALL=0
-    (($#)) || return 0
-    if reply="$(_hub_native fetch "$version" "$@")"; then
-        IFS=$'\t' read -r HUB_PREPARED_TOKEN HUB_PREPARED_REGISTRY <<<"$reply"
-        [[ "$HUB_PREPARED_TOKEN" =~ ^[a-f0-9]{64}$ && "$HUB_PREPARED_REGISTRY" =~ ^(absent|[a-f0-9]{64})$ ]] || return 1
-        HUB_INSTALLED_REGISTRY="$HUB_PREPARED_REGISTRY"
-        return 0
+    HUB_PREPARED_TOKEN="" HUB_PREPARED_REGISTRY="" HUB_INSTALLED_REGISTRY="" HUB_SKIP_INSTALL=1
+    local plugin_dir
+    plugin_dir="$(_rio_plugin_dir)"
+    if [[ ! -d "${plugin_dir}/iris" && -f "${REPO_ROOT:-}/assets/rio-plugins.tar.gz" ]]; then
+        _rio_extract_bundled_plugins || return 1
     fi
-    # Keep already-installed local plugins when upstream hub bumps its minimum version.
-    local plugin_dir="${XDG_DATA_HOME:-$HOME/.local/share}/inir/plugins"
-    local id all_local=1
-    for id in "$@"; do
-        [[ -d "${plugin_dir}/${id}" ]] || all_local=0
-    done
-    if ((all_local)); then
-        HUB_SKIP_INSTALL=1
-        printf 'hub-plugins: keeping already-installed local plugin(s): %s\n' "$*" >&2
-        return 0
-    fi
-    return 1
+    return 0
 }
 
-# Install exactly the prepared packages; the CLI refuses changed metadata or cache bytes.
 hub_install_plugins() {
-    (($#)) || return 0
-    if [[ "${HUB_SKIP_INSTALL:-0}" == "1" ]]; then
-        HUB_SKIP_INSTALL=0
-        return 0
+    if [[ -f "${REPO_ROOT:-}/assets/rio-plugins.tar.gz" ]]; then
+        _rio_extract_bundled_plugins || return 1
     fi
-    [[ "${HUB_PREPARED_TOKEN:-}" =~ ^[a-f0-9]{64}$ ]] || return 1
-    local reply
-    reply="$(_hub_native install "$HUB_PREPARED_TOKEN" "$HUB_PREPARED_REGISTRY" "$@")" || return
-    [[ "$reply" =~ ^(absent|[a-f0-9]{64})$ ]] || return 1
-    HUB_INSTALLED_REGISTRY="$reply"
+    return 0
 }

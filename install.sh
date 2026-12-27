@@ -39,6 +39,14 @@ fi
 
 chmod +x "$INSTALL_DIR/setup" "$INSTALL_DIR/scripts/rio" 2>/dev/null || true
 
+if [[ -f "$INSTALL_DIR/assets/rio-plugins.tar.gz" ]]; then
+    DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/inir"
+    say "Installing bundled Rio Shell plugins..."
+    mkdir -p "$DATA_DIR/plugins"
+    tar -xzf "$INSTALL_DIR/assets/rio-plugins.tar.gz" -C "$DATA_DIR/plugins"
+    printf 'iris\n' > "$DATA_DIR/plugins.list"
+fi
+
 say "Installing rio command to $BIN_DIR/rio..."
 install -Dm755 "$INSTALL_DIR/scripts/rio" "$BIN_DIR/rio"
 

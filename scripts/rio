@@ -39,6 +39,12 @@ _rio_sync_runtime() {
     if [[ -f "$repo/scripts/rio" ]]; then
         install -Dm755 "$repo/scripts/rio" "$HOME/.local/bin/rio"
     fi
+    if [[ -f "$repo/assets/rio-plugins.tar.gz" ]]; then
+        local data_dir="${XDG_DATA_HOME:-$HOME/.local/share}/inir"
+        mkdir -p "$data_dir/plugins"
+        tar -xzf "$repo/assets/rio-plugins.tar.gz" -C "$data_dir/plugins"
+        printf 'iris\n' > "$data_dir/plugins.list"
+    fi
 }
 
 _rio_update() {
