@@ -40,7 +40,7 @@ case "$OS_GROUP_ID" in
     fi
     if ! inir_native_cli void-graphics; then
       printf "${STY_RED}Void graphics preflight failed.${STY_RST}\n" >&2
-      printf "${STY_YELLOW}Fix the base Void graphics stack before installing iNiR, or set INIR_SKIP_GRAPHICS_PREFLIGHT=1 to bypass this check deliberately.${STY_RST}\n" >&2
+      printf "${STY_YELLOW}Fix the base Void graphics stack before installing Rio Shell, or set INIR_SKIP_GRAPHICS_PREFLIGHT=1 to bypass this check deliberately.${STY_RST}\n" >&2
       return 1
     fi
     source ./sdata/dist-void/install-deps.sh
@@ -60,7 +60,7 @@ case "$OS_GROUP_ID" in
   nixos)
     printf "${STY_YELLOW}NixOS requires declarative configuration${STY_RST}\n"
     echo ""
-    echo "For NixOS, add iNiR to your configuration.nix or home-manager."
+    echo "For NixOS, add Rio Shell to your configuration.nix or home-manager."
     echo "See: https://inir.space/docs/nixos/"
     echo ""
     echo "Basic steps:"
