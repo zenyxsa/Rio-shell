@@ -1,4 +1,8 @@
 <p align="center">
+  <img src="docs/shots/rio-banner.png" alt="Rio Shell" width="100%">
+</p>
+
+<p align="center">
   <img src="docs/shots/rio-demo.gif" alt="Rio Shell Demo" width="100%">
 </p>
 
