@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rio Shell — one-line installer
+# Rio Shell — independent one-line installer
 # Usage:
 #   curl -fsSL https://raw.githubusercontent.com/zenyxsa/Rio-shell/main/install.sh | bash
 #   curl -fsSL https://raw.githubusercontent.com/zenyxsa/Rio-shell/main/install.sh | bash -s -- --skip-deps
@@ -8,28 +8,53 @@ set -euo pipefail
 REPO_URL="${RIO_REPO_URL:-https://github.com/zenyxsa/Rio-shell.git}"
 BRANCH="${RIO_BRANCH:-main}"
 INSTALL_DIR="${RIO_INSTALL_DIR:-$HOME/.local/src/Rio-shell}"
+BIN_DIR="${XDG_BIN_HOME:-$HOME/.local/bin}"
 
-say() { printf '\033[1;36m[Rio]\033[0m %s\n' "$*"; }
-err() { printf '\033[1;31m[Rio]\033[0m %s\n' "$*" >&2; }
+say() { printf '\033[1;35m[Rio Shell]\033[0m %s\n' "$*"; }
+ok()  { printf '\033[1;32m[Rio Shell]\033[0m %s\n' "$*"; }
+err() { printf '\033[1;31m[Rio Shell]\033[0m %s\n' "$*" >&2; }
+
+printf '\n'
+printf '\033[1;35m  ╭─────────────────────────────────────────────╮\033[0m\n'
+printf '\033[1;35m  │   Rio Shell · github.com/zenyxsa/Rio-shell  │\033[0m\n'
+printf '\033[1;35m  ╰─────────────────────────────────────────────╯\033[0m\n'
+printf '\n'
 
 if ! command -v git >/dev/null 2>&1; then
     err "git is required. Install git and re-run this command."
     exit 1
 fi
 
-mkdir -p "$(dirname "$INSTALL_DIR")"
+mkdir -p "$(dirname "$INSTALL_DIR")" "$BIN_DIR"
 
 if [[ -d "$INSTALL_DIR/.git" ]]; then
-    say "Updating existing checkout at $INSTALL_DIR..."
+    say "Updating existing Rio Shell checkout at $INSTALL_DIR..."
+    git -C "$INSTALL_DIR" remote set-url origin "$REPO_URL" 2>/dev/null || git -C "$INSTALL_DIR" remote add origin "$REPO_URL"
     git -C "$INSTALL_DIR" fetch --depth 1 origin "$BRANCH"
     git -C "$INSTALL_DIR" reset --hard "origin/$BRANCH"
 else
-    say "Cloning Rio Shell into $INSTALL_DIR..."
+    say "Cloning Rio Shell from $REPO_URL ($BRANCH)..."
     git clone --depth 1 --branch "$BRANCH" "$REPO_URL" "$INSTALL_DIR"
 fi
 
 chmod +x "$INSTALL_DIR/setup" "$INSTALL_DIR/scripts/rio" 2>/dev/null || true
 
-say "Launching installer..."
+say "Installing rio command to $BIN_DIR/rio..."
+install -Dm755 "$INSTALL_DIR/scripts/rio" "$BIN_DIR/rio"
+
+say "Running Rio Shell setup..."
 cd "$INSTALL_DIR"
-exec bash ./setup install "$@"
+export RIO_REPO_ROOT="$INSTALL_DIR"
+export INIR_REPO_ROOT="$INSTALL_DIR"
+bash ./setup install "$@"
+
+# Ensure ~/.local/bin/rio always points to the independent Rio Shell updater/CLI.
+install -Dm755 "$INSTALL_DIR/scripts/rio" "$BIN_DIR/rio"
+
+printf '\n'
+ok "Rio Shell is installed!"
+say "Start:  rio run"
+say "Update: rio update"
+say "Check:  rio doctor"
+say "Repo:   https://github.com/zenyxsa/Rio-shell"
+printf '\n'
