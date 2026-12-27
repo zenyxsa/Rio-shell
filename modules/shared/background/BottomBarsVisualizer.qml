@@ -172,11 +172,13 @@ PanelWindow {
             id: ledScene
             anchors.fill: parent
 
-            readonly property int count: 26
+            readonly property int count: 28
             readonly property int gap: 6
             readonly property int segGap: 5
             readonly property int availW: Math.max(100, Math.floor(ledScene.width / 2 - root.dockClearHalf - root.sidePad))
-            readonly property int colW: Math.max(5, Math.floor((ledScene.availW - (ledScene.count - 1) * ledScene.gap) / ledScene.count))
+            // Keep column width from the 26-column fit so the 2 extra columns
+            // fill strictly toward the Dock without moving either outer edge.
+            readonly property int colW: Math.max(5, Math.floor((ledScene.availW - 25 * ledScene.gap) / 26))
             readonly property int grpW: ledScene.count * ledScene.colW + (ledScene.count - 1) * ledScene.gap
             readonly property int grpH: Math.max(40, ledScene.height - root.bottomPad - 6)
             readonly property int segH: Math.max(4, Math.floor((ledScene.grpH - (root.ledSegments - 1) * ledScene.segGap) / root.ledSegments))
