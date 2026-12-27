@@ -56,8 +56,9 @@ PanelWindow {
     implicitHeight: 220
 
     readonly property int ledSegments: 12
-    readonly property int dockClearHalf: 190
-    readonly property int sidePad: 24
+    readonly property int dockClearHalf: 225
+    readonly property int sidePad: 28
+    readonly property int bottomPad: 18
 
     CavaProcess {
         id: cava
@@ -73,14 +74,12 @@ PanelWindow {
         const t = (index + 0.5) / count
         const src = Math.min(span - 1, Math.max(0, Math.floor(t * span)))
         const raw = Math.min(1, (pts[src] ?? 0) / ceiling)
-        // Slight lift on quiet bins so inner columns near the Dock stay active.
         return Math.min(1, Math.pow(raw, 0.68) * 1.55)
     }
 
     // Separate Components loaded exclusively via Loader so switching between
     // "Bottom Bars" and "LED Blocks" cleanly tears down the previous mode
-    // before constructing the new one — preventing delegate teardown races,
-    // mid-flight animation overlap, and stale layout offsets.
+    // before constructing the new one — zero teardown races or overlap.
     Component {
         id: barsModeComponent
 
@@ -89,11 +88,11 @@ PanelWindow {
             anchors.fill: parent
 
             readonly property int count: 32
-            readonly property int gap: 4
+            readonly property int gap: 5
             readonly property int availW: Math.max(100, Math.floor(barsScene.width / 2 - root.dockClearHalf - root.sidePad))
             readonly property int colW: Math.max(5, Math.floor((barsScene.availW - (barsScene.count - 1) * barsScene.gap) / barsScene.count))
             readonly property int grpW: barsScene.count * barsScene.colW + (barsScene.count - 1) * barsScene.gap
-            readonly property int grpH: Math.max(40, barsScene.height - 20)
+            readonly property int grpH: Math.max(40, barsScene.height - root.bottomPad - 6)
             readonly property int centerX: Math.round(barsScene.width / 2)
 
             Item {
@@ -101,7 +100,7 @@ PanelWindow {
                 width: barsScene.grpW
                 height: barsScene.grpH
                 x: barsScene.centerX - root.dockClearHalf - barsScene.grpW
-                y: barsScene.height - 16 - barsScene.grpH
+                y: barsScene.height - root.bottomPad - barsScene.grpH
 
                 Repeater {
                     model: barsScene.count
@@ -124,7 +123,6 @@ PanelWindow {
                                 GradientStop { position: 1.0; color: FamilyStyle.accent }
                             }
                             opacity: leftBarSlot.lvl > 0.03 ? (0.48 + 0.52 * leftBarSlot.lvl) : 0.22
-                            Behavior on height { NumberAnimation { duration: 75; easing.type: Easing.OutCubic } }
                         }
                     }
                 }
@@ -135,7 +133,7 @@ PanelWindow {
                 width: barsScene.grpW
                 height: barsScene.grpH
                 x: barsScene.centerX + root.dockClearHalf
-                y: barsScene.height - 16 - barsScene.grpH
+                y: barsScene.height - root.bottomPad - barsScene.grpH
 
                 Repeater {
                     model: barsScene.count
@@ -158,7 +156,6 @@ PanelWindow {
                                 GradientStop { position: 1.0; color: FamilyStyle.accent }
                             }
                             opacity: rightBarSlot.lvl > 0.03 ? (0.48 + 0.52 * rightBarSlot.lvl) : 0.22
-                            Behavior on height { NumberAnimation { duration: 75; easing.type: Easing.OutCubic } }
                         }
                     }
                 }
@@ -174,12 +171,12 @@ PanelWindow {
             anchors.fill: parent
 
             readonly property int count: 24
-            readonly property int gap: 6
+            readonly property int gap: 7
             readonly property int segGap: 5
             readonly property int availW: Math.max(100, Math.floor(ledScene.width / 2 - root.dockClearHalf - root.sidePad))
             readonly property int colW: Math.max(5, Math.floor((ledScene.availW - (ledScene.count - 1) * ledScene.gap) / ledScene.count))
             readonly property int grpW: ledScene.count * ledScene.colW + (ledScene.count - 1) * ledScene.gap
-            readonly property int grpH: Math.max(40, ledScene.height - 20)
+            readonly property int grpH: Math.max(40, ledScene.height - root.bottomPad - 6)
             readonly property int segH: Math.max(4, Math.floor((ledScene.grpH - (root.ledSegments - 1) * ledScene.segGap) / root.ledSegments))
             readonly property int centerX: Math.round(ledScene.width / 2)
 
@@ -188,7 +185,7 @@ PanelWindow {
                 width: ledScene.grpW
                 height: ledScene.grpH
                 x: ledScene.centerX - root.dockClearHalf - ledScene.grpW
-                y: ledScene.height - 16 - ledScene.grpH
+                y: ledScene.height - root.bottomPad - ledScene.grpH
 
                 Repeater {
                     model: ledScene.count
@@ -214,7 +211,6 @@ PanelWindow {
                                 radius: 3
                                 color: ratio > 0.65 ? FamilyStyle.secondaryAccent : FamilyStyle.accent
                                 opacity: lit ? (0.68 + 0.32 * ratio) : 0.12
-                                Behavior on opacity { NumberAnimation { duration: 65 } }
                             }
                         }
                     }
@@ -226,7 +222,7 @@ PanelWindow {
                 width: ledScene.grpW
                 height: ledScene.grpH
                 x: ledScene.centerX + root.dockClearHalf
-                y: ledScene.height - 16 - ledScene.grpH
+                y: ledScene.height - root.bottomPad - ledScene.grpH
 
                 Repeater {
                     model: ledScene.count
@@ -252,7 +248,6 @@ PanelWindow {
                                 radius: 3
                                 color: ratio > 0.65 ? FamilyStyle.secondaryAccent : FamilyStyle.accent
                                 opacity: lit ? (0.68 + 0.32 * ratio) : 0.12
-                                Behavior on opacity { NumberAnimation { duration: 65 } }
                             }
                         }
                     }
