@@ -177,8 +177,8 @@ Singleton {
         ? "Updates Managed Externally"
         : "Updates Unavailable"
     readonly property string unavailableMessage: managedExternally
-        ? "This iNiR installation is managed outside the runtime copy. Use your package manager or installation workflow to update it."
-        : "Repository not found. The update system cannot locate the iNiR git repository."
+        ? "This Rio Shell installation is managed outside the runtime copy. Use your package manager or installation workflow to update it."
+        : "Repository not found. The update system cannot locate the Rio Shell git repository."
     readonly property string unavailableHint: managedExternally
         ? "Runtime diagnostics are still available, but in-shell self-update is disabled for this installation mode."
         : "Run './setup doctor' in your terminal to diagnose the issue, or use the diagnose command below."
@@ -205,7 +205,7 @@ Singleton {
         if (!hasUpdate || !available || !initialUpdateCheckDone || isDismissed) return
         if (remoteCommit.length === 0) return
         if (root.simulated) {
-            root.postUpdateNotice(Translation.tr("An iNiR update is ready") + " (simulated)", Translation.tr("Your settings and edits stay as they are. Update from “What changed”, or run `inir update`."))
+            root.postUpdateNotice(Translation.tr("A Rio Shell update is ready") + " (simulated)", Translation.tr("Your settings and edits stay as they are. Update from “What changed”, or run `rio update`."))
             return
         }
         const now = Date.now()
@@ -222,17 +222,17 @@ Singleton {
         })
         Config.flushWrites()
         const version = root.remoteVersion.length > 0 ? (" v" + root.remoteVersion) : ""
-        root.postUpdateNotice(version.length > 0 ? Translation.tr("iNiR %1 is ready").arg(version.trim()) : Translation.tr("An iNiR update is ready"),
+        root.postUpdateNotice(version.length > 0 ? Translation.tr("Rio Shell %1 is ready").arg(version.trim()) : Translation.tr("A Rio Shell update is ready"),
             root.repoDiverged
-                ? Translation.tr("iNiR's history changed upstream. The update keeps your local changes and moves you over by itself: update from “What changed”, or run `inir update`.")
-                : Translation.tr("Your settings and edits stay as they are. Update from “What changed”, or run `inir update`."))
+                ? Translation.tr("Rio Shell's history changed upstream. The update keeps your local changes and moves you over by itself: update from “What changed”, or run `rio update`.")
+                : Translation.tr("Your settings and edits stay as they are. Update from “What changed”, or run `rio update`."))
         print("[ShellUpdates] Notification sent: Update available" + version)
     }
 
     function postUpdateNotice(summary: string, body: string): void {
         updateNotice.running = false
         // -w waits until the notice closes; a server that keeps it in its history never says so.
-        updateNotice.command = ["timeout", "60", "notify-send", "-a", "iNiR", "-u", "normal", "-t", "15000", "-w",
+        updateNotice.command = ["timeout", "60", "notify-send", "-a", "Rio Shell", "-u", "normal", "-t", "15000", "-w",
             "-A", "open=" + Translation.tr("What changed"), "--", summary, body]
         updateNotice.running = true
     }
@@ -370,7 +370,7 @@ Singleton {
                 const slot = (AppLauncher && typeof AppLauncher.commandFor === "function") ? AppLauncher.commandFor("terminal") : ""
                 const termBin = (slot.length > 0 ? slot : "kitty").trim().split(/\s+/)[0]
                 ShellExec.execDetachedArgs([termBin, "-e", "/usr/bin/env", "INIR_SETUP_DIR=" + root.repoPath,
-                    Directories.inir, "update", "--simulate", "-y", "-q"], "Update iNiR")
+                    Directories.inir, "update", "--simulate", "-y", "-q"], "Update Rio Shell")
             }
             return
         }
@@ -396,7 +396,7 @@ Singleton {
             const termSlot = (AppLauncher && typeof AppLauncher.commandFor === "function")
                 ? AppLauncher.commandFor("terminal") : ""
             const termBin = (termSlot.length > 0 ? termSlot : "kitty").trim().split(/\s+/)[0]
-            ShellExec.execDetachedArgs([termBin, "-e", ...updateCommand], "Update iNiR")
+            ShellExec.execDetachedArgs([termBin, "-e", ...updateCommand], "Update Rio Shell")
             print("[ShellUpdates] Update launched in terminal (" + termBin + ") from: " + repoDir)
         } else {
             // Start from the shell's session environment (not the compositor's spawn environment): the CLI
@@ -755,16 +755,16 @@ Singleton {
                     const host = (err.match(/'[a-z+]+:\/\/(?:[^@\/']*@)?([^\/:']+)/) ?? [])[1] ?? ""
                     const who = /(^|\.)(github\.com|githubusercontent\.com|github\.io)$/.test(host) ? "GitHub" : host
                     const down = code.length > 0 && who.length > 0
-                        ? Translation.tr("%1 is having trouble right now (error %2). That's %1, not iNiR or your connection: iNiR checks again by itself.").arg(who).arg(code)
+                        ? Translation.tr("%1 is having trouble right now (error %2). That's %1, not Rio Shell or your connection: Rio Shell checks again by itself.").arg(who).arg(code)
                         : ""
                     root.lastError = down
 
                     // Notify after 3 consecutive failures (persistent problem)
                     if (root.consecutiveFetchErrors >= 3 && !root.fetchErrorNotificationShown) {
                         root.fetchErrorNotificationShown = true
-                        const title = Translation.tr("Can't check for iNiR updates")
+                        const title = Translation.tr("Can't check for Rio Shell updates")
                         const body = down.length > 0 ? down
-                            : Translation.tr("iNiR's server didn't answer three times in a row. Check your connection, or run `inir doctor`.")
+                            : Translation.tr("Rio Shell's server didn't answer three times in a row. Check your connection, or run `rio doctor`.")
                         Notifications.send(title, body, "low", 8000)
                         print("[ShellUpdates] Notification sent: Persistent fetch errors")
                     }
