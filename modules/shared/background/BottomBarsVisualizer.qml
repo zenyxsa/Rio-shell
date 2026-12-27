@@ -56,8 +56,8 @@ PanelWindow {
     implicitHeight: 232
 
     readonly property int ledSegments: 12
-    readonly property int dockClearHalf: 225
-    readonly property int sidePad: 28
+    readonly property int dockClearHalf: 260
+    readonly property int sidePad: 24
     readonly property int bottomPad: 30
 
     CavaProcess {
@@ -99,7 +99,7 @@ PanelWindow {
                 id: leftBars
                 width: barsScene.grpW
                 height: barsScene.grpH
-                x: barsScene.centerX - root.dockClearHalf - barsScene.grpW
+                x: root.sidePad
                 y: barsScene.height - root.bottomPad - barsScene.grpH
 
                 Repeater {
@@ -132,7 +132,7 @@ PanelWindow {
                 id: rightBars
                 width: barsScene.grpW
                 height: barsScene.grpH
-                x: barsScene.centerX + root.dockClearHalf
+                x: barsScene.width - root.sidePad - barsScene.grpW
                 y: barsScene.height - root.bottomPad - barsScene.grpH
 
                 Repeater {
@@ -184,7 +184,7 @@ PanelWindow {
                 id: leftLeds
                 width: ledScene.grpW
                 height: ledScene.grpH
-                x: ledScene.centerX - root.dockClearHalf - ledScene.grpW
+                x: root.sidePad
                 y: ledScene.height - root.bottomPad - ledScene.grpH
 
                 Repeater {
@@ -221,7 +221,7 @@ PanelWindow {
                 id: rightLeds
                 width: ledScene.grpW
                 height: ledScene.grpH
-                x: ledScene.centerX + root.dockClearHalf
+                x: ledScene.width - root.sidePad - ledScene.grpW
                 y: ledScene.height - root.bottomPad - ledScene.grpH
 
                 Repeater {
