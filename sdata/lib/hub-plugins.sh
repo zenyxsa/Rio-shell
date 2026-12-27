@@ -24,17 +24,35 @@ hub_plugins_needed() {
 # provide a preparation token must fail before the sync, not silently bypass the gate.
 hub_fetch_plugins() {
     local version="$1" reply; shift
-    HUB_PREPARED_TOKEN="" HUB_PREPARED_REGISTRY="" HUB_INSTALLED_REGISTRY=""
+    HUB_PREPARED_TOKEN="" HUB_PREPARED_REGISTRY="" HUB_INSTALLED_REGISTRY="" HUB_SKIP_INSTALL=0
     (($#)) || return 0
-    reply="$(_hub_native fetch "$version" "$@")" || return
-    IFS=$'\t' read -r HUB_PREPARED_TOKEN HUB_PREPARED_REGISTRY <<<"$reply"
-    [[ "$HUB_PREPARED_TOKEN" =~ ^[a-f0-9]{64}$ && "$HUB_PREPARED_REGISTRY" =~ ^(absent|[a-f0-9]{64})$ ]] || return 1
-    HUB_INSTALLED_REGISTRY="$HUB_PREPARED_REGISTRY"
+    if reply="$(_hub_native fetch "$version" "$@")"; then
+        IFS=$'\t' read -r HUB_PREPARED_TOKEN HUB_PREPARED_REGISTRY <<<"$reply"
+        [[ "$HUB_PREPARED_TOKEN" =~ ^[a-f0-9]{64}$ && "$HUB_PREPARED_REGISTRY" =~ ^(absent|[a-f0-9]{64})$ ]] || return 1
+        HUB_INSTALLED_REGISTRY="$HUB_PREPARED_REGISTRY"
+        return 0
+    fi
+    # Keep already-installed local plugins when upstream hub bumps its minimum version.
+    local plugin_dir="${XDG_DATA_HOME:-$HOME/.local/share}/inir/plugins"
+    local id all_local=1
+    for id in "$@"; do
+        [[ -d "${plugin_dir}/${id}" ]] || all_local=0
+    done
+    if ((all_local)); then
+        HUB_SKIP_INSTALL=1
+        printf 'hub-plugins: keeping already-installed local plugin(s): %s\n' "$*" >&2
+        return 0
+    fi
+    return 1
 }
 
 # Install exactly the prepared packages; the CLI refuses changed metadata or cache bytes.
 hub_install_plugins() {
     (($#)) || return 0
+    if [[ "${HUB_SKIP_INSTALL:-0}" == "1" ]]; then
+        HUB_SKIP_INSTALL=0
+        return 0
+    fi
     [[ "${HUB_PREPARED_TOKEN:-}" =~ ^[a-f0-9]{64}$ ]] || return 1
     local reply
     reply="$(_hub_native install "$HUB_PREPARED_TOKEN" "$HUB_PREPARED_REGISTRY" "$@")" || return
