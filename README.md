@@ -1,8 +1,4 @@
 <p align="center">
-  <img src="docs/shots/rio-banner.png" alt="Rio Shell" width="100%">
-</p>
-
-<p align="center">
   <img src="docs/shots/rio-demo.gif" alt="Rio Shell Demo" width="100%">
 </p>
 
@@ -105,3 +101,7 @@ Licensed under **GPL-3.0** ([LICENSE](LICENSE) · [LICENSE-RIO](LICENSE-RIO)).
 <sub>Based on iNiR by snowarch (https://github.com/snowarch/inir). Full terms preserved in [NOTICE](NOTICE) and [LICENSE](LICENSE). Rio Shell additions &amp; modifications: Copyright © 2026 zenyxsa ([LICENSE-RIO](LICENSE-RIO)).</sub>
 
 </details>
+
+<p align="center">
+  <img src="docs/shots/rio-banner.png" alt="Rio Shell" width="100%">
+</p>
