@@ -56,16 +56,24 @@
 
 ## Install
 
+### One-line install
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/zenyxsa/Rio-shell/main/install.sh | bash
+```
+
+Skip system packages if you manage them yourself:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/zenyxsa/Rio-shell/main/install.sh | bash -s -- --skip-deps
+```
+
+### Manual install
+
 ```bash
 git clone https://github.com/zenyxsa/Rio-shell.git
 cd Rio-shell
 ./setup install
-```
-
-Already manage your own system packages?
-
-```bash
-./setup install --skip-deps
 ```
 
 Supported distributions: **Arch Linux**, **Fedora**, **Debian**, **Ubuntu**, **Void**, **AerynOS**, and **NixOS**. See [docs/INSTALL.md](docs/INSTALL.md).
