@@ -57,7 +57,7 @@ PanelWindow {
 
     readonly property int ledSegments: 12
     readonly property int dockClearHalf: 260
-    readonly property int sidePad: 24
+    readonly property int sidePad: 38
     readonly property int bottomPad: 30
 
     CavaProcess {
