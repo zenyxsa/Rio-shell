@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Rio Shell Settings
+Comment=Open Rio Shell settings
+Exec=rio settings
+Icon=inir
+Terminal=false
+Categories=Settings;
+StartupWMClass=rio-settings

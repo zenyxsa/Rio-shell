@@ -1,0 +1,168 @@
+{
+  "idlePicks": [
+    [
+      "rio-mascot",
+      "left"
+    ],
+    [
+      "rio-mascot",
+      "right"
+    ],
+    [
+      "rio-mascot",
+      "bottom"
+    ],
+    [
+      "presence-idle-loop",
+      "left"
+    ],
+    [
+      "presence-idle-loop",
+      "right"
+    ]
+  ],
+  "animatedPoses": [],
+  "collectionPoses": [
+    "rio-mascot"
+  ],
+  "pickerPoses": [
+    "rio-mascot"
+  ],
+  "desktopWidgetPoses": [
+    "rio-mascot"
+  ],
+  "chibiPoses": [],
+  "editorialPoses": [],
+  "collectionSpecial": {},
+  "clickTiers": {},
+  "fullBodyPoses": [
+    "rio-mascot",
+    "presence-idle-loop"
+  ],
+  "contextualOcclusionPoses": [],
+  "fullBodyReplacements": {},
+  "surfaceDefaults": {
+    "desktop": "rio-mascot",
+    "companion": "rio-mascot",
+    "about": "rio-mascot",
+    "empty": "rio-mascot",
+    "notification": "rio-mascot",
+    "clipboard": "rio-mascot",
+    "media": "rio-mascot",
+    "weather": "rio-mascot",
+    "system": "rio-mascot"
+  },
+  "surfacePools": {
+    "desktop": [
+      "rio-mascot"
+    ],
+    "companion": [
+      "rio-mascot"
+    ],
+    "empty": [
+      "rio-mascot"
+    ],
+    "about": [
+      "rio-mascot"
+    ]
+  },
+  "frameScale": {
+    "rio-mascot": 1.0,
+    "presence-idle-loop": 1.0
+  },
+  "characterProfiles": {
+    "rio": {
+      "idle": "rio-mascot",
+      "run-right": "rio-mascot",
+      "run-left": "rio-mascot",
+      "wave": "rio-mascot",
+      "inspect": "rio-mascot",
+      "jump": "rio-mascot",
+      "celebrate": "rio-mascot",
+      "peek": "rio-mascot",
+      "push": "rio-mascot",
+      "review": "rio-mascot",
+      "look": "rio-mascot",
+      "failed": "rio-mascot",
+      "listen": "rio-mascot",
+      "waiting": "rio-mascot"
+    }
+  },
+  "linesByPose": {
+    "rio-mascot": [
+      "Welcome back to Rio Shell!",
+      "Blue skies and smooth frames.",
+      "Need anything? Tap Super or hit Super+Space.",
+      "My tail approves of this wallpaper."
+    ],
+    "notification-scout": [
+      "Fresh notification. I checked the vibes first.",
+      "Something wants your attention besides me."
+    ],
+    "clipboard-librarian": [
+      "Caught it before it escaped your clipboard.",
+      "Clipboard organized and ready."
+    ],
+    "music-vibe": [
+      "Good track. Turning up the dragon energy.",
+      "This song matches my mood."
+    ],
+    "battery-low": [
+      "Feed the battery soon, please!",
+      "Running low on power \u2014 grab the charger."
+    ],
+    "update-ready": [
+      "A new Rio Shell update is ready.",
+      "Fresh updates waiting whenever you're set."
+    ]
+  },
+  "chaosTriggers": {
+    "batteryCritical": {
+      "lines": [
+        "Battery critical! Plug in before my wings droop.",
+        "Almost out of power \u2014 save your work!"
+      ]
+    },
+    "notificationPileup": {
+      "lines": [
+        "Whoa, so many notifications!",
+        "Your tray is buzzing like a dragon's hoard."
+      ]
+    },
+    "bedtime": {
+      "lines": [
+        "It's late \u2014 even dragons need sleep.",
+        "Still awake? Don't forget to rest."
+      ]
+    },
+    "cpuHigh": {
+      "lines": [
+        "Your CPU is breathing fire right now!",
+        "Heavy load detected \u2014 stay cool."
+      ]
+    }
+  },
+  "widgetLines": {
+    "clock": [
+      "Right on time.",
+      "Tick tock, smooth as silk."
+    ],
+    "dateBadge": [
+      "Right on time."
+    ],
+    "weather": [
+      "Checked the sky for you.",
+      "Ready to fly in any weather."
+    ],
+    "systemMonitor": [
+      "Running smooth and cool.",
+      "Watching the vitals like a hawk \u2014 or a dragon."
+    ],
+    "timers": [
+      "Countdown's ticking cleanly."
+    ],
+    "photo": [
+      "Nice picture! Fits the vibe."
+    ]
+  }
+}

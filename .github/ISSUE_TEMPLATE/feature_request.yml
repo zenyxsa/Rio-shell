@@ -1,0 +1,27 @@
+name: Feature proposal
+description: Propose a useful improvement to Rio Shell
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A proposal is not a commitment to implement it. Search existing issues and describe the problem, not just the desired control. Consider whether an existing option or an upstream compositor/application already owns the behavior.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and use case
+      description: What cannot be accomplished today, and why does it matter?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed behavior
+      description: What would improve the experience? Include alternatives or an existing implementation if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Relevant context
+      description: Compositor, hardware, screenshots, references or willingness to test/contribute (optional).

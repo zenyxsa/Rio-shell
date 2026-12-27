@@ -1,0 +1,17 @@
+Rio Shell — License Notice for New Contributions & Modifications
+================================================================
+
+Copyright (C) 2026 zenyxsa (https://github.com/zenyxsa/Rio-Shell)
+
+Original modifications, scripts, branding, configuration, and documentation
+authored specifically for Rio Shell by zenyxsa are licensed under the
+GNU General Public License v3.0 or later (SPDX: GPL-3.0-or-later).
+
+See LICENSE for the full text of the GNU General Public License, version 3.
+
+Inherited Upstream Base
+-----------------------
+Rio Shell is derived from iNiR by snowarch (https://github.com/snowarch/inir).
+All inherited upstream code, artwork, and additional terms remain under their
+respective original copyright notices and license terms. See NOTICE and LICENSE
+for full details.

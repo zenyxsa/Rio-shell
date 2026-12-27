@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Setup, configuration and usage questions
+    url: https://github.com/zenyxsa/Rio-Shell/discussions
+    about: Ask for help or discuss your setup; the issue tracker is for actionable defects and proposals.
+  - name: Documentation
+    url: https://github.com/zenyxsa/Rio-Shell/blob/main/docs/index.md
+    about: Installation, configuration, limitations and reference guides.

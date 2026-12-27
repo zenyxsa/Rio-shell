@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Rio Shell
+Comment=Rio Shell desktop shell session
+Exec=rio service restart
+Icon=inir
+Terminal=false
+NoDisplay=true
+Categories=System;
+StartupWMClass=rio

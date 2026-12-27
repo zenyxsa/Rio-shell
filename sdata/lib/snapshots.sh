@@ -1,0 +1,414 @@
+# Snapshot system for iNiR
+# Time-machine style backups before updates
+# This script is meant to be sourced.
+
+# shellcheck shell=bash
+
+SNAPSHOTS_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/quickshell/snapshots"
+MAX_SNAPSHOTS=10
+INIR_CONFIG_DIR="${DOTS_CORE_CONFDIR:-${XDG_CONFIG_HOME}/illogical-impulse}"
+
+# Paths to snapshot
+SNAPSHOT_PATHS=(
+    "${XDG_CONFIG_HOME}/quickshell/inir"
+    "${INIR_CONFIG_DIR}/config.json"
+    "${XDG_CONFIG_HOME}/niri/config.kdl"
+    "${XDG_STATE_HOME:-$HOME/.local/state}/quickshell/user/desktop-items.json"
+)
+
+###############################################################################
+# Create snapshot
+###############################################################################
+create_snapshot() {
+    local reason="${1:-manual}" description="${2:-}" commit_after="${3:-}"
+    local commit_before version_before cli
+    commit_before="$(get_installed_commit 2>/dev/null)"
+    [[ -n "$commit_before" && "$commit_before" != unknown ]] \
+        || commit_before="$(git -C "$REPO_ROOT" rev-parse --short HEAD 2>/dev/null || echo unknown)"
+    version_before="$(get_installed_version 2>/dev/null || echo unknown)"
+    [[ "$commit_before" =~ ^([a-fA-F0-9]{7,64}|unknown)$ ]] || return 1
+    cli="$(inir_cli_binary_path 2>/dev/null)" || cli=""
+    inir_native_cli snapshot create "$SNAPSHOTS_DIR" "$XDG_CONFIG_HOME" "$INIR_CONFIG_DIR" \
+        "${XDG_STATE_HOME:-$HOME/.local/state}" "${XDG_DATA_HOME:-$HOME/.local/share}" "$(_prebuilt_pins)" \
+        "${INIR_SNAPSHOT_CLI_BEFORE:-$cli}" "${HUB_PREPARED_REGISTRY:-}" \
+        "$commit_before" "$version_before" "$reason" "$description" "$commit_after" "$MAX_SNAPSHOTS"
+}
+
+###############################################################################
+# List snapshots
+###############################################################################
+list_snapshots() {
+    inir_native_cli snapshot list "$SNAPSHOTS_DIR"
+}
+
+###############################################################################
+# Restore snapshot
+###############################################################################
+# auto=true is the update undoing itself: the checkout stays where it is (never reset someone's clone)
+# and the caller restarts the shell and checks it loaded.
+restore_snapshot() {
+    local snapshot_id="$1" auto="${2:-false}" verify="${3:-false}"
+    [[ "$snapshot_id" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ ]] || { log_error "Invalid snapshot id"; return 1; }
+    local snapshot_dir="${SNAPSHOTS_DIR}/${snapshot_id}"
+    local installed_strategy
+    installed_strategy=$(get_installed_update_strategy)
+
+    if [[ "$installed_strategy" == "package-manager" && "$auto" != true ]]; then
+        log_error "Snapshot rollback is unavailable for package-managed installs"
+        local update_hint
+        update_hint=$(get_installed_package_update_hint)
+        [[ -n "$update_hint" ]] && tui_info "Use your package manager for shell payload changes: $update_hint"
+        return 1
+    fi
+    
+    if [[ ! -d "$snapshot_dir" ]]; then
+        log_error "Snapshot not found: $snapshot_id; pick one with: ./setup rollback"
+        return 1
+    fi
+    
+    local meta="${snapshot_dir}/snapshot.json"
+    local commit_before="" schema
+    [[ -f "$meta" ]] && jq -e 'type == "object" and (.version_before|type == "string")' "$meta" >/dev/null || {
+        log_error "Snapshot metadata is missing or invalid"; return 1;
+    }
+    commit_before="$(jq -r '.commit_before // "unknown"' "$meta")"
+    schema="$(jq -r '.schema // 1' "$meta")"
+    # Complete schema-2 snapshots belong to the binary. The reader below is for the shape iNiR 3.2 and older wrote.
+    if [[ "$schema" == 2 && ( "$(jq -r '.native_restore // false' "$meta")" == true ||
+          ( -d "$snapshot_dir/hub" && -f "$snapshot_dir/installed-version.json" ) ) ]]; then
+        local action=snapshot-restore expect="" cli_dest=""
+        [[ "$verify" != true ]] || action=snapshot-restore-verified
+        [[ "$auto" != true ]] || expect="${HUB_INSTALLED_REGISTRY:-}"
+        if [[ "${INIR_FETCH_CLI:-1}" == 1 && -z "${INIR_CLI:-}" ]]; then
+            cli_dest="${INIR_CLI_DEST:-${XDG_DATA_HOME:-$HOME/.local/share}/inir/cli}/inir"
+        fi
+        inir_native_cli "$action" "$SNAPSHOTS_DIR" "$snapshot_id" "$XDG_CONFIG_HOME" "$INIR_CONFIG_DIR" \
+            "${XDG_STATE_HOME:-$HOME/.local/state}" "${XDG_DATA_HOME:-$HOME/.local/share}" "$(_prebuilt_pins)" \
+            "${XDG_BIN_HOME:-$HOME/.local/bin}" "$REPO_ROOT" "$expect" "$auto" "$cli_dest"
+        return
+    fi
+    local backup_runtime="$snapshot_dir/inir"
+    [[ -d "$backup_runtime" ]] || backup_runtime="$snapshot_dir/ii"
+    [[ -f "$backup_runtime/scripts/inir" ]] || { log_error "Snapshot runtime is incomplete"; return 1; }
+    # Never rsync --delete through a symlink to someone's development checkout.
+    if [[ -L "$XDG_CONFIG_HOME/quickshell/inir" ]]; then
+        log_error "Rollback refuses to overwrite a linked runtime checkout"
+        return 1
+    fi
+    if [[ -f "$snapshot_dir/prebuilt-links" ]]; then
+        prebuilt_validate_links "$snapshot_dir/prebuilt-links" || return 1
+    fi
+    local cli=""
+    if [[ -d "$snapshot_dir/hub" ]]; then
+        cli="$(inir_cli_binary_path 2>/dev/null)" || { log_error "Hub rollback needs the inir CLI"; return 1; }
+    elif [[ "$schema" == 2 && -f "$snapshot_dir/hub-installed.json" ]]; then
+        log_error "Snapshot has an incomplete Hub checkpoint"
+        return 1
+    fi
+    # Old snapshots did not keep data items. Refuse to restore their registry over
+    # a changed data package rather than manufacture a matching record.
+    if [[ -f "$snapshot_dir/hub-installed.json" ]]; then
+        local current_hub="${XDG_STATE_HOME:-$HOME/.local/state}/inir/hub/installed.json"
+        if [[ -f "$current_hub" ]] && ! jq -e -s '
+            def data: (.items // {} | with_entries(select(.value.kind != "family" and .value.kind != "component" and .value.kind != "design")));
+            (.[0]|data) == (.[1]|data)
+        ' "$snapshot_dir/hub-installed.json" "$current_hub" >/dev/null; then
+            log_error "This legacy snapshot lacks the changed Hub data packages; restore refused"
+            return 1
+        fi
+    fi
+    
+    echo -e "${STY_CYAN}Restoring snapshot: ${snapshot_id}${STY_RST}"
+    
+    # Stop through the runtime launcher so a supervisor cannot respawn the shell
+    # while the snapshot files are being restored.
+    local runtime_target="${XDG_CONFIG_HOME}/quickshell/inir"
+    local runtime_launcher="${runtime_target}/scripts/inir"
+    local bin_launcher="${XDG_BIN_HOME:-$HOME/.local/bin}/inir"
+    local service_unit="$XDG_CONFIG_HOME/systemd/user/inir.service"
+    local service_before="" service_tmp
+    # Only restore a regular unit that exactly matches the currently installed
+    # payload. Leave personal units, masks, symlinks and drop-ins alone.
+    if [[ -f "$service_unit" && ! -L "$service_unit" &&
+          -f "$runtime_target/assets/systemd/inir.service" &&
+          -f "$backup_runtime/assets/systemd/inir.service" ]] &&
+        cmp -s "$service_unit" <(render_inir_user_service "$runtime_target/assets/systemd/inir.service" "$bin_launcher"); then
+        service_before="$(sha256sum < "$service_unit")" || return 1
+    fi
+    if [[ ! -f "$runtime_launcher" ]]; then
+        log_error "Runtime launcher not found: ${runtime_launcher}; restore it with: ./setup install"
+        return 1
+    fi
+    if ! bash "$runtime_launcher" stop -c "$runtime_target"; then
+        log_error "Could not stop the shell before restoring the snapshot; stop it with: systemctl --user stop inir.service, then ./setup rollback"
+        return 1
+    fi
+    
+    # Restore the whole managed Hub set before replacing the base. The CLI's journal
+    # makes this step recoverable; no raw registry overwrite for new snapshots.
+    if [[ -n "$cli" ]]; then
+        local expect=()
+        if [[ "$auto" == true && -n "${HUB_INSTALLED_REGISTRY:-}" ]]; then
+            expect=(--expect "$HUB_INSTALLED_REGISTRY")
+        fi
+        if ! INIR_HUB_FROM_SHELL=1 "$cli" hub restore-checkpoint "$snapshot_dir/hub" "${expect[@]}" >/dev/null; then
+            log_error "Hub checkpoint could not be restored; the base was not replaced"
+            [[ "$auto" == true ]] || bash "$runtime_launcher" restart -c "$runtime_target" || true
+            return 1
+        fi
+    fi
+    # Restore QML code
+    if [[ -d "${snapshot_dir}/inir" ]]; then
+        log_info "Restoring QML code..."
+        rsync -a --checksum --delete "${snapshot_dir}/inir/" "${XDG_CONFIG_HOME}/quickshell/inir/" || return 1
+    elif [[ -d "${snapshot_dir}/ii" ]]; then
+        log_info "Restoring QML code..."
+        rsync -a --checksum --delete "${snapshot_dir}/ii/" "${XDG_CONFIG_HOME}/quickshell/inir/" || return 1
+    fi
+
+    if [[ -d "${snapshot_dir}/plugins" ]]; then
+        log_info "Restoring hub plugins..."
+        local plugins_dir="${XDG_DATA_HOME:-$HOME/.local/share}/inir/plugins"
+        local hub_state="${XDG_STATE_HOME:-$HOME/.local/state}/inir/hub"
+        mkdir -p "$plugins_dir"
+        rsync -a --checksum --delete "${snapshot_dir}/plugins/" "${plugins_dir}/" || return 1
+        if [[ -f "${snapshot_dir}/hub-installed.json" ]]; then
+            mkdir -p "$hub_state"
+            cp "${snapshot_dir}/hub-installed.json" "${hub_state}/installed.json" || return 1
+        fi
+    fi
+
+    # ~/.local/bin/inir is a copy of the runtime's own launcher: it goes back with it
+    if [[ -f "$bin_launcher" && ! -L "$bin_launcher" && -f "$runtime_launcher" ]]; then
+        install -m 0755 "$runtime_launcher" "$bin_launcher" || return 1
+    fi
+
+    if [[ -n "$service_before" && -f "$service_unit" && ! -L "$service_unit" &&
+          "$(sha256sum < "$service_unit")" == "$service_before" ]]; then
+        service_tmp="$(mktemp "${service_unit}.rollback.XXXXXXXX")" || return 1
+        if ! render_inir_user_service "$runtime_target/assets/systemd/inir.service" "$bin_launcher" > "$service_tmp" ||
+            ! chmod --reference="$service_unit" "$service_tmp" ||
+            ! mv -T "$service_tmp" "$service_unit"; then
+            rm -f -- "$service_tmp"
+            log_error "Could not restore the managed inir.service"
+            return 1
+        fi
+        if has_usable_systemd_user_manager; then
+            systemctl --user daemon-reload || return 1
+        fi
+    fi
+
+    # Restore user config
+    if [[ -f "${snapshot_dir}/config.json" ]]; then
+        log_info "Restoring user config..."
+        mkdir -p "${INIR_CONFIG_DIR}"
+        cp "${snapshot_dir}/config.json" "${INIR_CONFIG_DIR}/" || return 1
+    fi
+    
+    # Restore niri config
+    if [[ -f "${snapshot_dir}/niri-config.kdl" ]]; then
+        log_info "Restoring niri config..."
+        mkdir -p "$XDG_CONFIG_HOME/niri" || return 1
+        cp "${snapshot_dir}/niri-config.kdl" "${XDG_CONFIG_HOME}/niri/config.kdl" || return 1
+    fi
+    if [[ -d "${snapshot_dir}/niri-config.d" ]]; then
+        mkdir -p "${XDG_CONFIG_HOME}/niri/config.d"
+        rsync -a --delete "${snapshot_dir}/niri-config.d/" "${XDG_CONFIG_HOME}/niri/config.d/" || return 1
+    fi
+    
+    prebuilt_restore_links "${snapshot_dir}/prebuilt-links" || return 1
+
+
+    if [[ -f "${snapshot_dir}/desktop-items.json" ]]; then
+        log_info "Restoring managed desktop items..."
+        mkdir -p "${XDG_STATE_HOME:-$HOME/.local/state}/quickshell/user"
+        cp "${snapshot_dir}/desktop-items.json" \
+            "${XDG_STATE_HOME:-$HOME/.local/state}/quickshell/user/desktop-items.json" || return 1
+    fi
+    
+    # A snapshot restores the installed copy, not the person's Git checkout.
+    # In particular never reset a branch or discard local work during rollback.
+    local version
+    version="$(jq -r '.version_before // "unknown"' "$meta")"
+    if [[ -f "$snapshot_dir/installed-version.json" ]]; then
+        mkdir -p "$INIR_CONFIG_DIR" || return 1
+        cp "$snapshot_dir/installed-version.json" "$INIR_CONFIG_DIR/version.json" || return 1
+        if [[ -f "$snapshot_dir/installed-version-legacy" ]]; then
+            cp "$snapshot_dir/installed-version-legacy" "$INIR_CONFIG_DIR/version" || return 1
+        fi
+    else
+        set_installed_version "$version" "$commit_before" "rollback" || return 1
+    fi
+    # Use the new CLI for journal recovery, then restore the prior installed binary.
+    if [[ -f "$snapshot_dir/inir-cli" && "${INIR_FETCH_CLI:-1}" == 1 && -z "${INIR_CLI:-}" ]]; then
+        local cli_dest="${INIR_CLI_DEST:-${XDG_DATA_HOME:-$HOME/.local/share}/inir/cli}"
+        mkdir -p "$cli_dest" || return 1
+        local cli_tmp
+        cli_tmp="$(mktemp "$cli_dest/.inir-rollback-XXXXXXXX")" || return 1
+        if ! install -m 0755 "$snapshot_dir/inir-cli" "$cli_tmp" || ! mv -Tf "$cli_tmp" "$cli_dest/inir"; then
+            rm -f "$cli_tmp"; return 1
+        fi
+    fi
+    if [[ "$auto" == true ]]; then
+        if [[ "$verify" == true ]]; then restart_shell_and_verify 30 >/dev/null; return; fi
+        return 0
+    fi
+
+    # Restart shell (only if we have access to the session)
+    if [[ -n "$NIRI_SOCKET" ]] || [[ -n "$WAYLAND_DISPLAY" ]]; then
+        log_info "Restarting shell..."
+        if [[ ! -f "$runtime_launcher" ]]; then
+            tui_warn "Snapshot restored, but its runtime launcher is missing"
+            tui_info "Run: inir doctor"
+        elif bash "$runtime_launcher" restart -c "$runtime_target"; then
+            tui_success "Snapshot restored and shell restarted"
+        else
+            tui_warn "Snapshot restored, but the shell did not restart cleanly"
+            tui_info "Run: inir logs"
+            return 1
+        fi
+    else
+        tui_warn "Not in graphical session - shell restart skipped"
+        tui_info "Run: inir start (in your Niri session)"
+        tui_success "Snapshot restored"
+    fi
+}
+
+# The snapshot this update took before pulling (its commit_after is the checkout now), restored in place
+# and the shell restarted on it: 0 only when the old version loaded again.
+restore_update_snapshot() {
+    if [[ -n "${1:-}" ]]; then
+        restore_snapshot "$1" true true
+        return
+    fi
+    local head snap after
+    head=$(git -C "$REPO_ROOT" rev-parse HEAD 2>/dev/null) || return 1
+    for snap in $(list_snapshots); do
+        [[ "$(jq -r '.reason' "${SNAPSHOTS_DIR}/${snap}/snapshot.json" 2>/dev/null)" == update ]] || continue
+        after=$(jq -r '.commit_after' "${SNAPSHOTS_DIR}/${snap}/snapshot.json" 2>/dev/null)
+        [[ "$(git -C "$REPO_ROOT" rev-parse -q --verify "${after}^{commit}" 2>/dev/null)" == "$head" ]] || return 1
+        restore_snapshot "$snap" true true
+        return
+    done
+    return 1
+}
+
+###############################################################################
+# Interactive rollback
+###############################################################################
+run_rollback() {
+    local installed_strategy
+    installed_strategy=$(get_installed_update_strategy)
+
+    if [[ "$installed_strategy" == "package-manager" ]]; then
+        echo ""
+        tui_warn "Rollback snapshots are only available for repo-managed update flows"
+        local update_hint
+        update_hint=$(get_installed_package_update_hint)
+        [[ -n "$update_hint" ]] && tui_info "Use your package manager for shell payload changes: $update_hint"
+        return 1
+    fi
+
+    if [[ "${INIR_CLI_DELEGATED:-}" == 1 && -n "${INIR_LEGACY_ROLLBACK_SNAPSHOT:-}" ]]; then
+        restore_snapshot "$INIR_LEGACY_ROLLBACK_SNAPSHOT"
+        return $?
+    fi
+
+    [[ "${assume_yes:-false}" == true ]] && set -- "$@" -y
+    inir_native_cli rollback "$@"
+}
+
+###############################################################################
+# Cleanup
+###############################################################################
+###############################################################################
+# Check remote for updates
+###############################################################################
+get_update_tracking_branch() {
+    inir_native_cli repository-update branch "$REPO_ROOT"
+}
+
+repo_worktree_is_clean() {
+    inir_native_cli repository-update clean "$REPO_ROOT"
+}
+
+is_upstream_rewrite_divergence() {
+    inir_native_cli repository-update rewrite "$REPO_ROOT" "${1:-$(get_update_tracking_branch)}"
+}
+
+realign_repo_to_remote() {
+    INIR_REPO_RECOVERY_REF="$(inir_native_cli repository-update realign "$REPO_ROOT" "${1:-$(get_update_tracking_branch)}")"
+}
+
+show_repo_realign_guidance() {
+    local branch="${1:-$(get_update_tracking_branch)}"
+    tui_info "Recovery check: inir update --realign"
+    tui_dim "  iNiR realigns only a clean ${branch} checkout that Git can prove still belongs to the previous origin/${branch} history."
+    tui_dim "  Stash uncommitted changes first. Local commits and detached checkouts are never reset by this recovery path."
+}
+
+check_remote_updates() {
+    # Returns:
+    #   0 = remote ahead (safe fast-forward pull available)
+    #   1 = up to date
+    #   2 = error (offline/no git/no tracked remote branch)
+    #   3 = local ahead of remote
+    #   4 = diverged
+    if [[ ! -e "${REPO_ROOT}/.git" ]]; then
+        return 2
+    fi
+    inir_native_cli repository-update check "$REPO_ROOT"
+}
+
+_repository_update_log() {
+    inir_native_cli repository-update "$1" "$REPO_ROOT" "$2"
+}
+
+pull_repo_update() {
+    inir_native_cli repository-update pull "$REPO_ROOT" "$1"
+}
+
+show_pending_commits() {
+    local branch
+    branch="$(get_update_tracking_branch)"
+    local remote="origin/${branch}"
+    
+    echo -e "${STY_CYAN}New commits available:${STY_RST}"
+    echo ""
+    _repository_update_log incoming "$branch" | while read -r line; do
+        echo -e "  ${STY_GREEN}+${STY_RST} $line"
+    done
+    echo ""
+}
+
+show_local_ahead_commits() {
+    local branch
+    branch="$(get_update_tracking_branch)"
+    local remote="origin/${branch}"
+
+    echo -e "${STY_CYAN}Local commits not on ${remote}:${STY_RST}"
+    echo ""
+    _repository_update_log outgoing "$branch" | while read -r line; do
+        echo -e "  ${STY_YELLOW}-${STY_RST} $line"
+    done
+    echo ""
+}
+
+show_diverged_commits() {
+    local branch
+    branch="$(get_update_tracking_branch)"
+    local remote="origin/${branch}"
+
+    echo -e "${STY_CYAN}${remote} has commits this checkout does not:${STY_RST}"
+    echo ""
+    _repository_update_log incoming "$branch" | while read -r line; do
+        echo -e "  ${STY_GREEN}+${STY_RST} $line"
+    done
+    echo ""
+    echo -e "${STY_CYAN}This checkout has commits not on ${remote}:${STY_RST}"
+    echo ""
+    _repository_update_log outgoing "$branch" | while read -r line; do
+        echo -e "  ${STY_YELLOW}-${STY_RST} $line"
+    done
+    echo ""
+}

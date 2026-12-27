@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Rio Shell CLI wrapper — delegates to the installed inir launcher binary.
+set -euo pipefail
+
+script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+if [[ -x "${script_dir}/inir" ]]; then
+    exec "${script_dir}/inir" "$@"
+fi
+if command -v inir >/dev/null 2>&1; then
+    exec inir "$@"
+fi
+echo "rio: underlying launcher 'inir' not found. Run ./setup install first." >&2
+exit 1

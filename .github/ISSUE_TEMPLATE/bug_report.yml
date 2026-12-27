@@ -1,0 +1,51 @@
+name: Bug report
+description: Report a reproducible Rio Shell defect
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues and check your version first. If startup broke after a system update, try `rio doctor` (or `inir doctor`).
+        For setup or usage questions, use [Discussions](https://github.com/zenyxsa/Rio-Shell/discussions).
+        Remove secrets and personal information from logs and configuration snippets.
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Actual and expected behavior
+      description: What is broken, and what should happen instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Minimal steps, frequency and any relevant workaround. If intermittent, describe what happened immediately beforehand.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Paste `rio version`; include distro, compositor and its version, and GPU/driver or display scale/refresh when relevant.
+      render: shell
+    validations:
+      required: true
+  - type: dropdown
+    id: setup
+    attributes:
+      label: Installation and configuration
+      description: Other shells or local overrides can affect shared compositor, Qt and service settings.
+      options:
+        - Rio Shell only, no relevant local changes
+        - Rio Shell with custom configuration or patches
+        - Multiple shells / previous shell configuration
+        - Other / unsure
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Relevant evidence
+      description: Paste relevant `rio logs --issues` or `rio logs --lines 50`, a minimal config excerpt or a screenshot if useful.
+    validations:
+      required: true
