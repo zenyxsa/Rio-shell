@@ -166,6 +166,15 @@ if [[ "${1:-}" == "update" ]]; then
     exit $?
 fi
 
+if [[ "${1:-}" == "run" && "${2:-}" != "--session" ]]; then
+    if command -v systemctl >/dev/null 2>&1 \
+        && (systemctl --user is-active inir.service >/dev/null 2>&1 || systemctl --user is-enabled inir.service >/dev/null 2>&1); then
+        systemctl --user restart inir.service
+        printf '\033[1;32m✓\033[0m Rio Shell is running (restarted supervised service).\n'
+        exit 0
+    fi
+fi
+
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 if [[ -x "${script_dir}/inir" ]]; then
     exec "${script_dir}/inir" "$@"
