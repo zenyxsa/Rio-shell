@@ -78,6 +78,19 @@ cd Rio-shell
 
 Supported distributions: **Arch Linux**, **Fedora**, **Debian**, **Ubuntu**, **Void**, **AerynOS**, and **NixOS**. See [docs/INSTALL.md](docs/INSTALL.md).
 
+### Precautions & Troubleshooting
+
+- **Requirements:** Make sure `git` and `curl` are installed before running the one-line installer.
+- **Preconfigured defaults:** On a fresh device, `install.sh` automatically extracts and links the bundled plugins (`iris` + `prism`), installs the systemd user service, and seeds `~/.config/inir/config.json` with Rio Shell defaults (Dock + bottom LED Blocks equalizer). Existing configs are **never** overwritten.
+- **If `rio` is not found:** Add `~/.local/bin` to your `PATH` (for example, `export PATH="$HOME/.local/bin:$PATH"` in your shell config).
+- **After installing inside Niri:** Run `rio restart` if the shell does not refresh immediately.
+- **If you see a blank window after install:** Re-run the one-line installer above to repair bundled plugin links, then restart with `rio restart`. If it still occurs, check:
+  ```bash
+  rio logs | tail -n 50
+  ls -la ~/.config/quickshell/inir/modules/
+  ```
+- **Independent updates:** Rio Shell uses its own bundled plugins and repository (`zenyxsa/Rio-shell`) — it does not pull upstream hub families, wallpapers, or mascot packs.
+
 ## CLI Commands
 
 ```bash
