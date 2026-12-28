@@ -165,9 +165,9 @@ sync_launcher_from_repo() {
 
 sync_user_inir_service_from_repo_if_present() {
     INIR_SERVICE_SYNC_CHANGED=0
-    local service_asset="${REPO_ROOT}/assets/systemd/inir.service"
+    local service_asset="${REPO_ROOT}/assets/systemd/rio.service"
     local service_target_dir="${XDG_CONFIG_HOME}/systemd/user"
-    local service_target="${service_target_dir}/inir.service"
+    local service_target="${service_target_dir}/rio.service"
     local launcher_target="${XDG_BIN_HOME}/inir"
     local tmp_file install_mode
     local changed=false
@@ -185,7 +185,7 @@ sync_user_inir_service_from_repo_if_present() {
 
     mkdir -p "$service_target_dir"
     mkdir -p "${XDG_CACHE_HOME:-$HOME/.cache}"
-    local service_dropin_dir="${service_target_dir}/inir.service.d"
+    local service_dropin_dir="${service_target_dir}/rio.service.d"
     local service_override="${service_dropin_dir}/override.conf"
 
     if [[ "$install_mode" == "repo-link" ]]; then
@@ -200,7 +200,7 @@ sync_user_inir_service_from_repo_if_present() {
         fi
 
         mkdir -p "$service_dropin_dir"
-        override_tmp="${XDG_CACHE_HOME:-$HOME/.cache}/inir.service.override.$$"
+        override_tmp="${XDG_CACHE_HOME:-$HOME/.cache}/rio.service.override.$$"
         cat > "$override_tmp" <<EOF
 # Managed locally: Rio repo-link launcher override
 [Service]
@@ -222,7 +222,7 @@ EOF
         return 0
     fi
 
-    tmp_file="${XDG_CACHE_HOME:-$HOME/.cache}/inir.service.$$"
+    tmp_file="${XDG_CACHE_HOME:-$HOME/.cache}/rio.service.$$"
     render_inir_user_service "$service_asset" "$launcher_target" > "$tmp_file" || return 1
 
     if [[ -L "$service_target" ]] || [[ ! -f "$service_target" ]] || ! cmp -s "$tmp_file" "$service_target"; then
@@ -248,14 +248,14 @@ EOF
     return 0
 }
 
-# compositor_wants_inir UNIT: systemd's own view of UNIT, for a package that wires inir.service for everyone (NixOS:
-# /etc/systemd/user/niri.service.wants): it wants inir.service wherever the link lives, or it is not installed and
+# compositor_wants_inir UNIT: systemd's own view of UNIT, for a package that wires rio.service for everyone (NixOS:
+# /etc/systemd/user/niri.service.wants): it wants rio.service wherever the link lives, or it is not installed and
 # starts nothing yet
 compositor_wants_inir() {
     local state
     state="$(systemctl --user show -p LoadState -p Wants "$1" 2>/dev/null)"
     state=" ${state//$'\n'/ } "
-    [[ "$state" == *" LoadState=not-found "* || "${state//=/ }" == *" inir.service "* ]]
+    [[ "$state" == *" LoadState=not-found "* || "${state//=/ }" == *" rio.service "* ]]
 }
 
 ensure_user_inir_service_enabled() {
@@ -264,12 +264,12 @@ ensure_user_inir_service_enabled() {
 
     local installed_strategy service_path
     installed_strategy="$(get_installed_update_strategy 2>/dev/null || true)"
-    service_path="${XDG_CONFIG_HOME}/systemd/user/inir.service"
+    service_path="${XDG_CONFIG_HOME}/systemd/user/rio.service"
     inir_user_service_is_masked && return 2
 
     if [[ "$installed_strategy" == "package-manager" ]]; then
         systemctl --user daemon-reload >/dev/null 2>&1 || true
-        service_path="$(systemctl --user show -p FragmentPath --value inir.service 2>/dev/null || true)"
+        service_path="$(systemctl --user show -p FragmentPath --value rio.service 2>/dev/null || true)"
     fi
 
     [[ -f "$service_path" ]] || return 1
@@ -284,7 +284,7 @@ ensure_user_inir_service_enabled() {
     local wants_dir link
     for wants_dir in "$systemd_user_dir"/*.wants; do
         [[ -d "$wants_dir" ]] || continue
-        link="$wants_dir/inir.service"
+        link="$wants_dir/rio.service"
         [[ -e "$link" || -L "$link" ]] || continue
         [[ " ${compositors[*]} " == *" $(basename "$wants_dir" .wants) "* ]] && continue
         rm -f "$link" || return 1
@@ -294,7 +294,7 @@ ensure_user_inir_service_enabled() {
     local service_real link_real
     service_real="$(readlink -f "$service_path" 2>/dev/null || printf '%s' "$service_path")"
     for unit in "${compositors[@]}"; do
-        link="$systemd_user_dir/$unit.wants/inir.service"
+        link="$systemd_user_dir/$unit.wants/rio.service"
         [[ "$installed_strategy" == "package-manager" && ! -L "$link" ]] && compositor_wants_inir "$unit" && continue
         mkdir -p "$systemd_user_dir/$unit.wants" || return 1
         link_real="$(readlink -f "$link" 2>/dev/null || true)"
@@ -340,14 +340,14 @@ repair_update_owned_state() {
             tui_warn "Could not refresh desktop integration"
         fi
         if inir_user_service_is_masked; then
-            tui_warn "User inir.service is masked; leaving it unchanged (restore with: inir service install && inir service enable)"
+            tui_warn "User rio.service is masked; leaving it unchanged (restore with: inir service install && inir service enable)"
         else
             if sync_user_inir_service_from_repo_if_present; then
-                [[ "${INIR_SERVICE_SYNC_CHANGED:-0}" -gt 0 ]] && tui_success "Refreshed user inir.service"
+                [[ "${INIR_SERVICE_SYNC_CHANGED:-0}" -gt 0 ]] && tui_success "Refreshed user rio.service"
             else
-                tui_warn "Could not refresh user inir.service"
+                tui_warn "Could not refresh user rio.service"
             fi
-            if [[ -f "${XDG_CONFIG_HOME}/systemd/user/inir.service" ]]; then
+            if [[ -f "${XDG_CONFIG_HOME}/systemd/user/rio.service" ]]; then
                 ensure_user_inir_service_enabled >/dev/null 2>&1 || true
             fi
         fi
@@ -370,7 +370,7 @@ setup_service_link_summary() {
     local wants_dir
     for wants_dir in "${XDG_CONFIG_HOME}/systemd/user"/*.wants; do
         [[ -d "$wants_dir" ]] || continue
-        [[ -e "$wants_dir/inir.service" || -L "$wants_dir/inir.service" ]] || continue
+        [[ -e "$wants_dir/rio.service" || -L "$wants_dir/rio.service" ]] || continue
         links+=("$(basename "${wants_dir%.wants}")")
     done
 
@@ -716,7 +716,7 @@ show_status_boot_timing() {
     if declare -F has_usable_systemd_user_manager >/dev/null 2>&1 \
             && has_usable_systemd_user_manager; then
         local exec_start
-        exec_start=$(systemctl --user show inir.service -p ExecMainStartTimestamp --value 2>/dev/null)
+        exec_start=$(systemctl --user show rio.service -p ExecMainStartTimestamp --value 2>/dev/null)
         if [[ -n "$exec_start" && "$exec_start" != "n/a" ]]; then
             # systemctl prints "Tue 2026-05-19 11:38:37 -03"; date -d understands it.
             service_start_ms=$(date -d "$exec_start" +%s%3N 2>/dev/null || echo 0)
@@ -1048,7 +1048,7 @@ show_status() {
         tui_check_warn "Launcher not available in PATH"
     fi
 
-    local service_path="${XDG_CONFIG_HOME}/systemd/user/inir.service"
+    local service_path="${XDG_CONFIG_HOME}/systemd/user/rio.service"
     local service_links
     service_links="$(setup_service_link_summary)"
     if [[ -f "$service_path" ]]; then
@@ -1697,7 +1697,7 @@ run_update_simulated() {
     _step_phase_header 4 "Finalizing"
     tui_info "Refreshing systemd unit..."
     sleep 1
-    tui_check_ok "inir.service reloaded"
+    tui_check_ok "rio.service reloaded"
     tui_check_ok "Launcher path verified"
     tui_success "Service file refreshed"
 
@@ -2007,7 +2007,7 @@ run_update() {
         repair_update_owned_state false
 
         if inir_user_service_is_masked; then
-            tui_warn "User inir.service is masked; package-managed update left it unchanged"
+            tui_warn "User rio.service is masked; package-managed update left it unchanged"
         else
             ensure_user_inir_service_enabled >/dev/null 2>&1 || true
             # Only start inir if we're running under a supported compositor.
@@ -2018,8 +2018,8 @@ run_update() {
                         || { [[ ":${XDG_CURRENT_DESKTOP:-}:" =~ :(jay|Jay): ]] && timeout 5 jay pid >/dev/null 2>&1; } \
                         || systemctl --user is-active --quiet niri.service >/dev/null 2>&1 \
                         || systemctl --user is-active --quiet umbriel.service >/dev/null 2>&1; }; then
-                systemctl --user reset-failed inir.service >/dev/null 2>&1 || true
-                systemctl --user start inir.service >/dev/null 2>&1 || true
+                systemctl --user reset-failed rio.service >/dev/null 2>&1 || true
+                systemctl --user start rio.service >/dev/null 2>&1 || true
             fi
         fi
 
@@ -2510,7 +2510,7 @@ run_update() {
     _step_phase_header 4 "Finalizing"
     if has_usable_systemd_user_manager; then
         if inir_user_service_is_masked; then
-            tui_warn "User inir.service is masked; leaving it unchanged (restore with: inir service install && inir service enable)"
+            tui_warn "User rio.service is masked; leaving it unchanged (restore with: inir service install && inir service enable)"
         else
             _service_refresh_status=1
             if sync_user_inir_service_from_repo_if_present; then
@@ -2519,17 +2519,17 @@ run_update() {
                 _service_refresh_status=$?
             fi
             if [[ $_service_refresh_status -eq 0 && "${INIR_SERVICE_SYNC_CHANGED:-0}" -gt 0 ]]; then
-                tui_success "Updated existing user inir.service"
+                tui_success "Updated existing user rio.service"
             fi
 
             if ensure_user_inir_service_enabled; then
                 if [[ "${INIR_SERVICE_WIRING_CHANGED:-0}" -gt 0 ]]; then
-                    tui_success "Repaired user inir.service autostart wiring"
+                    tui_success "Repaired user rio.service autostart wiring"
                 else
-                    tui_success "User inir.service autostart verified"
+                    tui_success "User rio.service autostart verified"
                 fi
             else
-                tui_warn "Could not wire inir.service to the compositor — run 'inir service enable'"
+                tui_warn "Could not wire rio.service to the compositor — run 'inir service enable'"
             fi
         fi
     fi

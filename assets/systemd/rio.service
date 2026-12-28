@@ -5,7 +5,7 @@ Description=Rio Shell
 # and Hyprland imports its environment before it starts hyprland-session.target,
 # so ordering after them guarantees DISPLAY, WAYLAND_DISPLAY and the compositor's
 # socket are already published to the user manager before Rio starts.  Only a wants link
-# under one of them starts it ('inir service enable'); stopping it stops Rio.
+# under one of them starts it; stopping it stops Rio.
 PartOf=niri.service umbriel.service rin-session.target hyprland-session.target
 After=niri.service umbriel.service rin-session.target hyprland-session.target
 # Keep the StatusNotifier watcher ready before desktop autostart applications
@@ -48,7 +48,7 @@ Restart=on-failure
 RestartSec=5
 # A shell that does not leave in time is frozen. SIGABRT instead of SIGKILL makes qs-rs print
 # its native and QML stacks to the journal on the way out: the only trace a freeze leaves
-# (`inir service logs`). The exit path ends itself after 3 s, so 6 is a frozen one.
+# (`rio logs`). The exit path ends itself after 3 s, so 6 is a frozen one.
 TimeoutStopSec=6
 TimeoutStopFailureMode=abort
 
@@ -70,7 +70,7 @@ ExecStopPost=-/usr/bin/inir cleanup-orphans
 # during cold-boot I/O contention (portals, tray apps, etc.)
 IOSchedulingPriority=2
 
-# No [Install] section — wiring is managed by 'inir service enable' which
+# No [Install] section — wiring is managed by the Rio Shell installer which
 # creates compositor-specific wants links (niri.service.wants/,
-# umbriel.service.wants/, hyprland-session.target.wants/) so inir only starts under a compositor it runs on,
-# not under KDE/GNOME/etc.
+# umbriel.service.wants/, hyprland-session.target.wants/) so Rio only starts
+# under a compositor it runs on, not under KDE/GNOME/etc.

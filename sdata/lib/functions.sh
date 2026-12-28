@@ -511,7 +511,7 @@ function can_elevate() {
 }
 
 inir_user_service_is_masked() {
-  local service_path="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user/inir.service"
+  local service_path="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user/rio.service"
   local state
 
   if [[ -L "$service_path" ]] && [[ "$(readlink -f "$service_path" 2>/dev/null || true)" == "/dev/null" ]]; then
@@ -519,7 +519,7 @@ inir_user_service_is_masked() {
   fi
 
   has_usable_systemd_user_manager || return 1
-  state="$(systemctl --user is-enabled inir.service 2>/dev/null || true)"
+  state="$(systemctl --user is-enabled rio.service 2>/dev/null || true)"
   [[ "$state" == "masked" || "$state" == "masked-runtime" ]]
 }
 

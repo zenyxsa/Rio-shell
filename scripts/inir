@@ -11,11 +11,11 @@ if [[ ":${_inir_desktop,,}:" == *:jay:* ]]; then
             export WAYLAND_DISPLAY="${_jay_display%.jay}.jay"
             unset NIRI_SOCKET UMBRIEL_SOCKET RIN_SOCKET HYPRLAND_INSTANCE_SIGNATURE
             if [[ -S "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/systemd/private" ]] \
-                && ! grep -q '/inir\.service' /proc/$$/cgroup \
+                && ! grep -q '/rio\.service' /proc/$$/cgroup \
                 && _jay_manager_env="$(timeout 3 systemctl --user show-environment 2>/dev/null)" \
                 && grep -Eiq '^XDG_CURRENT_DESKTOP=([^:]+:)*jay(:[^:]+)*$' <<< "$_jay_manager_env" \
                 && grep -Fxq "WAYLAND_DISPLAY=${_jay_display%.jay}" <<< "$_jay_manager_env"; then
-                exec systemctl --user start inir.service
+                exec systemctl --user start rio.service
             fi
         elif [[ "${1:-}" == ipc || "${1:-}" == settings-window || "${1:-}" == waffle-settings-window || "${1:-}" == welcome || "${1:-}" == kill-dialog ]]; then
             export WAYLAND_DISPLAY="${_jay_display%.jay}.jay"

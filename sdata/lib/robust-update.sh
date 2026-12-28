@@ -87,7 +87,7 @@ cleanup_old_backups() {
 # available. Older runit CLIs advertised restart-verify but did not implement it.
 inir_supervised_restart_available() {
     if has_usable_systemd_user_manager; then
-        systemctl --user cat inir.service >/dev/null 2>&1
+        systemctl --user cat rio.service >/dev/null 2>&1
     elif [[ ! -S "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/systemd/private" ]] &&
          [[ -x "${XDG_CONFIG_HOME:-$HOME/.config}/service/inir/run" ]] &&
          command -v sv >/dev/null 2>&1 &&
@@ -107,7 +107,7 @@ inir_restart_disabled() {
           [[ -L "${XDG_CONFIG_HOME:-$HOME/.config}/service/inir/down" ]]; }
 }
 
-# Restart inir.service and confirm from its own log that the new files loaded: 0 loaded, 1 failed (errors printed), 2 not confirmed.
+# Restart rio.service and confirm from its own log that the new files loaded: 0 loaded, 1 failed (errors printed), 2 not confirmed.
 # Quickshell 0.3 and qs-rs log "Configuration Loaded", or "Failed to load configuration" followed by why; then the
 # base logs "[Plugins] family <id> loading", then "loaded" once the family's panels are up or "failed to load" when a
 # part doesn't compile (a shell without panels). A base that never says "loading" (a rollback to v2.33) is taken as

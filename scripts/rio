@@ -113,8 +113,8 @@ EOF
             printf '  \033[36m→\033[0m Re-syncing runtime files...\n'
             _rio_sync_runtime "$repo"
             rm -f "$CACHE_FILE"
-            if systemctl --user is-enabled inir.service >/dev/null 2>&1 || systemctl --user is-active inir.service >/dev/null 2>&1; then
-                systemctl --user restart inir.service
+            if systemctl --user is-enabled rio.service >/dev/null 2>&1 || systemctl --user is-active rio.service >/dev/null 2>&1; then
+                systemctl --user restart rio.service
                 printf '  \033[1;32m✓\033[0m Rio Shell restarted.\n'
             fi
         fi
@@ -152,9 +152,9 @@ EOF
     _rio_sync_runtime "$repo"
     rm -f "$CACHE_FILE"
 
-    if systemctl --user is-enabled inir.service >/dev/null 2>&1 || systemctl --user is-active inir.service >/dev/null 2>&1; then
+    if systemctl --user is-enabled rio.service >/dev/null 2>&1 || systemctl --user is-active rio.service >/dev/null 2>&1; then
         printf '  \033[36m→\033[0m Restarting Rio Shell...\n'
-        systemctl --user restart inir.service
+        systemctl --user restart rio.service
     fi
 
     printf '\n  \033[1;32m✓\033[0m Rio Shell updated to \033[1m%s\033[0m (stable · zenyxsa/Rio-shell).\n\n' "$remote_sha"
@@ -223,10 +223,10 @@ _rio_doctor() {
     command -v cava >/dev/null 2>&1 && _chk_ok "cava found (bottom equalizer ready)" || _chk_warn "cava not found (equalizer requires cava)"
 
     if _rio_has_systemd; then
-        if systemctl --user is-active inir.service >/dev/null 2>&1; then
-            _chk_ok "Service active: inir.service"
+        if systemctl --user is-active rio.service >/dev/null 2>&1; then
+            _chk_ok "Service active: rio.service"
         else
-            _chk_warn "Service not active: inir.service (run: rio run)"
+            _chk_warn "Service not active: rio.service (run: rio run)"
         fi
     fi
 
@@ -247,7 +247,7 @@ case "${1:-}" in
     run)
         if [[ "${2:-}" != "--session" ]] && _rio_has_systemd; then
             systemctl --user daemon-reload >/dev/null 2>&1 || true
-            systemctl --user restart inir.service
+            systemctl --user restart rio.service
             printf '\033[1;32m✓\033[0m Rio Shell is running.\n'
             exit 0
         fi
@@ -259,30 +259,30 @@ case "${1:-}" in
         ;;
     restart)
         if _rio_has_systemd; then
-            systemctl --user restart inir.service
+            systemctl --user restart rio.service
             printf '\033[1;32m✓\033[0m Rio Shell restarted.\n'
             exit 0
         fi
         ;;
     stop)
         if _rio_has_systemd; then
-            systemctl --user stop inir.service
+            systemctl --user stop rio.service
             printf '\033[1;32m✓\033[0m Rio Shell stopped.\n'
             exit 0
         fi
         ;;
     status)
         if _rio_has_systemd; then
-            exec systemctl --user status inir.service --no-pager
+            exec systemctl --user status rio.service --no-pager
         fi
         ;;
     logs)
         shift
         if command -v journalctl >/dev/null 2>&1; then
             if [[ $# -eq 0 ]]; then
-                exec journalctl --user -u inir.service --no-pager -n 100
+                exec journalctl --user -u rio.service --no-pager -n 100
             else
-                exec journalctl --user -u inir.service --no-pager "$@"
+                exec journalctl --user -u rio.service --no-pager "$@"
             fi
         fi
         ;;

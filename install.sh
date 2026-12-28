@@ -108,23 +108,33 @@ fi
 # Ensure bundled systemd user service is installed, wired to compositor autostart,
 # and started immediately on fresh devices so no manual start is needed.
 SERVICE_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
-if [[ -f "$INSTALL_DIR/assets/systemd/inir.service" ]] && command -v systemctl >/dev/null 2>&1; then
+if [[ -f "$INSTALL_DIR/assets/systemd/rio.service" ]] && command -v systemctl >/dev/null 2>&1; then
     mkdir -p "$SERVICE_DIR"
-    [[ -f "$SERVICE_DIR/inir.service" ]] || cp -a "$INSTALL_DIR/assets/systemd/inir.service" "$SERVICE_DIR/inir.service"
+    cp -a "$INSTALL_DIR/assets/systemd/rio.service" "$SERVICE_DIR/rio.service"
+    # Migrate ExecStart path to ~/.local/bin/inir if /usr/bin/inir is absent.
+    if [[ ! -x /usr/bin/inir && -x "${XDG_BIN_HOME:-$HOME/.local/bin}/inir" ]]; then
+        sed -i "s|/usr/bin/inir|${XDG_BIN_HOME:-$HOME/.local/bin}/inir|g" "$SERVICE_DIR/rio.service"
+    fi
+    # Migrate away from legacy inir.service (avoid duplicate BusName conflict and double-start).
+    rm -f "$SERVICE_DIR/niri.service.wants/inir.service" \
+          "$SERVICE_DIR/umbriel.service.wants/inir.service" \
+          "$SERVICE_DIR/hyprland-session.target.wants/inir.service"
+    [[ -f "$SERVICE_DIR/inir.service" ]] && mv -f "$SERVICE_DIR/inir.service" "$SERVICE_DIR/inir.service.bak"
     mkdir -p "$SERVICE_DIR/niri.service.wants"
-    ln -sfn "$SERVICE_DIR/inir.service" "$SERVICE_DIR/niri.service.wants/inir.service"
+    ln -sfn "$SERVICE_DIR/rio.service" "$SERVICE_DIR/niri.service.wants/rio.service"
     command -v umbriel >/dev/null 2>&1 && {
         mkdir -p "$SERVICE_DIR/umbriel.service.wants"
-        ln -sfn "$SERVICE_DIR/inir.service" "$SERVICE_DIR/umbriel.service.wants/inir.service"
+        ln -sfn "$SERVICE_DIR/rio.service" "$SERVICE_DIR/umbriel.service.wants/rio.service"
     }
     command -v Hyprland >/dev/null 2>&1 && {
         mkdir -p "$SERVICE_DIR/hyprland-session.target.wants"
-        ln -sfn "$SERVICE_DIR/inir.service" "$SERVICE_DIR/hyprland-session.target.wants/inir.service"
+        ln -sfn "$SERVICE_DIR/rio.service" "$SERVICE_DIR/hyprland-session.target.wants/rio.service"
     }
     systemctl --user daemon-reload >/dev/null 2>&1 || true
     if [[ -n "${NIRI_SOCKET:-}${WAYLAND_DISPLAY:-}" ]]; then
         say "Starting Rio Shell service..."
-        systemctl --user restart inir.service >/dev/null 2>&1 || true
+        systemctl --user stop inir.service >/dev/null 2>&1 || true
+        systemctl --user restart rio.service >/dev/null 2>&1 || true
     fi
 fi
 

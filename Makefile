@@ -39,8 +39,8 @@ install-systemd:
 	@mkdir -p $(SYSTEMD_USER_DIR)
 	@sed -e 's|^ExecStart=.*|ExecStart=$(BINDIR)/inir run --session|' \
 		-e 's|^ExecStopPost=-.*|ExecStopPost=-$(BINDIR)/inir cleanup-orphans|' \
-		assets/systemd/inir.service > $(SYSTEMD_USER_DIR)/inir.service
-	@chmod 644 $(SYSTEMD_USER_DIR)/inir.service
+		assets/systemd/rio.service > $(SYSTEMD_USER_DIR)/rio.service
+	@chmod 644 $(SYSTEMD_USER_DIR)/rio.service
 
 install-icon:
 	@install -Dm644 assets/icons/desktop-symbolic.svg $(ICON_DIR)/inir.svg
@@ -69,7 +69,7 @@ uninstall-shell:
 	@rm -rf $(SHELL_INSTALL_DIR)
 
 uninstall-systemd:
-	@rm -f $(SYSTEMD_USER_DIR)/inir.service
+	@rm -f $(SYSTEMD_USER_DIR)/rio.service
 
 uninstall-icon:
 	@rm -f $(ICON_DIR)/inir.svg

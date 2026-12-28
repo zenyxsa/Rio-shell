@@ -86,7 +86,7 @@ compositor_enable_hyprland() {
     _compositor_native compositor-policy hyprland-enable "$(dirname "$(compositor_choice_file)")"
 }
 
-# The units inir.service is wired under, one per line: every compositor as soon as one is installed (one added later
+# The units rio.service is wired under, one per line: every compositor as soon as one is installed (one added later
 # starts the shell too), Umbriel's only when the person did not pick Niri alone. Nothing when none is installed.
 compositor_units() {
     local unit

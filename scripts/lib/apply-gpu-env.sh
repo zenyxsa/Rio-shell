@@ -4,7 +4,7 @@
 set -euo pipefail
 
 CFG="${XDG_CONFIG_HOME:-$HOME/.config}/inir/config.json"
-DROPIN_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user/inir.service.d"
+DROPIN_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user/rio.service.d"
 DROPIN_FILE="${DROPIN_DIR}/gpu.conf"
 
 pref="auto"

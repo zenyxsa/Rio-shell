@@ -3,7 +3,7 @@
 -- ─────────────────────────────────────────────────────────────────────────────
 -- Docs: https://wiki.hypr.land/configuring/core/autostart/
 --
--- The Rio shell is not here: inir.service starts it with Hyprland's session
+-- The Rio shell is not here: rio.service starts it with Hyprland's session
 -- (hyprland-session.target). A line for it here would give you two shells.
 -- ─────────────────────────────────────────────────────────────────────────────
 

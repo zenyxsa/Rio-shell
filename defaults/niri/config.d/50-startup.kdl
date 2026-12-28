@@ -25,5 +25,5 @@ spawn-at-startup "bash" "-c" "wl-paste --type image --watch inir __clipboard-ima
 // family you use). Spawning another agent here would take its place.
 
 // ── Rio shell ──────────────────────────────────────────────────────────────
-// Rio is managed by the user systemd service (inir.service).
+// Rio is managed by the user systemd service (rio.service).
 // Do not add a compositor startup entry here or you'll get two shells.

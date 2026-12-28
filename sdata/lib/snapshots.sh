@@ -125,14 +125,14 @@ restore_snapshot() {
     local runtime_target="${XDG_CONFIG_HOME}/quickshell/inir"
     local runtime_launcher="${runtime_target}/scripts/inir"
     local bin_launcher="${XDG_BIN_HOME:-$HOME/.local/bin}/inir"
-    local service_unit="$XDG_CONFIG_HOME/systemd/user/inir.service"
+    local service_unit="$XDG_CONFIG_HOME/systemd/user/rio.service"
     local service_before="" service_tmp
     # Only restore a regular unit that exactly matches the currently installed
     # payload. Leave personal units, masks, symlinks and drop-ins alone.
     if [[ -f "$service_unit" && ! -L "$service_unit" &&
-          -f "$runtime_target/assets/systemd/inir.service" &&
-          -f "$backup_runtime/assets/systemd/inir.service" ]] &&
-        cmp -s "$service_unit" <(render_inir_user_service "$runtime_target/assets/systemd/inir.service" "$bin_launcher"); then
+          -f "$runtime_target/assets/systemd/rio.service" &&
+          -f "$backup_runtime/assets/systemd/rio.service" ]] &&
+        cmp -s "$service_unit" <(render_inir_user_service "$runtime_target/assets/systemd/rio.service" "$bin_launcher"); then
         service_before="$(sha256sum < "$service_unit")" || return 1
     fi
     if [[ ! -f "$runtime_launcher" ]]; then
@@ -140,7 +140,7 @@ restore_snapshot() {
         return 1
     fi
     if ! bash "$runtime_launcher" stop -c "$runtime_target"; then
-        log_error "Could not stop the shell before restoring the snapshot; stop it with: systemctl --user stop inir.service, then ./setup rollback"
+        log_error "Could not stop the shell before restoring the snapshot; stop it with: systemctl --user stop rio.service, then ./setup rollback"
         return 1
     fi
     
@@ -186,11 +186,11 @@ restore_snapshot() {
     if [[ -n "$service_before" && -f "$service_unit" && ! -L "$service_unit" &&
           "$(sha256sum < "$service_unit")" == "$service_before" ]]; then
         service_tmp="$(mktemp "${service_unit}.rollback.XXXXXXXX")" || return 1
-        if ! render_inir_user_service "$runtime_target/assets/systemd/inir.service" "$bin_launcher" > "$service_tmp" ||
+        if ! render_inir_user_service "$runtime_target/assets/systemd/rio.service" "$bin_launcher" > "$service_tmp" ||
             ! chmod --reference="$service_unit" "$service_tmp" ||
             ! mv -T "$service_tmp" "$service_unit"; then
             rm -f -- "$service_tmp"
-            log_error "Could not restore the managed inir.service"
+            log_error "Could not restore the managed rio.service"
             return 1
         fi
         if has_usable_systemd_user_manager; then

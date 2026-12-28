@@ -1,6 +1,6 @@
 # 50 — Programs started with the session (a change needs a restart)
 #
-# Rio itself is not here: inir.service starts it with umbriel.service (`inir service enable` wires it), so a crash
+# Rio itself is not here: rio.service starts it with umbriel.service (`inir service enable` wires it), so a crash
 # restarts the shell and logging out stops it. Adding it here too would give you two shells. Without a systemd user
 # manager (Void), runit-session.sh below hands the session to Rio's runit service instead; with one it does nothing.
 

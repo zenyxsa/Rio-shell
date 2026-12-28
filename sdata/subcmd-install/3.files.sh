@@ -163,15 +163,15 @@ case "${SKIP_QUICKSHELL}" in
     repair_legacy_niri_shell_startup >/dev/null 2>&1 || true
     local _service_refresh_status=1
     local _service_dir="${XDG_CONFIG_HOME}/systemd/user"
-    local _service_asset="${REPO_ROOT}/assets/systemd/inir.service"
-    local _service_target="${_service_dir}/inir.service"
+    local _service_asset="${REPO_ROOT}/assets/systemd/rio.service"
+    local _service_target="${_service_dir}/rio.service"
 
     if $_use_systemd && [[ -f "$_service_asset" ]]; then
       mkdir -p "$_service_dir"
 
       if inir_user_service_is_masked; then
-        systemctl --user unmask inir.service >/dev/null 2>&1 || true
-        systemctl --user unmask --runtime inir.service >/dev/null 2>&1 || true
+        systemctl --user unmask rio.service >/dev/null 2>&1 || true
+        systemctl --user unmask --runtime rio.service >/dev/null 2>&1 || true
         rm -f "$_service_target"
       fi
 
@@ -189,7 +189,7 @@ case "${SKIP_QUICKSHELL}" in
       if ensure_user_inir_service_enabled; then
         log_success "User Rio Shell service enabled (wired to your compositor: Niri, Umbriel or both)"
       else
-        log_warning "Could not wire inir.service to niri.service or umbriel.service — run 'inir service enable'"
+        log_warning "Could not wire rio.service to niri.service or umbriel.service — run 'inir service enable'"
       fi
     fi
 
