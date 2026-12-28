@@ -63,6 +63,8 @@ install -Dm755 "$INSTALL_DIR/scripts/rio" "$BIN_DIR/rio"
 # Guarantee bundled iris + prism plugins are linked into the live runtime even
 # if setup exited early or ran with --skip-deps on a fresh device.
 RUNTIME_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/inir"
+CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/inir"
+CONFIG_FILE="$CONFIG_DIR/config.json"
 if [[ -f "$INSTALL_DIR/assets/rio-plugins.tar.gz" ]]; then
     DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/inir"
     mkdir -p "$DATA_DIR/plugins" "$RUNTIME_DIR/modules"
@@ -75,6 +77,46 @@ if [[ -f "$INSTALL_DIR/assets/rio-plugins.tar.gz" ]]; then
     printf 'iris\nprism\n' > "$DATA_DIR/plugins.list"
     printf 'iris\nprism\n' > "$RUNTIME_DIR/plugins.list"
 fi
+
+# Seed a preconfigured Rio Shell config on fresh devices (never overwrites an existing config).
+if [[ ! -f "$CONFIG_FILE" && -f "$INSTALL_DIR/defaults/config.json" ]]; then
+    say "Applying preconfigured Rio Shell defaults..."
+    mkdir -p "$CONFIG_DIR"
+    if command -v jq >/dev/null 2>&1; then
+        jq '
+            .panelFamily = "iris"
+            | .familyCycle = ["iris"]
+            | .iris.surround.music = "widget"
+            | .iris.dock.launcher = true
+            | .iris.dock.notch = true
+            | .iris.dock.autoHide = false
+            | .iris.dock.reserveSpace = true
+            | .background.edgeWidgets.organic.enable = true
+            | .background.edgeWidgets.organic.shape = "ribbon"
+            | .background.edgeWidgets.organic.opacity = 0
+            | .background.edgeWidgets.organic.edges = ["bottom"]
+        ' "$INSTALL_DIR/defaults/config.json" > "$CONFIG_FILE"
+    else
+        cp -a "$INSTALL_DIR/defaults/config.json" "$CONFIG_FILE"
+    fi
+fi
+
+# Ensure bundled systemd user service is installed and ready on fresh devices.
+SERVICE_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
+if [[ -f "$INSTALL_DIR/assets/systemd/inir.service" ]] && command -v systemctl >/dev/null 2>&1; then
+    mkdir -p "$SERVICE_DIR"
+    [[ -f "$SERVICE_DIR/inir.service" ]] || cp -a "$INSTALL_DIR/assets/systemd/inir.service" "$SERVICE_DIR/inir.service"
+    systemctl --user daemon-reload >/dev/null 2>&1 || true
+    if [[ -n "${NIRI_SOCKET:-}${WAYLAND_DISPLAY:-}" ]]; then
+        say "Starting Rio Shell service..."
+        systemctl --user restart inir.service >/dev/null 2>&1 || true
+    fi
+fi
+
+case ":${PATH}:" in
+    *":${BIN_DIR}:"*) ;;
+    *) say "Note: add $BIN_DIR to your PATH to run 'rio' from any terminal." ;;
+esac
 
 printf '\n'
 ok "Rio Shell is installed!"
