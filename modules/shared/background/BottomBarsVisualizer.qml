@@ -86,7 +86,7 @@ PanelWindow {
         for (let i = 0; i < shapes.length; i++) {
             const s = shapes[i]
             if (s && s.id === "dock" && Number(s.width) > 0) {
-                const shoulder = Math.max(0, Number(s.fuse ?? 0)) + 18
+                const shoulder = Math.round(Math.max(0, Number(s.fuse ?? 0)) * 0.35) + 10
                 return Math.max(120, Math.ceil(Number(s.width) / 2 + shoulder))
             }
         }
@@ -120,7 +120,7 @@ PanelWindow {
             id: barsScene
             anchors.fill: parent
 
-            readonly property int count: 34
+            readonly property int count: 40
             readonly property int gap: 5
             readonly property int baseAvailW: Math.max(100, Math.floor(barsScene.width / 2 - root.baseDockClearHalf - root.sidePad))
             // Compute bar width from the original 33-column baseline fit so adding
@@ -215,7 +215,7 @@ PanelWindow {
             id: ledScene
             anchors.fill: parent
 
-            readonly property int count: 28
+            readonly property int count: 34
             readonly property int gap: 6
             readonly property int segGap: 5
             readonly property int baseAvailW: Math.max(100, Math.floor(ledScene.width / 2 - root.baseDockClearHalf - root.sidePad))
