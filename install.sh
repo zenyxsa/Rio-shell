@@ -86,7 +86,11 @@ if [[ ! -f "$CONFIG_FILE" && -f "$INSTALL_DIR/defaults/config.json" ]]; then
         jq '
             .panelFamily = "iris"
             | .familyCycle = ["iris"]
+            | .iris.bar.design = "status"
             | .iris.surround.music = "widget"
+            | .iris.surround.musicEdges = "all"
+            | .iris.surround.radius = 34
+            | .iris.surround.thickness = 12
             | .iris.dock.launcher = true
             | .iris.dock.notch = true
             | .iris.dock.autoHide = false
