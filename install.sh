@@ -60,6 +60,22 @@ bash ./setup install "$@"
 # Ensure ~/.local/bin/rio always points to the independent Rio Shell updater/CLI.
 install -Dm755 "$INSTALL_DIR/scripts/rio" "$BIN_DIR/rio"
 
+# Guarantee bundled iris + prism plugins are linked into the live runtime even
+# if setup exited early or ran with --skip-deps on a fresh device.
+RUNTIME_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/inir"
+if [[ -f "$INSTALL_DIR/assets/rio-plugins.tar.gz" ]]; then
+    DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/inir"
+    mkdir -p "$DATA_DIR/plugins" "$RUNTIME_DIR/modules"
+    if [[ ! -d "$DATA_DIR/plugins/iris" || ! -d "$DATA_DIR/plugins/prism" ]]; then
+        tar -xzf "$INSTALL_DIR/assets/rio-plugins.tar.gz" -C "$DATA_DIR/plugins"
+    fi
+    for _p in iris prism; do
+        [[ -d "$DATA_DIR/plugins/$_p" ]] && ln -sfn "$DATA_DIR/plugins/$_p" "$RUNTIME_DIR/modules/$_p"
+    done
+    printf 'iris\nprism\n' > "$DATA_DIR/plugins.list"
+    printf 'iris\nprism\n' > "$RUNTIME_DIR/plugins.list"
+fi
+
 printf '\n'
 ok "Rio Shell is installed!"
 say "Start:  rio run"
