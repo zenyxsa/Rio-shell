@@ -1279,6 +1279,45 @@ Singleton {
         return false
     }
 
+    property var _maxToEdgesCooldown: ({})
+
+    // Titlebar double-click sends xdg_toplevel::set_maximized, which Niri runs
+    // as borderless maximize-window-to-edges (overlapping Rio's frame/corners).
+    // Convert it into maximize-column (Super+F) while leaving true fullscreen
+    // (games, video players) untouched.
+    function _maybeConvertMaxToEdges(win, prevLayout, nextLayout) {
+        if (!root.actionReady || !win || !prevLayout || !nextLayout || win.is_floating)
+            return
+        const pOff = prevLayout.window_offset_in_tile
+        const nOff = nextLayout.window_offset_in_tile
+        const nWin = nextLayout.window_size
+        const nTile = nextLayout.tile_size
+        if (!Array.isArray(pOff) || !Array.isArray(nOff) || !Array.isArray(nWin) || !Array.isArray(nTile))
+            return
+        const hadBorder = pOff[0] > 0 || pOff[1] > 0
+        const lostBorder = nOff[0] === 0 && nOff[1] === 0 && nTile[0] === nWin[0] && nTile[1] === nWin[1]
+        if (!hadBorder || !lostBorder)
+            return
+        const ws = root.workspaces?.[win.workspace_id]
+        const out = ws ? root.outputs?.[ws.output] : null
+        const logical = out?.logical
+        if (logical && nWin[0] >= logical.width && nWin[1] >= logical.height)
+            return
+        const aid = String(win.app_id ?? "").toLowerCase()
+        if (/^(gamescope|steam_app_|dota2|cs2|lutris|heroic|minecraft|wine)/.test(aid))
+            return
+        const now = Date.now()
+        if ((root._maxToEdgesCooldown[win.id] ?? 0) > now)
+            return
+        const nextCd = Object.assign({}, root._maxToEdgesCooldown)
+        nextCd[win.id] = now + 700
+        root._maxToEdgesCooldown = nextCd
+        if (!win.is_focused)
+            send({ "Action": { "FocusWindow": { "id": win.id } } })
+        send({ "Action": { "MaximizeWindowToEdges": {} } })
+        send({ "Action": { "MaximizeColumn": {} } })
+    }
+
     function handleWindowLayoutsChanged(data) {
         if (!data.changes)
             return
@@ -1296,6 +1335,7 @@ Singleton {
             if (windowIndex < 0)
                 continue
 
+            const prevLayout = updatedWindows[windowIndex].layout
             const updatedWindow = {}
             for (var prop in updatedWindows[windowIndex]) {
                 updatedWindow[prop] = updatedWindows[windowIndex][prop]
@@ -1303,6 +1343,7 @@ Singleton {
             updatedWindow.layout = layoutData
             updatedWindows[windowIndex] = updatedWindow
             hasChanges = true
+            root._maybeConvertMaxToEdges(updatedWindow, prevLayout, layoutData)
         }
 
         if (!hasChanges)
