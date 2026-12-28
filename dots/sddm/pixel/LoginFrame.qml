@@ -1,4 +1,4 @@
-// iRiS login, Frame ("Marco"): the picture hung like a work, sharp and untouched, in a mat of the desktop's own surface
+// Rio login, Frame ("Marco"): the picture hung like a work, sharp and untouched, in a mat of the desktop's own surface
 // colour; everything you need sits on the mat's lower band, like the placard under a painting.
 import QtQuick 2.15
 import QtQuick.Effects

@@ -1,5 +1,5 @@
 -- ─────────────────────────────────────────────────────────────────────────────
--- iNiR — Hyprland configuration (Hyprland 0.55 or newer: Lua config)
+-- Rio — Hyprland configuration (Hyprland 0.55 or newer: Lua config)
 -- ─────────────────────────────────────────────────────────────────────────────
 --
 -- Split into modular files under config.d/ so you can edit one section without
@@ -11,14 +11,14 @@
 --   40  Environment variables (Qt, XDG, theming)
 --   50  Processes started at login
 --   60  Animations
---   70  Key bindings (iNiR shell + window management)
---   80  Layer rules (iNiR's surfaces)
+--   70  Key bindings (Rio shell + window management)
+--   80  Layer rules (Rio's surfaces)
 --   90  Your personal overrides (never touched by updates)
 --
--- iNiR writes two more files and never touches yours:
+-- Rio writes two more files and never touches yours:
 --   60-from-niri  your Niri keyboard and the keys you added there
 --                 (`inir compositor sync`; only where Niri is set up)
---   95-settings   what you change in iNiR's Settings; it loads last
+--   95-settings   what you change in Rio's Settings; it loads last
 --
 -- Updates bring each of these files up to date unless you changed it.
 -- Docs: https://wiki.hypr.land/configuring/
@@ -34,7 +34,7 @@ require("./config.d/70-binds")
 require("./config.d/80-layer-rules")
 pcall(require, "./config.d/60-from-niri")
 
--- Colours iNiR writes from your wallpaper and theme (borders), refreshed on every theme change.
+-- Colours Rio writes from your wallpaper and theme (borders), refreshed on every theme change.
 pcall(require, "~/.local/state/quickshell/user/generated/hyprland-colors.lua")
 
 require("./config.d/90-user-extra")

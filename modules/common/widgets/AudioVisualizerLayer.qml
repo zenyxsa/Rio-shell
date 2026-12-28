@@ -6,7 +6,7 @@ import qs.modules.common
 import qs.services
 import qs.services.deferred
 
-// Shared presentation layer for iNiR's internal Cava consumers.
+// Shared presentation layer for Rio's internal Cava consumers.
 // CavaService owns audio acquisition; this item owns only rendering/response.
 Item {
     id: root

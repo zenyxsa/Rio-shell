@@ -1,4 +1,4 @@
-# Snapshot system for iNiR
+# Snapshot system for Rio
 # Time-machine style backups before updates
 # This script is meant to be sourced.
 
@@ -73,7 +73,7 @@ restore_snapshot() {
     }
     commit_before="$(jq -r '.commit_before // "unknown"' "$meta")"
     schema="$(jq -r '.schema // 1' "$meta")"
-    # Complete schema-2 snapshots belong to the binary. The reader below is for the shape iNiR 3.2 and older wrote.
+    # Complete schema-2 snapshots belong to the binary. The reader below is for the shape Rio 3.2 and older wrote.
     if [[ "$schema" == 2 && ( "$(jq -r '.native_restore // false' "$meta")" == true ||
           ( -d "$snapshot_dir/hub" && -f "$snapshot_dir/installed-version.json" ) ) ]]; then
         local action=snapshot-restore expect="" cli_dest=""
@@ -343,7 +343,7 @@ realign_repo_to_remote() {
 show_repo_realign_guidance() {
     local branch="${1:-$(get_update_tracking_branch)}"
     tui_info "Recovery check: inir update --realign"
-    tui_dim "  iNiR realigns only a clean ${branch} checkout that Git can prove still belongs to the previous origin/${branch} history."
+    tui_dim "  Rio realigns only a clean ${branch} checkout that Git can prove still belongs to the previous origin/${branch} history."
     tui_dim "  Stash uncommitted changes first. Local commits and detached checkouts are never reset by this recovery path."
 }
 

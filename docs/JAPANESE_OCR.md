@@ -1,14 +1,14 @@
 # Japanese OCR study card
 
-iNiR can read Japanese from any part of your screen: games, manga, images, PDFs and video. You draw a box around the text, and the words it finds are looked up in a dictionary that runs on your computer.
+Rio can read Japanese from any part of your screen: games, manga, images, PDFs and video. You draw a box around the text, and the words it finds are looked up in a dictionary that runs on your computer.
 
 ## Set it up
 
 1. Open **Settings › Tools › Snipping**.
 2. Under **Snipping & OCR**, set **Text language** to **Japanese** for horizontal text, or **Japanese (vertical)** for vertical manga and books. **Japanese + English** is there for mixed text.
-3. Under **Japanese study assistant**, press **Install Japanese dictionary (~37 MB)**. iNiR downloads and indexes the Jitendex dictionary for you. Lookups work offline after that.
+3. Under **Japanese study assistant**, press **Install Japanese dictionary (~37 MB)**. Rio downloads and indexes the Jitendex dictionary for you. Lookups work offline after that.
 
-If Tesseract is missing its Japanese data, iNiR uses the copy your system has. Otherwise it downloads the data once into `~/.local/share/inir/tessdata/`, without sudo.
+If Tesseract is missing its Japanese data, Rio uses the copy your system has. Otherwise it downloads the data once into `~/.local/share/inir/tessdata/`, without sudo.
 
 ## Look up text
 
@@ -33,4 +33,4 @@ You don't need Anki for OCR or lookups. To add cards, open Anki Desktop with the
 
 ## Ready-made decks
 
-**Ready-made Japanese study decks** lists Kaishi 1.5k, Manabi 2.7k and Niponismo. iNiR downloads the latest `.apkg` to your Downloads folder and opens it for import. The decks are not bundled with iNiR.
+**Ready-made Japanese study decks** lists Kaishi 1.5k, Manabi 2.7k and Niponismo. Rio downloads the latest `.apkg` to your Downloads folder and opens it for import. The decks are not bundled with Rio.

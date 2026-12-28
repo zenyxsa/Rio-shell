@@ -12,7 +12,7 @@ import qs.modules.common.widgets
 import qs.modules.shared.background.widgets
 import "root:modules/common/functions/LyricsMath.js" as LyricsMath
 
-// Lyrics on the desktop: iRiS and Prism draw their own faces; Material draws three styles:
+// Lyrics on the desktop: Rio and Prism draw their own faces; Material draws three styles:
 //   - "words": word-by-word pop-in as each word is sung, with occasional outline words
 //   - "karaoke": current line fills letter by letter as it is sung, with the next line waiting
 //   - "classic": 3-line scrolling view (previous, active, next)

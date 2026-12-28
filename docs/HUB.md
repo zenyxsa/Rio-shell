@@ -9,7 +9,7 @@ about the extras.
 
 - Material: **Settings › Hub**
 - Waffle: **Waffle Settings › Hub**
-- iRiS: **iRiS Settings › Community Hub**, in the footer under the list
+- Rio: **Rio Settings › Community Hub**, in the footer under the list
 - NiHiL: **NiHiL Settings › Hub**
 
 ## Find things
@@ -27,7 +27,7 @@ page you say yours: 👍 or 👎, then the reactions it already has, and one sma
 pill (or press it) and type: "pregnant" finds 🫃, Enter picks the first. A second tap takes a vote or reaction back;
 up to 12 reactions per item. Its page also says how many people have it and what changed in its last versions.
 
-Your votes and reactions live in your own `config.json` (`hub.social`), like the rest of your shell. iNiR publishes
+Your votes and reactions live in your own `config.json` (`hub.social`), like the rest of your shell. Rio publishes
 them, with the items you installed, to public Nostr relays, signed by a key made on this computer
 (`~/.local/state/inir/hub/key`, never in `config.json`): no name, no account, no server of ours. An item's page reads the
 relays when you open the Hub, so what others gave shows within minutes; the catalogue's own counts are made once a
@@ -38,8 +38,8 @@ out of every count; `inir hub social` publishes by hand.
 
 Each row says where the item shows up in your family and which permissions it asks for. Press **Get** to install it. Then:
 
-- **Add to desktop** (Material) and **Use** (iRiS) put a widget on your desktop.
-- **Use** switches to a colour theme or an iRiS theme.
+- **Add to desktop** (Material) and **Use** (Rio) put a widget on your desktop.
+- **Use** switches to a colour theme or an Rio theme.
 - **Update** appears when a newer version is out. **Update N** (N is how many are waiting) does every one, and so does `inir update`. The
   update check posts a notice when your items have new versions.
 - **Remove** is on the item's page. It deletes the item's files and nothing else.
@@ -48,11 +48,11 @@ If a folder you made already has the item's name, the card says **Name taken**, 
 
 | Kind | Shows up |
 | --- | --- |
-| Designs | iRiS's Settings › Style › Design: another iRiS, its own colour, type, shapes, edges and motion |
+| Designs | Rio's Settings › Style › Design: another Rio, its own colour, type, shapes, edges and motion |
 | Components | Beside the family they are worn with: a panel, a corner or a tool with its own keybind |
-| Widgets | Material's desktop, the iRiS Island, Waffle's Widgets panel |
+| Widgets | Material's desktop, the Rio Island, Waffle's Widgets panel |
 | Colour themes | Settings › Themes, beside your own |
-| iRiS themes | The iRiS theme list, beside the built-in ones |
+| Rio themes | The Rio theme list, beside the built-in ones |
 | Web apps | A tab in Material's left sidebar |
 
 In Waffle, **Waffle Settings › Waffle Style › Show your widgets** hides the hub widgets from the Widgets panel.
@@ -76,7 +76,7 @@ have it, its page says why and **Remove** takes it off. **Report** on any item's
 
 The official catalogue is always read. To add another, use **Sources** at the bottom of the Hub page and paste the address of an `index.json`, or a folder that has one. If two sources list the same item, the first one wins.
 
-On iNiR's `main` the Hub is the published catalogue. A checkout on `prerelease` (`inir channel prerelease`) also reads the hub's `prerelease`, so
+On Rio's `main` the Hub is the published catalogue. A checkout on `prerelease` (`inir channel prerelease`) also reads the hub's `prerelease`, so
 `inir update` brings the newest families, Designs and widgets with the newest base. Going back to `main` takes the
 published ones again.
 

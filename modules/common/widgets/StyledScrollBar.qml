@@ -17,7 +17,7 @@ ScrollBar {
         radius: width / 2
         color: Appearance.colors.colOnSurfaceVariant
         
-        // A family that keeps them quiet (flag `quietScrollbars`, iRiS) shows it only under the pointer: a bar flashing
+        // A family that keeps them quiet (flag `quietScrollbars`, Rio) shows it only under the pointer: a bar flashing
         // on every wheel turn fights its pages.
         readonly property bool shows: Plugins.flag(Plugins.active, "quietScrollbars") ? (root.hovered || root.pressed) : root.active
         opacity: root.policy === ScrollBar.AlwaysOn || (shows && root.size < 1.0) ? 0.5 : 0

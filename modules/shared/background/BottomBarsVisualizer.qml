@@ -56,9 +56,42 @@ PanelWindow {
     implicitHeight: 232
 
     readonly property int ledSegments: 12
-    readonly property int dockClearHalf: 230
+    readonly property int baseDockClearHalf: 230
     readonly property int sidePad: 38
     readonly property int bottomPad: 30
+
+    // Dynamically probe IrisState.dockBody when the iris family plugin is loaded
+    // so modules/shared/ keeps no hard import on a plugin module.
+    property var _irisState: null
+    Component.onCompleted: {
+        try {
+            const probe = Qt.createQmlObject(
+                'import QtQuick; import qs.modules.iris.state; QtObject { readonly property var ref: IrisState }',
+                root,
+                "BottomBarsVisualizerDockProbe"
+            )
+            if (probe) root._irisState = probe.ref
+        } catch (e) {
+            // Fallback to baseDockClearHalf if iris state module is unavailable.
+        }
+    }
+
+    // Track the live Dock half-width (+ welded shoulder & breathing gap) so
+    // opening more apps cleanly clears the equalizer wings with zero overlap.
+    readonly property int dockClearHalf: {
+        const state = root._irisState
+        if (!state) return root.baseDockClearHalf
+        const name = root.screen?.name ?? ""
+        const shapes = state.dockBody?.[name] ?? []
+        for (let i = 0; i < shapes.length; i++) {
+            const s = shapes[i]
+            if (s && s.id === "dock" && Number(s.width) > 0) {
+                const shoulder = Math.max(0, Number(s.fuse ?? 0)) + 18
+                return Math.max(120, Math.ceil(Number(s.width) / 2 + shoulder))
+            }
+        }
+        return root.baseDockClearHalf
+    }
 
     CavaProcess {
         id: cava
@@ -89,13 +122,15 @@ PanelWindow {
 
             readonly property int count: 34
             readonly property int gap: 5
-            readonly property int availW: Math.max(100, Math.floor(barsScene.width / 2 - root.dockClearHalf - root.sidePad))
-            // Compute bar width from the original 33-column fit so adding one
-            // column extends only toward the Dock without moving the outer edges.
-            readonly property int colW: Math.max(5, Math.floor((barsScene.availW - 32 * barsScene.gap) / 33))
+            readonly property int baseAvailW: Math.max(100, Math.floor(barsScene.width / 2 - root.baseDockClearHalf - root.sidePad))
+            // Compute bar width from the original 33-column baseline fit so adding
+            // one column or resizing the Dock never moves the outer edges.
+            readonly property int colW: Math.max(5, Math.floor((barsScene.baseAvailW - 32 * barsScene.gap) / 33))
             readonly property int grpW: barsScene.count * barsScene.colW + (barsScene.count - 1) * barsScene.gap
             readonly property int grpH: Math.max(40, barsScene.height - root.bottomPad - 6)
             readonly property int centerX: Math.round(barsScene.width / 2)
+            readonly property int leftMaxX: barsScene.centerX - root.dockClearHalf
+            readonly property int rightMinX: barsScene.centerX + root.dockClearHalf
 
             Item {
                 id: leftBars
@@ -110,10 +145,14 @@ PanelWindow {
                         id: leftBarSlot
                         required property int index
                         readonly property real lvl: root.levelAt(index, barsScene.count)
+                        readonly property bool clearOfDock: (leftBars.x + x + width) <= barsScene.leftMaxX
                         x: index * (barsScene.colW + barsScene.gap)
                         y: 0
                         width: barsScene.colW
                         height: leftBars.height
+                        opacity: clearOfDock ? 1 : 0
+                        visible: opacity > 0.01
+                        Behavior on opacity { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
 
                         Rectangle {
                             width: leftBarSlot.width
@@ -143,10 +182,14 @@ PanelWindow {
                         id: rightBarSlot
                         required property int index
                         readonly property real lvl: root.levelAt(barsScene.count - 1 - index, barsScene.count)
+                        readonly property bool clearOfDock: (rightBars.x + x) >= barsScene.rightMinX
                         x: index * (barsScene.colW + barsScene.gap)
                         y: 0
                         width: barsScene.colW
                         height: rightBars.height
+                        opacity: clearOfDock ? 1 : 0
+                        visible: opacity > 0.01
+                        Behavior on opacity { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
 
                         Rectangle {
                             width: rightBarSlot.width
@@ -175,14 +218,16 @@ PanelWindow {
             readonly property int count: 28
             readonly property int gap: 6
             readonly property int segGap: 5
-            readonly property int availW: Math.max(100, Math.floor(ledScene.width / 2 - root.dockClearHalf - root.sidePad))
-            // Keep column width from the 26-column fit so the 2 extra columns
-            // fill strictly toward the Dock without moving either outer edge.
-            readonly property int colW: Math.max(5, Math.floor((ledScene.availW - 25 * ledScene.gap) / 26))
+            readonly property int baseAvailW: Math.max(100, Math.floor(ledScene.width / 2 - root.baseDockClearHalf - root.sidePad))
+            // Keep column width from the 26-column baseline fit so the extra columns
+            // and live Dock clearance never move either outer edge.
+            readonly property int colW: Math.max(5, Math.floor((ledScene.baseAvailW - 25 * ledScene.gap) / 26))
             readonly property int grpW: ledScene.count * ledScene.colW + (ledScene.count - 1) * ledScene.gap
             readonly property int grpH: Math.max(40, ledScene.height - root.bottomPad - 6)
             readonly property int segH: Math.max(4, Math.floor((ledScene.grpH - (root.ledSegments - 1) * ledScene.segGap) / root.ledSegments))
             readonly property int centerX: Math.round(ledScene.width / 2)
+            readonly property int leftMaxX: ledScene.centerX - root.dockClearHalf
+            readonly property int rightMinX: ledScene.centerX + root.dockClearHalf
 
             Item {
                 id: leftLeds
@@ -197,10 +242,14 @@ PanelWindow {
                         id: leftLedCol
                         required property int index
                         readonly property real lvl: root.levelAt(index, ledScene.count)
+                        readonly property bool clearOfDock: (leftLeds.x + x + width) <= ledScene.leftMaxX
                         x: index * (ledScene.colW + ledScene.gap)
                         y: 0
                         width: ledScene.colW
                         height: leftLeds.height
+                        opacity: clearOfDock ? 1 : 0
+                        visible: opacity > 0.01
+                        Behavior on opacity { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
 
                         Repeater {
                             model: root.ledSegments
@@ -234,10 +283,14 @@ PanelWindow {
                         id: rightLedCol
                         required property int index
                         readonly property real lvl: root.levelAt(ledScene.count - 1 - index, ledScene.count)
+                        readonly property bool clearOfDock: (rightLeds.x + x) >= ledScene.rightMinX
                         x: index * (ledScene.colW + ledScene.gap)
                         y: 0
                         width: ledScene.colW
                         height: rightLeds.height
+                        opacity: clearOfDock ? 1 : 0
+                        visible: opacity > 0.01
+                        Behavior on opacity { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
 
                         Repeater {
                             model: root.ledSegments

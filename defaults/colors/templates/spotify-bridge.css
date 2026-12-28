@@ -1,4 +1,4 @@
-/* === iNiR CSS variable bridge - auto-generated, do not edit === */
+/* === Rio CSS variable bridge - auto-generated, do not edit === */
 :root {
   --spice-text:                #${hex_on_surface};
   --spice-subtext:             #${hex_on_surface_variant};
@@ -49,4 +49,4 @@
   --spice-rgb-misc:            ${rgb_outline};
   --spice-rgb-main-secondary:  ${rgb_surface_container};
 }
-/* === end iNiR CSS variable bridge === */
+/* === end Rio CSS variable bridge === */

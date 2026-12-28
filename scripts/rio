@@ -28,11 +28,12 @@ _rio_find_repo() {
 _rio_sync_runtime() {
     local repo="$1"
     local target="$RUNTIME_DIR"
-    mkdir -p "$target"
+    mkdir -p "$target/modules"
     local item
-    for item in shell.qml VERSION modules services scripts sdata assets defaults; do
+    for item in shell.qml welcome.qml settings.qml killDialog.qml GlobalStates.qml VERSION modules/background modules/common modules/shared services scripts sdata assets defaults translations dots; do
         if [[ -e "$repo/$item" ]]; then
             rm -rf "${target:?}/$item"
+            mkdir -p "$(dirname "$target/$item")"
             cp -a "$repo/$item" "$target/$item"
         fi
     done
@@ -43,7 +44,12 @@ _rio_sync_runtime() {
         local data_dir="${XDG_DATA_HOME:-$HOME/.local/share}/inir"
         mkdir -p "$data_dir/plugins"
         tar -xzf "$repo/assets/rio-plugins.tar.gz" -C "$data_dir/plugins"
-        printf 'iris\n' > "$data_dir/plugins.list"
+        local p
+        for p in iris prism; do
+            [[ -d "$data_dir/plugins/$p" ]] && ln -sfn "$data_dir/plugins/$p" "$target/modules/$p"
+        done
+        printf 'iris\nprism\n' > "$data_dir/plugins.list"
+        printf 'iris\nprism\n' > "$target/plugins.list"
     fi
 }
 

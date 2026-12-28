@@ -1,4 +1,4 @@
-# Options parser for iNiR installer
+# Options parser for Rio installer
 # This script is meant to be sourced.
 
 # shellcheck shell=bash

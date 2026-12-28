@@ -460,7 +460,7 @@ home_build_runs() {
 
 # ── Umbriel from source ──────────────────────────────────────────────────────────────────────────────────────────
 # Where no repository packages Umbriel (AerynOS, Void), setup builds it and xdg-desktop-portal-umbriel (screen
-# sharing) into /usr/local, which no package manager touches. Neither has releases: the pins are the commits iNiR's
+# sharing) into /usr/local, which no package manager touches. Neither has releases: the pins are the commits Rio's
 # defaults/umbriel was last proved on in a VM (the portal's is the one Noctalia's own Debian packages carry). A
 # distro's provider_umbriel installs the build dependencies, then calls build_umbriel_source. The record says what is
 # built; doctor asks for a rebuild when a pin moves or a library under either program went away.

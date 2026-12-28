@@ -1,5 +1,5 @@
 /* inir-webkit-theme: a GTK 3 module that gives every WebKitGTK view in the process a user stylesheet
- * read from a file, and swaps it whenever the file changes. iNiR loads it into WebKitGTK apps that have
+ * read from a file, and swaps it whenever the file changes. Rio loads it into WebKitGTK apps that have
  * no theme hook of their own (LiMusic) through GTK_MODULES on their launcher.
  *
  * Built with no headers on purpose: every GLib, GTK and WebKit symbol is resolved at runtime from the

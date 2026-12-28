@@ -1655,7 +1655,7 @@ Singleton {
 		if (direct.length > 0) return direct;
 		const offered = root.offeredCovers[String(player?.metadata?.["xesam:url"] ?? "")] ?? "";
 		if (offered.length > 0) return offered;
-		// A player the family itself runs can know its cover better (iRiS's anime: verb `media.cover`).
+		// A player the family itself runs can know its cover better (Rio's anime: verb `media.cover`).
 		const familyCover = GlobalStates.familyVerb("media", "cover")?.(player) ?? "";
 		if (familyCover.length > 0) return familyCover;
 		const videoId = root._extractYoutubeVideoId(

@@ -1,8 +1,8 @@
 -- ─────────────────────────────────────────────────────────────────────────────
 -- 90 — Your personal overrides
 -- ─────────────────────────────────────────────────────────────────────────────
--- Loaded after iNiR's files, so anything here wins over them; only what you
--- change in Settings (95-settings.lua) loads later. iNiR updates never touch
+-- Loaded after Rio's files, so anything here wins over them; only what you
+-- change in Settings (95-settings.lua) loads later. Rio updates never touch
 -- this file.
 --
 -- Examples:

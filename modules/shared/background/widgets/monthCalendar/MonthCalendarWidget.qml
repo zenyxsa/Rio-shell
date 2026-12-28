@@ -135,7 +135,7 @@ AbstractBackgroundWidget {
         }
         return cells
     }
-    // A tapped day is read in the line under the month (what is on it, or that nothing is), as the iRiS face does;
+    // A tapped day is read in the line under the month (what is on it, or that nothing is), as the Rio face does;
     // the same day again, the today key or another month lets it go.
     property var picked: null
     readonly property bool picks: !root.compact && !GlobalStates.widgetEditMode

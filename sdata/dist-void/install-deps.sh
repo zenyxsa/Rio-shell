@@ -1,4 +1,4 @@
-# Install dependencies for iNiR on Void Linux
+# Install dependencies for Rio on Void Linux
 # This script is meant to be sourced, not run directly.
 
 # shellcheck shell=bash

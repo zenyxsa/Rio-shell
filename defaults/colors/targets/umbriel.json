@@ -3,6 +3,8 @@
   "label": "Umbriel",
   "native": "umbriel",
   "category": "compositor",
-  "inputs": ["colors.json"],
-  "description": "Window borders, the overview, tab and title bars and Umbriel's own panels in the theme's colours; the blur iRiS's compositor glass asks for."
+  "inputs": [
+    "colors.json"
+  ],
+  "description": "Window borders, the overview, tab and title bars and Umbriel's own panels in the theme's colours; the blur Rio's compositor glass asks for."
 }

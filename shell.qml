@@ -1,7 +1,7 @@
 //@ pragma UseQApplication
 //@ pragma NativeTextRendering
 //@ pragma ShellId inir
-// The shell's own windows are its Settings (iRiS's window mode): they wear iNiR Settings' desktop entry and icon.
+// The shell's own windows are its Settings (Rio's window mode): they wear Rio Settings' desktop entry and icon.
 //@ pragma AppId inir-settings
 //@ pragma Env QS_NO_RELOAD_POPUP=1
 //@ pragma DefaultEnv QT_LOGGING_RULES=quickshell.dbus.properties=false;quickshell.dbus.objectmanager.warning=false;qt.qpa.wayland.textinput.warning=false
@@ -384,7 +384,7 @@ ShellRoot {
         }
 
         // A family that never ran (setup's family pick written straight to the file, a hand edit) has none of its
-        // panels: the fresh profile only lists Material's, and iRiS came up as a bare wallpaper.
+        // panels: the fresh profile only lists Material's, and Rio came up as a bare wallpaper.
         if (basePanels.length > 0 && !basePanels.some(p => panels.includes(p))) {
             root._log("[Shell] First start of " + family + ": enabling its panels");
             panels.push(...basePanels.filter(p => !panels.includes(p)));
@@ -544,7 +544,7 @@ ShellRoot {
         function open(): void { GlobalStates.dashboardOpen = true }
     }
 
-    /// Left sidebar: AI chat and apps in Material; the customizable Focus panel in iRiS. In iRiS, `open`, `close` and
+    /// Left sidebar: AI chat and apps in Material; the customizable Focus panel in Rio. In Rio, `open`, `close` and
     /// `toggle` use the family-owned panel; AI detach and expanded-layout actions apply to Material.
     IpcHandler {
         target: "sidebarLeft"
@@ -584,7 +584,7 @@ ShellRoot {
         }
     }
 
-    /// Right sidebar: quick toggles, notepad and settings in Material; the customizable Today panel in iRiS.
+    /// Right sidebar: quick toggles, notepad and settings in Material; the customizable Today panel in Rio.
     IpcHandler {
         target: "sidebarRight"
         /// Open/close right sidebar
@@ -649,7 +649,7 @@ ShellRoot {
     }
 
     /// Niri-only session navigator. On ii it presents nearby workspaces and readable window previews, with MRU Trail
-    /// navigation and temporary Stash parking. On iRiS it is the Island growing into one strip per workspace, with a
+    /// navigation and temporary Stash parking. On Rio it is the Island growing into one strip per workspace, with a
     /// search that lights up the windows that match; `stage`, `orbital`, `studio` and `toggleView` are ii's and do
     /// nothing there, `pocket` and `find` open Orbit, and `next` and `previous` move Niri to the workspace below or
     /// above.
@@ -1126,7 +1126,7 @@ ShellRoot {
             // building its panels on screen for a second or two (his 10-30: "se lagea todo").
             Binding { when: family.chosen; target: root; property: "_familyUp"; value: family.up }
             // A part compiles on the type loader's own thread first and reaches its LazyLoader compiled: handed the
-            // file straight, the LazyLoader compiled it on the main thread (iRiS's bar held it 1.2 s and froze the
+            // file straight, the LazyLoader compiled it on the main thread (Rio's bar held it 1.2 s and froze the
             // welcome over an empty screen). A part that doesn't compile leaves the person without panels: the update
             // reads these lines and rolls the family back (robust-update.sh, restart_shell_and_verify).
             property var criticalCompiled: null
@@ -1164,7 +1164,7 @@ ShellRoot {
             readonly property bool standing: criticalParts.item !== null
             // The welcome opens onto a desktop that is whole and still. Let go on the first part alone, it opened while
             // the panels, the late services and the parts' own loaders were still being made and every surface drew
-            // its first frames, and its motion fell to 5-8 frames a second over them (a nest, iRiS). Still: the main
+            // its first frames, and its motion fell to 5-8 frames a second over them (a nest, Rio). Still: the main
             // thread, which makes and draws everything, kept time for 300 ms.
             readonly property bool settling: family.chosen && family.standing && family.up && root._bootLateFeaturesAt > 0
                 && !GlobalStates.desktopReady
@@ -1513,7 +1513,7 @@ ShellRoot {
         }
     }
 
-    /// Switch between the three shell families: Material ii (default), Waffle (Windows 11-like), and iRiS (the Island
+    /// Switch between the three shell families: Material ii (default), Waffle (Windows 11-like), and Rio (the Island
     /// family).
     ///
     /// ```kdl

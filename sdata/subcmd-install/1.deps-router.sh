@@ -1,4 +1,4 @@
-# Dependency installation router for iNiR
+# Dependency installation router for Rio
 # This script is meant to be sourced.
 
 # shellcheck shell=bash
@@ -61,7 +61,7 @@ case "$OS_GROUP_ID" in
     printf "${STY_YELLOW}NixOS requires declarative configuration${STY_RST}\n"
     echo ""
     echo "For NixOS, add Rio Shell to your configuration.nix or home-manager."
-    echo "See: https://inir.space/docs/nixos/"
+    echo "See: https://github.com/zenyxsa/Rio-shell/blob/main/docs/NIXOS.md"
     echo ""
     echo "Basic steps:"
     echo "  1. Add quickshell and niri to your system packages"
@@ -69,7 +69,7 @@ case "$OS_GROUP_ID" in
     echo "  3. Run: ./setup install --skip-deps"
     echo ""
     
-    # going on only installs iNiR's files, which is what -y does too
+    # going on only installs Rio's files, which is what -y does too
     if ! tui_confirm "Continue with --skip-deps?" "yes"; then
       exit 0
     fi

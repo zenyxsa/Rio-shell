@@ -217,7 +217,7 @@ Singleton {
             root.wifiConnectTarget = null
             if (exitCode === 0) root.refreshActiveNetworkDetails()
             else if (target && target.isSecure && needsSecret) target.askingPassword = true
-            else if (target) Quickshell.execDetached(["notify-send", "-a", "iNiR", Translation.tr("Wi-Fi"), Translation.tr("Not connected")])
+            else if (target) Quickshell.execDetached(["notify-send", "-a", "Rio", Translation.tr("Wi-Fi"), Translation.tr("Not connected")])
         }
     }
 

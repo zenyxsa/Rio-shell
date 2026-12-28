@@ -1,4 +1,4 @@
-/* iNiR's finish for YouTube Music: the shell's grammar, not only its colours. Appended by 80-pear-desktop.sh after
+/* Rio's finish for YouTube Music: the shell's grammar, not only its colours. Appended by 80-pear-desktop.sh after
    the palette block, which defines --inir-* (and --inir-font, the face the shell shows). Selectors cover the
    older ytmusic-player-bar and the newer ytmusic-miniplayer, which YouTube serves to different accounts. */
 :root { --inir-r-sheet: 26px; --inir-r-plate: 22px; --inir-r-tile: 14px; --inir-r-row: 10px; --inir-r-chip: 7px; }

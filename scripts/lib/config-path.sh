@@ -3,7 +3,7 @@
 # Library file: intended to be sourced by other scripts.
 # Do not set shell options here; callers own execution mode.
 
-# Canonical iNiR config directory is ~/.config/inir.
+# Canonical Rio config directory is ~/.config/inir.
 # Legacy installs used ~/.config/illogical-impulse.
 #
 # Compatibility policy:

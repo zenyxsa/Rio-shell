@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Shapes
 
-// The iNiR mark: one strip up the left leg, folded into the N (its other face shows), up the short leg that is the i.
+// The Rio mark: one strip up the left leg, folded into the N (its other face shows), up the short leg that is the i.
 // Families pass their own ink and accent, so it follows the scheme, light or dark.
 Item {
     id: root

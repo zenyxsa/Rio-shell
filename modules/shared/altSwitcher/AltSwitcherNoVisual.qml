@@ -233,7 +233,7 @@ Scope {
 
     /// Alt+Tab window switcher. Works across workspaces, unlike some other implementations we won't name.
     ///
-    /// Fresh installs give Alt+Tab to Niri's Recent Windows. `inir altSwitcher opens inir` hands it to iNiR's
+    /// Fresh installs give Alt+Tab to Niri's Recent Windows. `inir altSwitcher opens inir` hands it to Rio's
     /// switcher with a marked block at the end of `~/.config/niri/config.d/90-user-extra.kdl`; `opens niri` removes
     /// that block. Your own binds are left as they are. The same choice is in Settings, next to the switcher's
     /// options.

@@ -1,4 +1,4 @@
-# The binaries every iNiR install runs, at the versions the base pins in sdata/prebuilt.json (the same release files
+# The binaries every Rio install runs, at the versions the base pins in sdata/prebuilt.json (the same release files
 # setup fetches on other distros, checked by the same sha256): qs-rs (Quickshell in Rust with its own Qt), inir-accel,
 # inir-files and the inir command. Nixpkgs builds none of them, so the release files are patched for the store: the
 # parts get their interpreter and libraries from nixpkgs, the inir command is static.
@@ -100,7 +100,7 @@ lib.fix (self: {
     '';
 
     meta = {
-      description = "Quickshell in Rust with its own Qt, the runtime iNiR runs on";
+      description = "Quickshell in Rust with its own Qt, the runtime Rio runs on";
       homepage = "https://github.com/snowarch/qs-rs";
       license = lib.licenses.lgpl3Only;
       sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
@@ -124,7 +124,7 @@ lib.fix (self: {
       runHook postInstall
     '';
     meta = {
-      description = "iNiR's native helpers: colours, regions, thumbnails and the Inir.Native QML plugin";
+      description = "Rio's native helpers: colours, regions, thumbnails and the Inir.Native QML plugin";
       homepage = "https://github.com/snowarch/inir-accel";
       license = lib.licenses.gpl3Only;
       sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
@@ -148,7 +148,7 @@ lib.fix (self: {
       runHook postInstall
     '';
     meta = {
-      description = "The native QML + Rust file manager of the iNiR desktop";
+      description = "The native QML + Rust file manager of the Rio desktop";
       homepage = "https://github.com/snowarch/inir-files";
       license = lib.licenses.gpl3Only;
       sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];

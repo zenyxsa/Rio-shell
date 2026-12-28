@@ -70,7 +70,7 @@ extras_install_sddm_theme() {
   return "$rc"
 }
 
-# Install iNiR-Walls image assets into user's wallpapers directory.
+# Install Rio-Walls image assets into user's wallpapers directory.
 # Behavior:
 # - clones repo to temp dir (not persisted)
 # - copies only image files into destination
@@ -78,26 +78,8 @@ extras_install_sddm_theme() {
 # Output contract:
 # - sets global EXTRAS_INIR_WALLS_FIRST_IMAGE to first copied/available image path (or empty)
 extras_install_inir_walls() {
-  local walls_repo_url="https://github.com/snowarch/iNiR-Walls.git"
-  local walls_estimated_count=200
-  local walls_estimated_bytes=976905655
-  local walls_estimated_mib
-  walls_estimated_mib=$(awk "BEGIN { printf \"%.1f\", ${walls_estimated_bytes}/1024/1024 }")
-
-  tui_info "Optional wallpapers: iNiR-Walls (~${walls_estimated_count} images, ~${walls_estimated_mib} MiB download)."
-  tui_dim "Downloads to temp dir, copies image files only, then removes temp clone."
-
-  if ! command -v git >/dev/null 2>&1; then
-    log_warning "Git is required to install iNiR-Walls, skipping"
-    return 0
-  fi
-
-  local user_wallpapers_dir
-  user_wallpapers_dir="$(inir_get_user_wallpapers_dir)"
-  mkdir -p "$user_wallpapers_dir"
-
-  EXTRAS_INIR_WALLS_FIRST_IMAGE="$(inir_native_cli setup-assets walls "$walls_repo_url" "$user_wallpapers_dir")" ||
-    log_warning "Failed to download iNiR-Walls, continuing"
+  tui_info "Skipping upstream wallpaper pack fetch — Rio Shell is independent."
+  EXTRAS_INIR_WALLS_FIRST_IMAGE=""
   return 0
 }
 
@@ -105,7 +87,7 @@ extras_install_inir_walls() {
 # dirn-typo. GPL-3, ~23 MiB. Lives in user-scope ($HOME/.local/share/icons) so
 # it's available to GTK / Qt without root. Non-intrusive: only installs the
 # theme files. The user's current icon theme is NOT touched — they can switch
-# via iNiR Settings if they want.
+# via Rio Settings if they want.
 #
 # Idempotent: clones on first run, fast-forwards on subsequent runs.
 extras_install_yamis_icons() {
@@ -144,7 +126,7 @@ extras_void_warp_owned() {
   state_file="$(extras_void_warp_state_file)"
   [[ -f "$state_file" ]] && return 0
   [[ -x /usr/local/bin/warp-cli && -f /etc/sv/warp-svc/run ]] \
-    && grep -Fq '# Managed by iNiR.' /etc/sv/warp-svc/run 2>/dev/null
+    && grep -Fq '# Managed by Rio.' /etc/sv/warp-svc/run 2>/dev/null
 }
 
 extras_install_void_warp() {
@@ -152,7 +134,7 @@ extras_install_void_warp() {
     detect_distro
   fi
   if [[ "${OS_GROUP_ID:-}" != void ]]; then
-    log_warning "Cloudflare WARP extra is only provided by iNiR on Void Linux"
+    log_warning "Cloudflare WARP extra is only provided by Rio on Void Linux"
     return 1
   fi
   local rc=0
@@ -177,95 +159,45 @@ extras_refresh_void_warp_on_update() {
 # Resolve the latest inir-mascot release tag from the GitHub redirect
 # (no API quota involved). Tests and local mirrors can provide an explicit tag.
 extras_mascot_latest_tag() {
-  if [[ -n "${INIR_MASCOT_RELEASE_TAG:-}" ]]; then
-    printf '%s\n' "$INIR_MASCOT_RELEASE_TAG"
-    return 0
-  fi
-  local final_url
-  final_url="$(curl -fsIL --max-time 10 -o /dev/null -w '%{url_effective}' \
-    "https://github.com/snowarch/inir-mascot/releases/latest" 2>/dev/null || true)"
-  [[ "$final_url" == */releases/tag/* ]] || return 0
-  printf '%s\n' "${final_url##*/}"
+  return 0
 }
 
 extras_mascot_release_base_url() {
-  printf '%s\n' "${INIR_MASCOT_RELEASE_BASE_URL:-https://github.com/snowarch/inir-mascot/releases/latest/download}"
+  return 0
 }
 
-# Kira's art: flat inir-mascot-*.png|gif files from the art release; iNiR owns manifest.json and behaviour.
+# Rio Shell ships its own bundled mascot (assets/images/mascot/rio-mascot.png) and never fetches upstream art.
 EXTRAS_MASCOT_ASSET_RE='^inir-mascot-[a-z0-9]+(-[a-z0-9]+)*\.(png|gif)$'
 
-# Refresh an installed mascot pack during `./setup update`. Fresh installs
-# remain opt-in: update only acts when art or a prior install marker exists.
-# A matching tag is not enough; the installed count and aggregate tree hash
-# must also match the recorded state, so deleted/corrupt files self-repair.
-# Repo-link checkouts are maintained with inir-mascot/scripts/sync-shell.py.
 extras_refresh_mascot_pack_on_update() {
-  local shell_dir="${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/inir"
-  local dest="${shell_dir}/assets/images/mascot"
-  local state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/inir"
-  local state_file="${state_dir}/mascot-pack-state.json"
-  local legacy_marker="${state_dir}/mascot-pack-version"
-
-  [[ -e "${shell_dir}/.git" ]] && return 0
-
-  local count
-  count=$(find "$dest" -maxdepth 1 -type f \( -name 'inir-mascot-*.png' -o -name 'inir-mascot-*.gif' \) 2>/dev/null | wc -l)
-  if (( count <= 10 )) && [[ ! -f "$state_file" && ! -f "$legacy_marker" ]]; then
-    return 0
-  fi
-
-  local latest
-  latest="$(extras_mascot_latest_tag)"
-  [[ -n "$latest" ]] || return 0
-
-  inir_native_cli mascot-pack refresh "$dest" "$state_file" "$(extras_mascot_release_base_url)" "$latest" || true
+  return 0
 }
 
-# Optional mascot art pack: canonical art comes from snowarch/inir-mascot;
-# manifest/dialogue/behavior stay in iNiR. Download and validation happen in a
-# temporary staging directory. Only a complete verified tree is synchronized
-# into the live runtime, preserving manifest.json and other shell-owned files.
 extras_install_mascot_pack() {
-  local requested_tag="${1:-}"
-  local shell_dir="${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/inir"
-  local dest="${shell_dir}/assets/images/mascot"
-  local base_url
-  base_url="$(extras_mascot_release_base_url)"
-  local pack_url="${base_url}/inir-mascot-pack.tar.gz"
-  local metadata_url="${base_url}/inir-mascot-pack.json"
-  local checksum_url="${base_url}/inir-mascot-pack.sha256"
-
-  tui_info "Optional mascot art pack: downloading the latest published Kira release."
-  tui_dim "Downloads and verifies the complete pack before updating the live assets."
-
-  if [[ ! -d "$shell_dir" ]]; then
-    log_warning "iNiR shell dir not found at ${shell_dir}, skipping mascot pack"
-    return 0
-  fi
-  inir_native_cli mascot-pack install "$dest" "${XDG_STATE_HOME:-$HOME/.local/state}/inir/mascot-pack-state.json" "$base_url" "${requested_tag:-$(extras_mascot_latest_tag)}" || true
+  tui_info "Skipping upstream mascot pack fetch — Rio Shell bundles its own Rio mascot."
+  return 0
 }
 
-# Install or update iNiR Files via the pinned prebuilt tarball, and optionally set it as the default file manager.
+# Install or update Rio Files via the pinned prebuilt tarball, and optionally set it as the default file manager.
 extras_install_inir_files() {
-  tui_info "iNiR Files: native QML + Rust file manager (~2.5 MiB prebuilt, auto-updated by 'inir update')."
+  tui_info "Rio Files: native QML + Rust file manager (~2.5 MiB prebuilt, auto-updated by 'inir update')."
   if [[ "$(uname -m)" != "x86_64" ]]; then
-    log_warning "Prebuilt iNiR Files requires qs-rs (currently x86_64 only)."
+    log_warning "Prebuilt Rio Files requires qs-rs (currently x86_64 only)."
     return 0
   fi
   if ! prebuilt_fetch; then
-    log_warning "Could not download iNiR Files."
+    log_warning "Could not download Rio Files."
     return 1
   fi
   prebuilt_activate
-  log_success "iNiR Files installed ($(readlink "$(_prebuilt_home)/files/current" 2>/dev/null || echo ready))"
+  log_success "Rio Files installed ($(readlink "$(_prebuilt_home)/files/current" 2>/dev/null || echo ready))"
 
   local set_default="no"
   if [[ -t 0 && -t 1 ]]; then
     local choice
-    choice=$(tui_choose "Set iNiR Files as your default file manager?" \
-      "Yes (folders and browser 'Show in folder' open in iNiR Files)" \
-      "No (keep my current file manager; you can toggle this anytime in iNiR Files Settings)")
+    choice=$(tui_choose "Set Rio Files as your default file manager?" \
+      "Yes (folders and browser 'Show in folder' open in Rio Files)" \
+      "No (keep my current file manager; you can toggle this anytime in Rio Files Settings)")
     [[ "$choice" == Yes* ]] && set_default="yes"
   fi
   if [[ "$set_default" == "yes" ]]; then
@@ -281,7 +213,7 @@ extras_install_inir_files() {
       mkdir -p "${XDG_CONFIG_HOME:-$HOME/.config}"
       xdg-mime default inir-files.desktop inode/directory || true
     fi
-    log_success "iNiR Files set as default file manager"
+    log_success "Rio Files set as default file manager"
   fi
   return 0
 }

@@ -1,6 +1,6 @@
-# 80 — Layer rules for iNiR's surfaces
+# 80 — Layer rules for Rio's surfaces
 #
-# iNiR draws its own glass (wallpaper glass) by default. When a family asks for compositor glass, iNiR writes the
+# Rio draws its own glass (wallpaper glass) by default. When a family asks for compositor glass, Rio writes the
 # blur rules for its own surfaces to ~/.local/state/quickshell/user/generated/umbriel-colors.toml; nothing here
 # blurs by default, so a solid panel never pays for it.
 

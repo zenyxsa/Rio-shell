@@ -4,7 +4,7 @@
 -- Docs: https://wiki.hypr.land/configuring/core/animations/
 --
 -- Movement uses springs (critically damped: fast, no overshoot), opening and
--- closing Material's emphasized curves, as iNiR's Niri config does.
+-- closing Material's emphasized curves, as Rio's Niri config does.
 -- Turn everything off with: hl.config({ animations = { enabled = false } })
 -- ─────────────────────────────────────────────────────────────────────────────
 

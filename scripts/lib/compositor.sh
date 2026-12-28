@@ -1,8 +1,8 @@
 # Which compositor runs this session, and the few facts scripts ask it for, on Niri and on Umbriel alike.
 # Source it; nothing runs on load.
 
-# ── Which compositors iNiR sets itself up on ──────────────────────────────────────────────────────────────────────
-# The person's pick, the file "compositor" in iNiR's config dir: "niri" (Umbriel is left as it is: no config,
+# ── Which compositors Rio sets itself up on ──────────────────────────────────────────────────────────────────────
+# The person's pick, the file "compositor" in Rio's config dir: "niri" (Umbriel is left as it is: no config,
 # the shell does not start there), "umbriel" or "both". No file means nobody asked (an update from v2.33, an
 # unattended install): Niri, and Umbriel too the moment it is installed or logged into.
 compositor_choice_file() {
@@ -24,7 +24,7 @@ compositor_set_choice() {
     _compositor_native compositor-policy choose "$(dirname "$(compositor_choice_file)")" "$1"
 }
 
-# Whether iNiR may set itself up on Umbriel (config, colours, the shell at login).
+# Whether Rio may set itself up on Umbriel (config, colours, the shell at login).
 compositor_umbriel_wanted() { case "$(compositor_choice)" in niri|jay|hyprland) return 1 ;; *) return 0 ;; esac; }
 
 compositor_hyprland_supported() {
@@ -122,7 +122,7 @@ compositor_name() {
     fi
 }
 
-# A session start under Rin: iNiR's keys, hot corner and default window rules live in their own files in Rin's
+# A session start under Rin: Rio's keys, hot corner and default window rules live in their own files in Rin's
 # binds.d and rules.d, brought up to date on every login (Rin reloads them live). The person's overrides go in later
 # files, such as 90-user.toml, which win. A README beside them says which file does what.
 compositor_rin_session_start() {
@@ -156,11 +156,11 @@ compositor_rin_session_start() {
 }
 
 # ── Umbriel's config ──────────────────────────────────────────────────────────────────────────────────────────────
-# Puts iNiR's Umbriel config (defaults/umbriel: config.toml and config.d; effects/ is read from the shell's own
+# Puts Rio's Umbriel config (defaults/umbriel: config.toml and config.d; effects/ is read from the shell's own
 # folder, never installed) in ~/.config/umbriel. A file of ours the person never changed is
 # refreshed; one they changed is kept (`.inir-sums` remembers what we wrote); config.d/90-user-extra.toml is theirs
-# and only created. A config.toml that is not iNiR's is their own setup: nothing is touched. The one the early
-# iNiR-Umbriel port wrote ("# iNiR defaults for Umbriel") no longer loads in today's Umbriel: it is moved aside
+# and only created. A config.toml that is not Rio's is their own setup: nothing is touched. The one the early
+# Rio-Umbriel port wrote ("# Rio defaults for Umbriel") no longer loads in today's Umbriel: it is moved aside
 # whole to umbriel.inir-old-<time> and replaced.
 # Sets COMPOSITOR_CONFIG_RESULT (installed | replaced | updated | current | foreign), COMPOSITOR_CONFIG_KEPT (files
 # kept) and COMPOSITOR_CONFIG_BACKUP (where a replaced config went).
@@ -189,7 +189,7 @@ _compositor_install_config() {
     [[ -n "$COMPOSITOR_CONFIG_RESULT" ]]
 }
 
-# Installs Umbriel and its screen-sharing portal where iNiR knows how: a distribution repository first (CachyOS ships
+# Installs Umbriel and its screen-sharing portal where Rio knows how: a distribution repository first (CachyOS ships
 # it), then the AUR; Terra on Fedora; Noctalia's APT repository on Debian and Ubuntu; AerynOS and Void, which don't
 # package it, build both (provider_umbriel). Elsewhere it prints where Umbriel's own guide is and fails.
 compositor_install_umbriel_package() {
@@ -197,9 +197,9 @@ compositor_install_umbriel_package() {
 }
 
 # ── Niri → Umbriel ────────────────────────────────────────────────────────────────────────────────────────────────
-# Brings the person's Niri habits to Umbriel: every keybind (a spawn as is, a Niri action through the pair iNiR's
-# own defaults give for the same key), the keys they removed from iNiR's defaults, keyboard layout and repeat.
-# Writes config.d/60-from-niri.toml (iNiR's config includes it, 90-user-extra still wins). Needs inir-accel and jq.
+# Brings the person's Niri habits to Umbriel: every keybind (a spawn as is, a Niri action through the pair Rio's
+# own defaults give for the same key), the keys they removed from Rio's defaults, keyboard layout and repeat.
+# Writes config.d/60-from-niri.toml (Rio's config includes it, 90-user-extra still wins). Needs inir-accel and jq.
 compositor_sync_umbriel_from_niri() {
     _compositor_run __compositor-sync umbriel "$(_compositor_payload)" "${1:-${XDG_CONFIG_HOME:-$HOME/.config}/umbriel}"
 }

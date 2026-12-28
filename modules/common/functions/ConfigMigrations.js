@@ -214,9 +214,9 @@ function _contentSize(key, entry) {
     return changed;
 }
 
-// A widget's plate has one switch. iRiS's per-widget "Transparent" was a second one; the shared material keeps its
+// A widget's plate has one switch. Rio's per-widget "Transparent" was a second one; the shared material keeps its
 // own Transparent, which only says what widgets that never chose do. From a v2.33 file the switch takes what its
-// desktop showed: iRiS there read only its material (`shown`), the other families only `showBackground`.
+// desktop showed: Rio there read only its material (`shown`), the other families only `showBackground`.
 function _onePlate(entry, fromV2, shown) {
     if (!_isObject(entry)) return false;
     const own = _ownPlate(entry);
@@ -235,7 +235,7 @@ function _onePlate(entry, fromV2, shown) {
     return changed;
 }
 
-// What v2.33's iRiS drew when a widget had no size stored, where the manifest's first class differs now.
+// What v2.33's Rio drew when a widget had no size stored, where the manifest's first class differs now.
 const _v2IrisSizes = { clock: "small", monthCalendar: "medium", todo: "medium" };
 const _irisPlates = ["glass", "clear", "solid", "tinted"];
 function _ownPlate(entry) {
@@ -273,7 +273,7 @@ function _widgetSizes(obj, fromV2) {
 }
 
 // Moves the keys of a parsed config.json to their owners in place; true when anything moved.
-// iRiS's factory look moved (one form, a lit card, glass on, then flat again). A file carries the old factory values as written defaults,
+// Rio's factory look moved (one form, a lit card, glass on, then flat again). A file carries the old factory values as written defaults,
 // so those alone change, once (glass turned off later must stay off), and a value someone chose stays.
 const factoryLook = 5;
 // [since, path, old factory value, new one, only from]: each step runs once, so a value picked after it stays; a step
@@ -315,7 +315,7 @@ function _factoryLook(obj) {
     return true;
 }
 
-// Material's and NiHiL's factory values that moved, on iRiS's terms above: the old factory value alone changes, once.
+// Material's and NiHiL's factory values that moved, on Rio's terms above: the old factory value alone changes, once.
 // Each slot's schema declares its `factoryLook` at the last step, so a fresh file never takes one.
 const slotFactoryValues = {
     "background.transition": [[1, "background.transition.duration", 800, 0],
@@ -404,7 +404,7 @@ function _customToBase(obj) {
 }
 
 // Choices withdrawn: a file still holding one takes its successor. [path, gone values, successor]
-// iRiS Settings' Pocket and Drawer layouts went (his 11-07, "no son óptimos").
+// Rio Settings' Pocket and Drawer layouts went (his 11-07, "no son óptimos").
 const withdrawn = [
     ["iris.appearance.settingsLayout", ["pocket", "drawer"], "classic"],
 ];
@@ -494,7 +494,7 @@ function _ownSounds(obj) {
     return true;
 }
 
-// Panels the factory list was missing (each family's own list has them), on iRiS's terms above: each step adds its
+// Panels the factory list was missing (each family's own list has them), on Rio's terms above: each step adds its
 // panel once, so a panel the person takes out later stays out. knownPanels cannot tell: it already holds them.
 const factoryPanels = 1;
 const factoryPanelSteps = [

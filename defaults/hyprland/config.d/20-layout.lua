@@ -44,7 +44,7 @@ hl.config({
             offset = "0 5",
             color = "rgba(00000077)",
         },
-        -- Blur is drawn only where something asks for it: iNiR's surfaces when
+        -- Blur is drawn only where something asks for it: Rio's surfaces when
         -- glass is set to Blur (see 80-layer-rules.lua). Windows stay sharp.
         blur = {
             enabled = true,

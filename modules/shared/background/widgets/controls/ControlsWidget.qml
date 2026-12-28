@@ -11,7 +11,7 @@ import qs.modules.common.widgets
 import qs.modules.shared.background.widgets
 
 // Controls on the desktop:
-//   - iRiS and Prism draw their own faces
+//   - Rio and Prism draw their own faces
 //   - iNstrument design draws ControlsInstrument (patch panel)
 //   - Material draws three expressive styles ("shapes", "row", "tiles") across three toggle sets ("connect", "evening", "sound")
 AbstractBackgroundWidget {

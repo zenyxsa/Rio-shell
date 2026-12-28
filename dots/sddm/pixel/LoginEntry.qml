@@ -1,4 +1,4 @@
-// The password as iRiS draws it: the characters never show, each one arrives as a mark (a dot, or one of the
+// The password as Rio draws it: the characters never show, each one arrives as a mark (a dot, or one of the
 // Material shapes); one caret in the accent; the prompt where the marks will be. Same size in every state.
 import QtQuick 2.15
 import "."

@@ -1,4 +1,4 @@
-# Conflict detection for iNiR
+# Conflict detection for Rio
 # Checks for packages that might conflict with Quickshell's functionality
 
 check_conflicts() {
@@ -22,13 +22,13 @@ check_conflicts() {
 
     if [ ${#other_shells[@]} -gt 0 ]; then
         echo -e "${STY_YELLOW}Other shells installed:${STY_RST} ${other_shells[*]}"
-        echo -e "${STY_BOLD}They can stay:${STY_RST} iNiR runs on its own runtime and config, and starts only"
+        echo -e "${STY_BOLD}They can stay:${STY_RST} Rio runs on its own runtime and config, and starts only"
         echo -e "in the compositors you set it up on. Just don't start both shells in the same session."
         echo ""
         # INIR_REMOVE_OTHER_SHELLS carries the pick from the inir install wizard; asked here otherwise, and -y keeps them.
         local remove_shells="${INIR_REMOVE_OTHER_SHELLS:-}"
         if [[ -z "$remove_shells" ]] && [[ "$package_manager" == "pacman" || "$package_manager" == "xbps" ]]; then
-            tui_confirm "Remove ${other_shells[*]}? (not needed for iNiR)" "no" && remove_shells=yes
+            tui_confirm "Remove ${other_shells[*]}? (not needed for Rio)" "no" && remove_shells=yes
         fi
         if [[ "$remove_shells" == yes ]]; then
             # Meta-packages first, then shells, then runtimes.
@@ -53,7 +53,7 @@ check_conflicts() {
         done
         echo ""
 
-        echo -e "${STY_BOLD}iNiR provides its own bar, notifications, wallpaper, and shell.${STY_RST}"
+        echo -e "${STY_BOLD}Rio provides its own bar, notifications, wallpaper, and shell.${STY_RST}"
         echo -e "Running other shells/bars simultaneously causes visual glitches or double notifications."
         echo ""
 

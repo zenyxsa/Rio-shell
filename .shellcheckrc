@@ -1,4 +1,4 @@
-# shellcheck configuration for iNiR shell scripts: shellcheck reads it for every script in the repo
+# shellcheck configuration for Rio shell scripts: shellcheck reads it for every script in the repo
 
 # SC1091: Not following sourced files — our scripts source relative paths and
 #         generated files that aren't available at lint time.

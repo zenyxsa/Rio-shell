@@ -1,5 +1,5 @@
 pragma ComponentBehavior: Bound
-// Quick Glance — example widget showing how to use iNiR's services and components.
+// Quick Glance — example widget showing how to use Rio's services and components.
 // Copy this to ~/.config/inir/widgets/example-widget/ to use it.
 // Every property a widget can read: https://github.com/snowarch/inir-hub/blob/main/guides/widgets.md
 

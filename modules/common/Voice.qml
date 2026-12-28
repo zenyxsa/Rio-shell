@@ -4,7 +4,7 @@ import QtQuick
 import Quickshell
 import qs.services
 
-// How iNiR answers a miss: a search that found nothing, a wrong password. Each place keeps its own plain line and two
+// How Rio answers a miss: a search that found nothing, a wrong password. Each place keeps its own plain line and two
 // of ours take turns with it, a touch of personality, never a joke at every step. The pick follows the session and the
 // query's first letter, so it holds while someone types and changes between searches.
 Singleton {

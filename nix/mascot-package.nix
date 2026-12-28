@@ -14,7 +14,7 @@ pkgs.stdenvNoCC.mkDerivation {
   '';
 
   meta = {
-    description = "Optional Kira mascot art pack for iNiR";
+    description = "Optional Kira mascot art pack for Rio";
     homepage = "https://github.com/snowarch/inir-mascot";
     license = pkgs.lib.licenses.mit;
     platforms = pkgs.lib.platforms.linux;

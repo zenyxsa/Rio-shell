@@ -69,7 +69,7 @@ Tools with options (Clock, Timer, Network) have a tune button in their header: t
 
 - Material: **Settings › Panels › Floating tools (Super+G)**.
 - Waffle: **Waffle Settings › Interface › Floating tools (Super+G)**.
-- iRiS: **iRiS Settings › Gaming & Fullscreen › Floating tools**.
+- Rio: **Rio Settings › Gaming & Fullscreen › Floating tools**.
 
 There you choose whether the screen behind dims and how much, how solid the tools are, how faded a pinned tool is when
 clicks go through it, and the zoom when the bench opens.

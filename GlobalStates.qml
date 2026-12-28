@@ -103,7 +103,7 @@ Singleton {
     property int activeContextMenuCount: 0
     property var activeContextMenu: null
     property bool clipboardOpen: false
-    // True only while iNiR asks Niri for internal window-preview frames.
+    // True only while Rio asks Niri for internal window-preview frames.
     property bool windowPreviewCaptureActive: false
     // The active family's own answers to the shared verbs (taskview, orbit, overview, clipboard, family.leave), set by
     // its `critical` part: { owner: id, target: { verb: function } }. A verb it leaves out keeps Material's behaviour;
@@ -124,7 +124,7 @@ Singleton {
     // ("widgets", "orbit"), never its position, which moves whenever a page is added.
     property var settingsPageKeys: []
     property int settingsOverlayCurrentPage: -1 // Published by whichever overlay chrome is loaded
-    // iRiS Settings as a window: open or toggle with it mapped but not focused brings it forward instead.
+    // Rio Settings as a window: open or toggle with it mapped but not focused brings it forward instead.
     property bool settingsWindowBehind: false
     property int settingsRaiseRequest: 0
     property var _settingsNativeDialogs: ({})
@@ -157,7 +157,7 @@ Singleton {
     function _openSettings(index: int, key: string, section): void {
         const requestedSection = String(section ?? "")
         if (root._settingsInShell()) {
-            // The name goes last: iRiS Settings acts when it changes, with the section already there.
+            // The name goes last: Rio Settings acts when it changes, with the section already there.
             root.settingsOverlayRequestedSection = requestedSection
             root.settingsOverlayRequestedPage = index
             root.settingsOverlayRequestedKey = key
@@ -292,11 +292,11 @@ Singleton {
     property bool wallpaperLauncherOpen: false
     property string wallpaperLauncherMode: "static"
     property bool widgetEditMode: false
-    // Finding a widget while arranging (the iRiS widget bar); `inir background widgetSearch` drives the same state.
+    // Finding a widget while arranging (the Rio widget bar); `inir background widgetSearch` drives the same state.
     property bool widgetSearchOpen: false
     property string widgetSearchText: ""
     signal widgetSearchCommand(string verb)
-    // Arrow keys while arranging under iRiS: the chassis owns the keyboard and hands the step to the selected widget.
+    // Arrow keys while arranging under Rio: the chassis owns the keyboard and hands the step to the selected widget.
     signal desktopWidgetNudge(int dx, int dy)
     property string selectedDesktopWidget: ""
     property string selectedDesktopItem: ""

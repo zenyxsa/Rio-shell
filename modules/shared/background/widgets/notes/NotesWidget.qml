@@ -306,7 +306,7 @@ AbstractBackgroundWidget {
             }
         }
 
-        // A blank page is an invitation, not a stub line (iRiS draws its own, IrisNotesFace).
+        // A blank page is an invitation, not a stub line (Rio draws its own, IrisNotesFace).
         WidgetBlank {
             anchors.fill: parent
             visible: !root.familyFaced && textEdit.text.length === 0 && !textEdit.activeFocus

@@ -168,7 +168,7 @@ Scope {
             at[path[path.length - 1]] = root.own[opt]
         }
         const lines = [
-            "-- iNiR Settings writes this file: what you change in Settings lands here and loads last.",
+            "-- Rio Settings writes this file: what you change in Settings lands here and loads last.",
             "-- Your own additions go in 90-user-extra.lua; a key set in both follows Settings.",
             "-- inir: " + JSON.stringify({ own: root.own, below: root.below, monitors: root.monitors }),
             ""

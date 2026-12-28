@@ -27,7 +27,7 @@ Singleton {
     readonly property bool jayActive: CompositorService.isJay
     readonly property bool available: root.niri || root.umbriel || root.rin || root.hyprland || root.jayActive
     readonly property string compositorName: root.niri ? "Niri" : root.umbriel ? "Umbriel" : root.rin ? "Rin" : root.hyprland ? "Hyprland" : root.jayActive ? "Jay" : ""
-    readonly property string jayCompatibility: Translation.tr("Jay uses native tiling and separators, not true window gaps or rounded corners. Compositor blur is unavailable; iNiR's own glass and solid materials still work.")
+    readonly property string jayCompatibility: Translation.tr("Jay uses native tiling and separators, not true window gaps or rounded corners. Compositor blur is unavailable; Rio's own glass and solid materials still work.")
     function openJayControlCenter(): void {
         if (root.jayActive) Quickshell.execDetached(["jay", "control-center"])
     }
@@ -67,7 +67,7 @@ Singleton {
 
     // ---- Niri: sections as its config has them ----
     property var data: ({ input: {}, layout: {}, animations: {}, "window-rules": {} })
-    // The same sections read from iNiR's own Niri files as shipped (`defaults/niri`), once: what Restore goes back to.
+    // The same sections read from Rio's own Niri files as shipped (`defaults/niri`), once: what Restore goes back to.
     property var shipped: ({})
     // What the shipped files cannot know: the person's language and their machine. Restore never sends these to "us".
     readonly property var personal: ["input:keyboard.layout", "input:keyboard.variant", "input:keyboard.options", "input:tablet.output", "input:touch.output"]
@@ -197,7 +197,7 @@ Singleton {
         if (Object.keys(root.rinDefaults).length === 0 && !rinDescriber.running) rinDescriber.running = true
     }
     // Rin's keys and hot corners: every *.toml of binds.d in name order, a later file's line over an earlier one's.
-    // Settings writes its corners to its own file there, which loads after iNiR's keys (70-inir.toml) and the person's.
+    // Settings writes its corners to its own file there, which loads after Rio's keys (70-inir.toml) and the person's.
     readonly property string rinBindsDir: `${Directories.configPath}/rin/binds.d`
     readonly property string rinBindsOwn: `${root.rinBindsDir}/95-settings.toml`
     // [hot-corners] as Rin runs it, as the files below Settings' give it, and Settings' own lines; in the choices' words.
@@ -226,7 +226,7 @@ Singleton {
             const body = cut < 0 ? "" : chunk.slice(cut + 1)
             let parsed = null
             // One file that does not parse (an editor's half-written save) and Rin takes none of the folder: it keeps
-            // the keys it had, and so does iNiR, saying which file stops it.
+            // the keys it had, and so does Rio, saying which file stops it.
             try { parsed = Toml.parse(body) } catch (e) {
                 root.error = Translation.tr("%1 does not parse: Rin keeps the keys it had.").arg(name.split("/").pop())
                 root.errorFile = name
@@ -256,7 +256,7 @@ Singleton {
             + (typeof value[name] === "string" ? JSON.stringify(value[name]) : String(value[name]))).join(", ") + " }"
     }
     function rinOwnText(): string {
-        const lines = ["# iNiR Settings writes this file: the keys and hot corners changed in Settings. It loads after iNiR's",
+        const lines = ["# Rio Settings writes this file: the keys and hot corners changed in Settings. It loads after Rio's",
             "# keys (70-inir.toml) and yours (90-user.toml); a key or corner set in both follows Settings."]
         const combos = Object.keys(root.rinOwnBinds)
         if (combos.length > 0) lines.push("", "[binds]")
@@ -277,7 +277,7 @@ Singleton {
             Quickshell.shellPath("defaults/rin/binds.d/70-rio.toml")]
         rinBindsWriter.running = true
     }
-    // Once binds.d holds a file, Rin takes the folder as the whole keymap: iNiR's keys go in first, as a login under Rin
+    // Once binds.d holds a file, Rin takes the folder as the whole keymap: Rio's keys go in first, as a login under Rin
     // puts them. Each file is written beside its place and renamed, so Rin never reads half of one.
     // Every line of a read answers one domain, in the order asked; a domain that failed leaves what was known.
     function takeRin(text: string, into: var): var {
@@ -414,7 +414,7 @@ Singleton {
         "power:lid-screen-off": { toml: "events.lid_close", only: true, wants: "lid", lid: true }
     })
     // What a hot corner can do, in the shell's words; the value is what the compositor runs. Rin hands `shell` words to
-    // iNiR over its socket, so a corner there spawns nothing; its overview is iNiR's own.
+    // Rio over its socket, so a corner there spawns nothing; its overview is Rio's own.
     readonly property var cornerActions: root.rin ? [
         { label: "Nothing", value: "", glyph: "block" },
         { label: "Overview", value: "overview-toggle", also: ["toggle-overview", "overview-open", "open-overview"], glyph: "overview_key" },
@@ -592,7 +592,7 @@ Singleton {
         return found === undefined ? spec.fallback : found
     }
     // What a row reads with nothing set in Settings, so a row knows when it left it and Restore puts it back: under
-    // Umbriel the files below Settings' own and Umbriel's defaults, under Niri iNiR's own files as shipped.
+    // Umbriel the files below Settings' own and Umbriel's defaults, under Niri Rio's own files as shipped.
     function factory(spec: var): var {
         root.revision
         if (spec.comp === "jay") return root.jay.factory(spec)
@@ -963,7 +963,7 @@ Singleton {
         made = root.withRange(made, root.rangeMarked())
         root.own = made
         root.effective = Toml.merge(root.below, made)
-        ownFile.setText(Toml.stringify(made, "iNiR Settings writes this file: what you change in Settings lands here and loads last.\nYour own additions go in 90-user-extra.toml; a key set in both follows Settings."))
+        ownFile.setText(Toml.stringify(made, "Rio Settings writes this file: what you change in Settings lands here and loads last.\nYour own additions go in 90-user-extra.toml; a key set in both follows Settings."))
         root.revision++
         ownSettle.restart()
     }
@@ -1726,7 +1726,7 @@ Singleton {
         }
     }
 
-    // `shipped`: the same read of iNiR's own Niri files. niri-config reads `$XDG_CONFIG_HOME/niri`, so pointed at the
+    // `shipped`: the same read of Rio's own Niri files. niri-config reads `$XDG_CONFIG_HOME/niri`, so pointed at the
     // shell's defaults it reads them as it reads a person's config.
     component Reader: Process {
         id: reader

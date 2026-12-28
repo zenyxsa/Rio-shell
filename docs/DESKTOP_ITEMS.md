@@ -2,13 +2,13 @@
 
 Desktop items are shortcuts on your desktop to apps, files, folders and web addresses. Making one never moves, copies or deletes the original.
 
-Click once to select a shortcut, and double click to open it. Material and iRiS have desktop items. Waffle does not.
+Click once to select a shortcut, and double click to open it. Material and Rio have desktop items. Waffle does not.
 
 <!-- preview shot=desktop-items -->
 
 ## Add a shortcut
 
-- Drag an app from Overview search or All Apps onto the desktop. iNiR launches the app the normal way and never runs a dropped `.desktop` file directly.
+- Drag an app from Overview search or All Apps onto the desktop. Rio launches the app the normal way and never runs a dropped `.desktop` file directly.
 - Drop a file, a folder or a link onto the desktop.
 - Drop an image on an empty desktop, and pick one of three things:
   - **File access**: a shortcut that opens the original image.

@@ -1,11 +1,11 @@
-# 90 — Yours. iNiR creates this file once and never touches it again. What you change in Settings goes to
+# 90 — Yours. Rio creates this file once and never touches it again. What you change in Settings goes to
 # 95-settings.toml, which loads after this one: a key set in both follows Settings.
 #
 # Examples:
 #
 #   [keybinds]
 #   "Mod+T" = "spawn foot"        # rebind a key
-#   "Mod+W" = "window-toggle-pinned" # replace one of iNiR's
+#   "Mod+W" = "window-toggle-pinned" # replace one of Rio's
 #
 #   [output.DP-1]
 #   mode = "2560x1440@165"

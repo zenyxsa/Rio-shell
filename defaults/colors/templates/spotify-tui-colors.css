@@ -1,4 +1,4 @@
-/* === iNiR TUI color bridge - auto-generated === */
+/* === Rio TUI color bridge - auto-generated === */
 :root {
   --spice-accent:             #${hex_primary};
   --spice-accent-active:      #${hex_primary};
@@ -30,4 +30,4 @@
   --spice-rgb-subtext:            ${rgb_on_surface_variant};
   --spice-rgb-text:               ${rgb_on_surface};
 }
-/* === end iNiR TUI color bridge === */
+/* === end Rio TUI color bridge === */

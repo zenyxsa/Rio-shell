@@ -9,7 +9,7 @@ import qs.modules.common.functions
 import qs.services
 
 /**
- * Niri animation presets. Shipped ones are read from the running iNiR
+ * Niri animation presets. Shipped ones are read from the running Rio
  * (defaults/niri-animation-presets.json), extra ones from
  * ~/.config/inir/niri-animation-presets.json. The truth is the animations block
  * of config.d/60-animations.kdl, which inir-accel niri-config rewrites and matches back

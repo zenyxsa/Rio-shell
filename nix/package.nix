@@ -1,4 +1,4 @@
-# iNiR for Nix, the same install every distro gets:
+# Rio for Nix, the same install every distro gets:
 # - the base as a read-only payload ($out/share/quickshell/inir), of which setup keeps the person's writable copy in
 #   ~/.config/quickshell/inir with the families from inir.space/hub, exactly as on Arch;
 # - the binaries every install runs at the versions the base pins (prebuilt.nix), linked by setup where it would
@@ -104,7 +104,7 @@ pkgs.stdenvNoCC.mkDerivation {
 
   meta = {
     description = "Rio Shell — independently maintained desktop shell for Niri";
-    homepage = "https://inir.space";
+    homepage = "https://github.com/zenyxsa/Rio-shell";
     license = lib.licenses.gpl3Only;
     platforms = [ "x86_64-linux" "aarch64-linux" ];
     mainProgram = "inir";

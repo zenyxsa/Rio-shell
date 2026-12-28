@@ -4,7 +4,7 @@ Theming runs in two stages. `inir-accel switchwall-native` writes palette files 
 
 ## Palette generation
 
-- Inputs: a wallpaper (`switchwall-native <shell-root> --image`), a seed colour (`--color`), light or dark (`--mode`), a scheme (`--scheme`), and iRiS's surface (`iris-surface.json`) when iRiS is the family and its apps follow Material. Presets in `modules/common/ThemePresets.qml` use the native preset publisher.
+- Inputs: a wallpaper (`switchwall-native <shell-root> --image`), a seed colour (`--color`), light or dark (`--mode`), a scheme (`--scheme`), and Rio's surface (`iris-surface.json`) when Rio is the family and its apps follow Material. Presets in `modules/common/ThemePresets.qml` use the native preset publisher.
 - `inir-accel material-colors`, called by `inir-accel switchwall-native`, is the only palette generator. It renders the templates in `~/.config/matugen` (installed from `defaults/matugen/`) with `{{colors.<token>.<mode>.<prop>}}` placeholders. matugen is gone, but the paths keep its name.
 
 | File | Use |

@@ -49,7 +49,7 @@ doctor_detect_compositor_service() {
         return 1
     fi
 
-    # Both compositors iNiR runs on, one per line, as soon as either is installed
+    # Both compositors Rio runs on, one per line, as soon as either is installed
     # (the one installed later starts the shell too); only Niri's when the person
     # picked Niri alone.
     source "${REPO_ROOT:-$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)}/scripts/lib/compositor.sh" 2>/dev/null || return 1

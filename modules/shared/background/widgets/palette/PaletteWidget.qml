@@ -11,7 +11,7 @@ import qs.modules.common.widgets
 import qs.modules.shared.background.widgets
 
 // Material draws three expressive views of the active Material 3 scheme ("swatches", "ramp", "scheme"); it
-// never reads the wallpaper. iRiS and Prism draw their own faces: five colours read from the wallpaper, the
+// never reads the wallpaper. Rio and Prism draw their own faces: five colours read from the wallpaper, the
 // cover that plays or a harmony. A tap copies one, a right click keeps it through the next read. Looking never
 // touches the theme.
 AbstractBackgroundWidget {

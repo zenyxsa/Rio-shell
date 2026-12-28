@@ -6,13 +6,13 @@ import Quickshell.Io
 import qs.services
 
 // Every built-in desktop widget. `widgets.list` holds them in the shelf's order and each `<key>/widget.json` says what
-// one is; the edit shelf, the iRiS gallery and lock, Settings, the IPC and the sizes all read this.
+// one is; the edit shelf, the Rio gallery and lock, Settings, the IPC and the sizes all read this.
 //
 // Adding a widget:
 //   1. Its folder here, named as its key, with a qmldir and `<Name>Widget.qml` (an AbstractBackgroundWidget with
 //      `configEntryName: "<key>"`), and its line in `widgets.list`.
 //   2. Its `widget.json`. `main` is that file. `defaultConfig`: what a fresh instance starts with. `name` is what people call it (shelf, gallery), `group` its Settings
-//      heading; both go to every catalogue in translations/. `lock`: offered on the lock screen and in the iRiS gallery.
+//      heading; both go to every catalogue in translations/. `lock`: offered on the lock screen and in the Rio gallery.
 //   `palette`: it has the semantic palette roles (`background.widgets.<key>.palette`). `sizes`: default first.
 //      `face`: the name of the family faces that draw it (a family's part `widgetFace.<face>`). `faceOnly`: it draws
 //      nothing of its own, so only a family with that part offers it.
@@ -20,7 +20,7 @@ import qs.services
 //      stands with no plate by default (its `showBackground` and `showBorder` start off). `plate: false`: it draws its own card, so the plate rows leave.
 //   3. Its config block in modules/common/Config.qml (`background.widgets.<key>`, `enable` at `defaultOn`).
 //   4. A family's own face stays that family's, in its plugin.json parts; with `lock`, its Component in the family's lock.
-// The iRiS gallery keeps its own order (IrisFaceData.order, a widget it lacks goes last).
+// The Rio gallery keeps its own order (IrisFaceData.order, a widget it lacks goes last).
 Singleton {
     id: root
 

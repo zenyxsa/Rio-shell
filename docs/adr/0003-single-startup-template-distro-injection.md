@@ -11,7 +11,7 @@ managed blocks:
 - `inir-systemd-environment` for a usable systemd user manager
 - `inir-runsvdir-fallback` for the non-systemd fallback
 
-Injection is idempotent and removes legacy unmarked entries owned by iNiR.
+Injection is idempotent and removes legacy unmarked entries owned by Rio.
 Migration 021 also removes the runsvdir block when the systemd predicate holds,
 so the two startup paths cannot create two shells.
 

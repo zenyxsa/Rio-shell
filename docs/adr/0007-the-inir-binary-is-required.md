@@ -7,13 +7,13 @@ one of its own IPC handlers to do something, each a bash start, the binary, a `q
 round trip back into the same process.
 
 The decision of 2026-11-28 establishes Go and Rust as the preferred owners for native operations. The binary is part of
-iNiR, not an option on top of it. Since 2026-12-12 no operation has a second implementation in Bash:
+Rio, not an option on top of it. Since 2026-12-12 no operation has a second implementation in Bash:
 
 - `scripts/inir` finds the binary and execs it. With none, or one older than the tree, setup's words (`update`,
   `doctor`, `install`...) go to `./setup` and any other command says to run `inir update`.
 - `setup` asks, shows and orders the steps; the binary does them (`inir_native_cli` in `sdata/lib/native-cli.sh`).
   `inir_setup_cli` runs before any command: a machine with no binary gets the pinned one in its place, and an update
-  from an older iNiR works with a copy under `~/.cache/inir/setup-cli` until it swaps the installed one with the base.
+  from an older Rio works with a copy under `~/.cache/inir/setup-cli` until it swaps the installed one with the base.
   No binary of this version and no download means nothing changes (exit 25).
 
 - `setup install` and `setup update` fail when no binary that runs is there after the fetch (`require_inir_cli_binary`

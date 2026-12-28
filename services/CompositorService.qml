@@ -9,7 +9,7 @@ import Quickshell.Wayland
 Singleton {
     id: root
 
-    // Which compositor the session runs: "niri", "umbriel", "rin", "hyprland" or "" (none iNiR drives).
+    // Which compositor the session runs: "niri", "umbriel", "rin", "hyprland" or "" (none Rio drives).
     property string compositor: ""
     property bool isHyprland: false
     // The window, workspace and output model every surface reads (NiriService) is live: Niri itself, Umbriel, Rin or

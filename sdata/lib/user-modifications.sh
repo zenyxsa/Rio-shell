@@ -1,4 +1,4 @@
-# User modification detection for iNiR
+# User modification detection for Rio
 # Detects and preserves user changes before updates overwrite them
 # This script is meant to be sourced.
 

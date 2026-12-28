@@ -7,7 +7,7 @@
 // Use `wev` to discover XKB key names.
 // Most actions here can also be triggered via `niri msg action <name>`.
 //
-// iNiR binds route through the `inir` launcher which talks to Quickshell
+// Rio binds route through the `inir` launcher which talks to Quickshell
 // via IPC. Niri-native actions (focus, move, resize…) go directly to Niri.
 //
 // The comment right above a bind, or above a group of binds with no blank line
@@ -33,7 +33,7 @@ binds {
     Mod+Shift+O { power-off-monitors; }
 
     // ═══════════════════════════════════════════════════════════════════════
-    // iNiR tools
+    // Rio tools
     // ═══════════════════════════════════════════════════════════════════════
 
     // Floating tools: crosshair, notes, resources and more
@@ -73,7 +73,7 @@ binds {
     // Cheatsheet
     Mod+Slash { spawn "inir" "cheatsheet" "toggle"; }
 
-    // Next panel family: Material, Waffle, iRiS
+    // Next panel family: Material, Waffle, Rio
     Mod+Shift+W { spawn "inir" "panelFamily" "cycle"; }
 
     // Session and power menu
@@ -315,7 +315,7 @@ recent-windows {
         // Window switcher
         // ═══════════════════════════════════════════════════════════════════
 
-        // Next or previous window, in Niri's switcher. iNiR's own is in
+        // Next or previous window, in Niri's switcher. Rio's own is in
         // Settings › Panels › Tools › Alt+Tab (Waffle: Waffle Settings › Waffle Style › Alt+Tab Switcher).
         Alt+Tab { next-window; }
         Alt+Shift+Tab { previous-window; }

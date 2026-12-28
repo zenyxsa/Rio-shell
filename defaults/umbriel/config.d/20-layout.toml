@@ -23,5 +23,5 @@ offset_y = 5
 
 [overview]
 zoom = 0.6
-# iNiR draws its own wallpaper and widgets; Umbriel's overview shows them behind each workspace.
+# Rio draws its own wallpaper and widgets; Umbriel's overview shows them behind each workspace.
 workspace_wallpaper = true

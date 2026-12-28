@@ -1,4 +1,4 @@
-# Core functions for iNiR installer
+# Core functions for Rio installer
 # This is NOT a script for execution, but for loading functions
 
 # shellcheck shell=bash
@@ -260,16 +260,16 @@ retire_python_venv() {
     rm -f -- "$fish"
   fi
   for rc in bash zsh; do
-    [[ -f "$HOME/.${rc}rc" ]] && grep -q '^export INIR_VENV=' "$HOME/.${rc}rc" && grep -qxF '# iNiR environment' "$HOME/.${rc}rc" \
+    [[ -f "$HOME/.${rc}rc" ]] && grep -q '^export INIR_VENV=' "$HOME/.${rc}rc" && grep -qxF '# Rio environment' "$HOME/.${rc}rc" \
       && write_inir_shell_env "$HOME/.${rc}rc" "$rc"
   done
   return 0
 }
 
-# Writes the iNiR environment block into a bash or zsh rc file.
+# Writes the Rio environment block into a bash or zsh rc file.
 write_inir_shell_env() {
   local rc_file="$1" shell_name="$2"
-  sed -i '/iNiR-env.sh/d' "$rc_file" 2>/dev/null || true
+  sed -i '/Rio-env.sh/d' "$rc_file" 2>/dev/null || true
   inir_rc_block set env "$rc_file" <<EOF
 # Terminal colors (Material You from the wallpaper) and the prompt only where someone types: ssh commands, scp and
 # scripts that read this file get clean output
@@ -537,7 +537,7 @@ repair_legacy_quickshell_malloc_environment() {
 
     local filter_rc=0
     grep -Ev \
-        '^[[:space:]]*MALLOC_ARENA_MAX=2[[:space:]]*$|^[[:space:]]*MALLOC_MMAP_THRESHOLD_=131072[[:space:]]*$|^# Quickshell/iNiR memory optimization[[:space:]]*$|^# Prevents glibc malloc arenas from retaining freed wallpaper textures\.[[:space:]]*$|^# See: scripts/quickshell-env\.sh for details\.[[:space:]]*$' \
+        '^[[:space:]]*MALLOC_ARENA_MAX=2[[:space:]]*$|^[[:space:]]*MALLOC_MMAP_THRESHOLD_=131072[[:space:]]*$|^# Quickshell/Rio memory optimization[[:space:]]*$|^# Prevents glibc malloc arenas from retaining freed wallpaper textures\.[[:space:]]*$|^# See: scripts/quickshell-env\.sh for details\.[[:space:]]*$' \
         "$conf" > "$tmp" || filter_rc=$?
     # grep returns 1 when every line matched the removal filter. That is the
     # expected "delete the now-empty legacy file" case, not a read/filter error.
@@ -634,7 +634,7 @@ ensure_void_elogind_mounts() {
   local target=/etc/runit/core-services/90-inir-elogind.sh tmp rc
   tmp=$(mktemp) || return 1
   cat >"$tmp" <<'EOF'
-# iNiR: the mounts elogind's runit service makes, done before any service can start elogind through D-Bus
+# Rio: the mounts elogind's runit service makes, done before any service can start elogind through D-Bus
 mkdir -p /sys/fs/cgroup/elogind
 mountpoint -q /sys/fs/cgroup/elogind || mount -t cgroup -o none,name=elogind cgroup /sys/fs/cgroup/elogind
 for _inir_d in /run/systemd /run/user; do
@@ -829,7 +829,7 @@ configure_void_networkmanager_service() {
   USE_ELEVATE="${USE_ELEVATE:-false}" inir_native_cli setup-services void-network "${approved[@]}"
 }
 
-# Install only iNiR-owned service files; never replace a local WARP service.
+# Install only Rio-owned service files; never replace a local WARP service.
 configure_void_warp_service() {
   [[ "${OS_GROUP_ID:-}" == void ]] || return 0
   [[ -x /usr/local/bin/warp-svc ]] || return 0

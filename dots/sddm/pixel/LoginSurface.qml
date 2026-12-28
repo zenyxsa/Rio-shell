@@ -1,4 +1,4 @@
-// The frame every iRiS login style is drawn in: scale, arrival and leaving, the shake on a wrong password,
+// The frame every Rio login style is drawn in: scale, arrival and leaving, the shake on a wrong password,
 // typing anywhere reaching the password. A style sets `field` to its LoginEntry's input and draws the rest.
 import QtQuick 2.15
 import "."

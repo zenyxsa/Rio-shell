@@ -7,7 +7,7 @@ import qs.modules.common
 import qs.modules.common.functions
 
 // Liquid: the lens every liquid surface is cut from (`appearance.liquid`), whatever the family: the Liquid global style
-// (Appearance.liquidEverywhere, drawn by GlassBackground and LiquidGlass) and iRiS's Liquid glass (its field). The
+// (Appearance.liquidEverywhere, drawn by GlassBackground and LiquidGlass) and Rio's Liquid glass (its field). The
 // factory values are Rin's own, so the shell and the compositor bend light alike.
 Singleton {
     id: root

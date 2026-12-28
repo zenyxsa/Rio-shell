@@ -44,7 +44,7 @@ if [[ -f "$INSTALL_DIR/assets/rio-plugins.tar.gz" ]]; then
     say "Installing bundled Rio Shell plugins..."
     mkdir -p "$DATA_DIR/plugins"
     tar -xzf "$INSTALL_DIR/assets/rio-plugins.tar.gz" -C "$DATA_DIR/plugins"
-    printf 'iris\n' > "$DATA_DIR/plugins.list"
+    printf 'iris\nprism\n' > "$DATA_DIR/plugins.list"
 fi
 
 say "Installing rio command to $BIN_DIR/rio..."

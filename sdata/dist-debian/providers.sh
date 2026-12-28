@@ -477,7 +477,7 @@ fi
 
 provider_missioncenter() {
 # Mission Center - Debian/Ubuntu provider. Flathub is the cross-distro
-# package source already documented by iNiR; add a host command wrapper so the
+# package source already documented by Rio; add a host command wrapper so the
 # launcher and Doctor can treat it like every other configured application.
 if ! command -v missioncenter &>/dev/null; then
   log_info "Installing Mission Center from Flathub..."

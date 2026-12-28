@@ -8,10 +8,10 @@
 -- Apps ask to maximize themselves on open; the layout decides their size instead.
 hl.window_rule({ name = "inir-no-maximize-request", match = { class = ".*" }, suppress_event = "maximize" })
 
--- iNiR Settings opens wide enough for its pages.
+-- Rio Settings opens wide enough for its pages.
 hl.window_rule({
     name = "inir-settings",
-    match = { class = "^(inir|inir-settings|org\\.quickshell)$", title = "^(iNiR Settings|Settings — iNiR)$" },
+    match = { class = "^(inir|inir-settings|org\\.quickshell)$", title = "^(Rio Settings|Settings — Rio)$" },
     scrolling_width = 0.667,
 })
 

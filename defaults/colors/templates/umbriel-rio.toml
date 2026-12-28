@@ -1,7 +1,7 @@
 
-# iRiS asked for compositor glass. Umbriel has no blur region: it blurs every pixel of a matched surface above
+# Rio asked for compositor glass. Umbriel has no blur region: it blurs every pixel of a matched surface above
 # the alpha threshold. So only the surfaces that publish a region under Niri are matched, and the threshold sits
-# over the iRiS shadows and scrims (Prism included, kept under 0.1) and under its glass (0.12+).
+# over the Rio shadows and scrims (Prism included, kept under 0.1) and under its glass (0.12+).
 # Their popups (tray menus) take the same threshold, so only the menu itself is glass, never its box.
 [[layer_rule]]
 match.namespace = "^quickshell:iris-(chassis|sidebar-|notifications|osd|osk|menu|edit|settings|prism)"
@@ -13,7 +13,7 @@ blur_optimized = false
 # Settings as a window: its panel is a veil over the blur, as over the desktop.
 [[window_rule]]
 match.app_id = "^(inir|inir-settings|org\\.quickshell)$"
-match.title = "^iNiR Settings$"
+match.title = "^Rio Settings$"
 blur = true
 blur_optimized = false
 

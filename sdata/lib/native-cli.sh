@@ -20,7 +20,7 @@ inir_native_find() {
 inir_native_cli() {
     local cli status=0
     cli="$(inir_native_find "$1")" || {
-        printf 'iNiR: no inir binary here does %s; run ./setup doctor once online\n' "$1" >&2
+        printf 'Rio: no inir binary here does %s; run ./setup doctor once online\n' "$1" >&2
         return 127
     }
     "$cli" cli "$@" || status=$?

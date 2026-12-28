@@ -4,28 +4,28 @@
 // Docs: https://niri-wm.github.io/niri/Configuration:-Layer-Rules
 //
 // Layer-shell surfaces are used by bars, panels, wallpaper renderers, and
-// overlays. iNiR uses them for its backdrop wallpaper surfaces.
+// overlays. Rio uses them for its backdrop wallpaper surfaces.
 //
 // place-within-backdrop = true tells Niri to render the surface behind
-// windows but above the compositor background, so iNiR's wallpaper shows
+// windows but above the compositor background, so Rio's wallpaper shows
 // between the desktop background color and the tiled windows.
 // ─────────────────────────────────────────────────────────────────────────────
 
-// iNiR "ii" family backdrop (wallpaper surface).
+// Rio "ii" family backdrop (wallpaper surface).
 layer-rule {
     match namespace="quickshell:iiBackdrop"
     place-within-backdrop true
     opacity 1.0
 }
 
-// iNiR "waffle" family backdrop (wallpaper surface).
+// Rio "waffle" family backdrop (wallpaper surface).
 layer-rule {
     match namespace="quickshell:wBackdrop"
     place-within-backdrop true
     opacity 1.0
 }
 
-// Shell bars and iRiS surfaces request exact regions themselves. Regular blur sees
+// Shell bars and Rio surfaces request exact regions themselves. Regular blur sees
 // the windows beneath them. Desktop/backdrop layers keep Niri's shared xray cache.
 layer-rule {
     match namespace="^quickshell:iris-"

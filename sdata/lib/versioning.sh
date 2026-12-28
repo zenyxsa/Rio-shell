@@ -1,5 +1,5 @@
 #!/bin/bash
-# Versioning system for iNiR
+# Versioning system for Rio
 # Tracks installed version, compares with remote, manages updates
 # This script is meant to be sourced.
 
@@ -309,7 +309,7 @@ get_default_package_update_hint() {
         emerge) echo "sudo emerge --sync && sudo emerge -avuDN @world" ;;
         nix) echo "nixos-rebuild switch" ;;
         apk) echo "sudo apk upgrade" ;;
-        *) echo "use your package manager to update iNiR" ;;
+        *) echo "use your package manager to update Rio" ;;
     esac
 }
 

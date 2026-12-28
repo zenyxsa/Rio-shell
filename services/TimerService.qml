@@ -372,7 +372,7 @@ Singleton {
         }
     }
 
-    /// The pomodoro, countdown and stopwatch every family shows (iRiS draws them as Live Activities in the Island).
+    /// The pomodoro, countdown and stopwatch every family shows (Rio draws them as Live Activities in the Island).
     IpcHandler {
         id: timerIpc
         target: "timer"

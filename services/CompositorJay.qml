@@ -211,7 +211,7 @@ Scope {
             root.config.errorFile = ""
         } catch (e) {
             root.ready = false
-            root.fail(String(text).trim().startsWith("inir-accel") ? Translation.tr("Jay configuration needs a newer Rio accelerator. Monitor settings still work for this session.") : Translation.tr("The iNiR accelerator did not return valid Jay configuration data."))
+            root.fail(String(text).trim().startsWith("inir-accel") ? Translation.tr("Jay configuration needs a newer Rio accelerator. Monitor settings still work for this session.") : Translation.tr("The Rio accelerator did not return valid Jay configuration data."))
             return false
         }
         root.config.revision++

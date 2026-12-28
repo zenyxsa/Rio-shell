@@ -1,4 +1,4 @@
-/* iNiR's finish for the text theme: panes with the shell's rounded corners (btop's rounded box), the shell's mono face */
+/* Rio's finish for the text theme: panes with the shell's rounded corners (btop's rounded box), the shell's mono face */
 /* Appended by apply-spicetify-theme.sh after the line that defines --inir-mono (the shell's monospace face). */
 :root {
   --border-radius: 10px;

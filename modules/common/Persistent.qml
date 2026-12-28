@@ -276,7 +276,7 @@ Singleton {
                     property int start: 0
                     property int pausedAt: 0
                     property int duration: 60
-                    // Minutes on the iRiS Timers dials, adjusted in place.
+                    // Minutes on the Rio Timers dials, adjusted in place.
                     property list<int> presets: [5, 15, 30]
                 }
             }

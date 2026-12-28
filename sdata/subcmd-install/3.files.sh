@@ -1,4 +1,4 @@
-# Config file installation for iNiR
+# Config file installation for Rio
 # This script is meant to be sourced.
 
 # shellcheck shell=bash
@@ -53,9 +53,9 @@ if [[ -z "${INSTALL_COMPOSITOR:-}" && -z "$(compositor_choice)" ]] && command -v
   [[ -n "${INIR_KEPT_SHELLS:-}" || "$_inir_umbriel_state" == foreign ]] && _inir_umbriel_default=no
   if [[ "${ask:-true}" != false && -t 0 ]]; then
     if [[ "$_inir_umbriel_state" == foreign ]]; then
-      _inir_umbriel_q="Umbriel is installed with a setup of your own. Start iNiR there too (your Umbriel config stays as it is)?"
+      _inir_umbriel_q="Umbriel is installed with a setup of your own. Start Rio there too (your Umbriel config stays as it is)?"
     else
-      _inir_umbriel_q="Umbriel is installed too. Set iNiR up on it as well (its keys, your Niri shortcuts, the shell at login)?"
+      _inir_umbriel_q="Umbriel is installed too. Set Rio up on it as well (its keys, your Niri shortcuts, the shell at login)?"
     fi
     if tui_confirm "$_inir_umbriel_q" "$_inir_umbriel_default"; then
       INSTALL_COMPOSITOR=both
@@ -138,7 +138,7 @@ case "${SKIP_QUICKSHELL}" in
       fi
     fi
 
-    # The base carries no family: the binary brings them from the hub (sdata/lib/hub-plugins.sh)
+    # Install Rio Shell's bundled plugins locally (never fetches upstream hub packages)
     if ! require_inir_cli_binary; then
       log_error "Could not install the launcher command Rio Shell runs on (the reason is just above); run ./setup install again once it is solved"
       return 1
@@ -146,9 +146,9 @@ case "${SKIP_QUICKSHELL}" in
     # shellcheck disable=SC2086
     if hub_needed="$(hub_plugins_needed "$II_TARGET" "$II_SOURCE")" \
         && hub_fetch_plugins "$(get_repo_version)" $hub_needed && hub_install_plugins $hub_needed; then
-      log_success "Families installed from the hub"
+      log_success "Bundled Rio Shell plugins installed"
     else
-      log_error "Could not install the families from the hub, so the shell has nothing to show. Run ./setup install again once online"
+      log_error "Could not extract bundled Rio Shell plugins from assets/rio-plugins.tar.gz. Re-run ./setup install."
       return 1
     fi
     # Install the shipped typefaces before the first login, not on the first
@@ -264,9 +264,9 @@ case "${SKIP_NIRI}" in
 esac
 
 # Umbriel: the person's pick (--compositor, the installer's question, or the one asked here when Umbriel is already
-# installed) is kept in the file "compositor" of iNiR's config dir. Niri alone leaves Umbriel as it is. Otherwise iNiR's
-# config goes in when Umbriel is installed without a config of their own, or already runs iNiR's; with no pick at all
-# a later Umbriel login sets it up by itself. The package comes from the distribution or the AUR where iNiR knows
+# installed) is kept in the file "compositor" of Rio's config dir. Niri alone leaves Umbriel as it is. Otherwise Rio's
+# config goes in when Umbriel is installed without a config of their own, or already runs Rio's; with no pick at all
+# a later Umbriel login sets it up by itself. The package comes from the distribution or the AUR where Rio knows
 # how (AerynOS and Void: built with its portal from pinned commits); its config keeps whatever the person changed.
 source ./scripts/lib/compositor.sh
 local _umbriel_state
@@ -451,7 +451,7 @@ fi
 #####################################################################################
 # Set default wallpaper and generate initial theme (first run only)
 #####################################################################################
-# The factory wallpaper (the one the welcome wizard also picks), unless the iNiR-Walls step chose one
+# The factory wallpaper (the one the welcome wizard also picks), unless the Rio-Walls step chose one
 DEFAULT_WALLPAPER=""
 if [[ -n "$INIR_WALLS_DEFAULT_OVERRIDE" && -f "$INIR_WALLS_DEFAULT_OVERRIDE" && -s "$INIR_WALLS_DEFAULT_OVERRIDE" ]]; then
   DEFAULT_WALLPAPER="$INIR_WALLS_DEFAULT_OVERRIDE"
@@ -604,7 +604,7 @@ if ! ${quiet:-false}; then
   echo ""
   for _cfg_path \
     in "${XDG_CONFIG_HOME}/niri/config.kdl:Niri config" \
-       "${DOTS_CORE_CONFDIR}/config.json:iNiR config" \
+       "${DOTS_CORE_CONFDIR}/config.json:Rio config" \
        "${XDG_CONFIG_HOME}/matugen:Theming templates" \
        "${XDG_STATE_HOME}/quickshell/user/generated/colors.json:Theme colors"; do
     _cfg_file="${_cfg_path%%:*}"
@@ -718,7 +718,7 @@ if ! ${quiet:-false}; then
     echo -e "${STY_PURPLE}│${STY_RST}"
     echo -e "${STY_PURPLE}│${STY_RST}  ${STY_INVERT} Super+Space ${STY_RST}     Search and overview"
     echo -e "${STY_PURPLE}│${STY_RST}  ${STY_INVERT} Super+, ${STY_RST}         Settings"
-    echo -e "${STY_PURPLE}│${STY_RST}  ${STY_INVERT} Super+Shift+W ${STY_RST}   Switch between Material, Waffle and iRiS"
+    echo -e "${STY_PURPLE}│${STY_RST}  ${STY_INVERT} Super+Shift+W ${STY_RST}   Switch between Material, Waffle and Rio"
     echo -e "${STY_PURPLE}│${STY_RST}  ${STY_INVERT} Super+V ${STY_RST}         Clipboard history"
     echo -e "${STY_PURPLE}│${STY_RST}  ${STY_INVERT} Ctrl+Alt+T ${STY_RST}      Wallpapers"
     echo -e "${STY_PURPLE}│${STY_RST}  ${STY_INVERT} Super+/ ${STY_RST}         Every other shortcut"

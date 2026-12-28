@@ -22,7 +22,7 @@ AbstractBackgroundWidget {
     widgetSurfaceEnabled: !root.isDialStyle
 
     // ── Tokens ───────────────────────────────────────────────
-    // Bare on the wallpaper by design (Lume's ink, and the shadow under the whole face that iRiS's bare faces wear);
+    // Bare on the wallpaper by design (Lume's ink, and the shadow under the whole face that Rio's bare faces wear);
     // bars/dots can wear a plate when background is on, and then the shadow steps aside.
     bareShadow: true
     // Bare on the wallpaper the ink is picked among the generated tokens by the contrast it makes with the region

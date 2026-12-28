@@ -23,7 +23,7 @@ import "root:modules/common/functions/ArrangeMath.js" as ArrangeMath
 
 Scope {
     id: backgroundScope
-    // ii and iRiS each load one; while the family switches both stand a moment, and only the family's answers IPC
+    // ii and Rio each load one; while the family switches both stand a moment, and only the family's answers IPC
     property string family: ""
     property var organicEdgeHosts: ({})
     property var widgetCanvases: ({})
@@ -111,7 +111,7 @@ Scope {
             return Object.keys(backgroundScope._everyKeys).map(name => name + " " + (DesktopWidgetOptions.everyState(backgroundScope._everyKeys[name]) || "none")).join(" · ")
         }
 
-        /// While arranging (iRiS), find a widget from the bar: the words to look for, `open` for an empty field,
+        /// While arranging (Rio), find a widget from the bar: the words to look for, `open` for an empty field,
         /// `next`/`previous` to move the selection, `take` to add or show the selected widget, `close`. Ctrl+F opens
         /// it
         function widgetSearch(query: string): string {
@@ -535,7 +535,7 @@ Scope {
         id: bgRoot
 
         required property var modelData
-        // An iRiS texture filter (Afterglow's grade, Light leak's exposure) draws the container (and hides it): glass copies
+        // An Rio texture filter (Afterglow's grade, Light leak's exposure) draws the container (and hides it): glass copies
         // what is seen. While awww shows the picture the container draws nothing, and a glass copying it was empty: the
         // wallpaper came through unblurred. Then there is no layer and the glass reads the picture itself.
         // The glyph wallpaper is what is seen whenever it is on: the glass copies it, never the picture under it.
@@ -544,7 +544,7 @@ Scope {
         readonly property Item wallpaperTexture: glyphsLoader.item?.texture ?? null
         readonly property Item wallpaperLayer: bgRoot.wallpaperTexture
             ?? (bgRoot.externalMainWallpaperActive && !bgRoot.editStaged ? null : textureLoader.item ?? wallpaperContainer)
-        // Bumped whenever what the wallpaper layer shows can change (picture, parallax, Afterglow arriving): iRiS glass
+        // Bumped whenever what the wallpaper layer shows can change (picture, parallax, Afterglow arriving): Rio glass
         // copies the layer only after a bump instead of every frame the desktop redraws.
         property int wallpaperLayerRevision: 0
         readonly property bool wallpaperLayerAnimating: wallpaper.visualTransition || handoff.visualTransition
@@ -856,7 +856,7 @@ Scope {
             && !bgRoot.effectiveHasPan
             && !bgRoot.internalShaderTransitionRequested
             && !textureHandoff.running
-        // An iRiS texture over the wallpaper (Afterglow's grade, Light leak's exposure) filters whatever is drawn here
+        // An Rio texture over the wallpaper (Afterglow's grade, Light leak's exposure) filters whatever is drawn here
         // (still, transition, preview, video, GIF), so the picture is drawn here, not by awww; leaving it, the picture
         // stays drawn here until awww shows it.
         readonly property string irisTexture: (Config.options?.panelFamily ?? "ii") === "iris"
@@ -2354,9 +2354,9 @@ Scope {
                 ]
             }
 
-            // iRiS desktop menu: the Island's material, quick-action tiles and
+            // Rio desktop menu: the Island's material, quick-action tiles and
             // keyboard, growing out of the pointer. Only the actions that drive
-            // something under iRiS (shell layout editing is ii/Waffle-only).
+            // something under Rio (shell layout editing is ii/Waffle-only).
             Connections {
                 target: GlobalStates
                 function onFamilyDesktopMenuRequested(outputName: string, x: real, y: real): void {
@@ -2552,7 +2552,7 @@ Scope {
                     return widgets
                 }
 
-                // The widget lit as a drop target while another is carried over it (iRiS stacks).
+                // The widget lit as a drop target while another is carried over it (Rio stacks).
                 property string stackHint: ""
 
                 function loadedWidget(instanceKey: string): var {

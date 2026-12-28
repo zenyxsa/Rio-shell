@@ -202,7 +202,7 @@ sync_user_inir_service_from_repo_if_present() {
         mkdir -p "$service_dropin_dir"
         override_tmp="${XDG_CACHE_HOME:-$HOME/.cache}/inir.service.override.$$"
         cat > "$override_tmp" <<EOF
-# Managed locally: iNiR repo-link launcher override
+# Managed locally: Rio repo-link launcher override
 [Service]
 ExecStart=
 ExecStart=${launcher_target} run --session
@@ -273,8 +273,8 @@ ensure_user_inir_service_enabled() {
     fi
 
     [[ -f "$service_path" ]] || return 1
-    # Wired under both compositors iNiR runs on as soon as either is installed: the one picked at login starts it,
-    # even one installed after iNiR. Only Niri's when the person picked Niri alone (scripts/lib/compositor.sh).
+    # Wired under both compositors Rio runs on as soon as either is installed: the one picked at login starts it,
+    # even one installed after Rio. Only Niri's when the person picked Niri alone (scripts/lib/compositor.sh).
     local compositors=() unit
     source "$REPO_ROOT/scripts/lib/compositor.sh" 2>/dev/null || return 1
     mapfile -t compositors < <(compositor_units)
@@ -1264,9 +1264,9 @@ run_extras() {
 
     local action
     local -a extra_choices=(
-        "${ICON_DOT}|Install/configure iNiR Files|Native QML + Rust file manager (~2.5 MiB, auto-updated by inir update)"
-        "${ICON_DOT}|Install iNiR-Walls|Download optional wallpaper pack and copy image files"
-        "${ICON_DOT}|Install ii-pixel-sddm|Install/apply iNiR SDDM login theme"
+        "${ICON_DOT}|Install/configure Rio Files|Native QML + Rust file manager (~2.5 MiB, auto-updated by inir update)"
+        "${ICON_DOT}|Install Rio-Walls|Download optional wallpaper pack and copy image files"
+        "${ICON_DOT}|Install ii-pixel-sddm|Install/apply Rio SDDM login theme"
         "${ICON_DOT}|Install YAMIS icons|Install/update yet-another-monochrome-icon-set (GPL-3, ~23 MiB)"
         "${ICON_DOT}|Install mascot pack|Kira mascot art pack (optional download, feature stays opt-in)"
     )
@@ -1280,11 +1280,11 @@ run_extras() {
     action=$(tui_choose_rich "Extras" "${extra_choices[@]}")
 
     case "$action" in
-        "Install/configure iNiR Files")
+        "Install/configure Rio Files")
             echo ""
             extras_install_inir_files
             ;;
-        "Install iNiR-Walls")
+        "Install Rio-Walls")
             echo ""
             extras_install_inir_walls
             ;;
@@ -1375,7 +1375,7 @@ show_reboot_notice() {
     echo ""
     echo -e "  ${STY_YELLOW}${STY_BOLD}╔${bar}╗${STY_RST}"
     printf "  ${STY_YELLOW}${STY_BOLD}║%-62s║${STY_RST}\n" ""
-    printf "  ${STY_YELLOW}${STY_BOLD}║%-62s║${STY_RST}\n" "    RESTART YOUR COMPUTER BEFORE USING iNiR"
+    printf "  ${STY_YELLOW}${STY_BOLD}║%-62s║${STY_RST}\n" "    RESTART YOUR COMPUTER BEFORE USING Rio"
     printf "  ${STY_YELLOW}${STY_BOLD}║%-62s║${STY_RST}\n" "    Not a suggestion. Half of it isn't live until you do."
     printf "  ${STY_YELLOW}${STY_BOLD}║%-62s║${STY_RST}\n" ""
     echo -e "  ${STY_YELLOW}${STY_BOLD}╚${bar}╝${STY_RST}"
@@ -1411,7 +1411,7 @@ show_install_completion() {
     ram="${DETECTED_RAM_GIB:-?} GiB"
     compositor="${DETECTED_DE:-${XDG_CURRENT_DESKTOP:-not detected}}"
 
-    tui_summary_card "iNiR ${version}" \
+    tui_summary_card "Rio ${version}" \
         "Distro:${distro}" \
         "Packages:${package_manager}" \
         "Host:${host}" \
@@ -1437,11 +1437,11 @@ show_update_completion() {
     local version="$1" commit="$2"
     # a package's copy synced at login: one line for the journal, the package owns rollback
     if [[ -n "${INIR_SESSION_SYNC:-}" ]]; then
-        tui_info "Your copy of iNiR ${version} is in step with the package"
+        tui_info "Your copy of Rio ${version} is in step with the package"
         return 0
     fi
     tui_alert "success" "Update applied" \
-        "iNiR ${version} (${commit}) is synced. The shell restart was requested when the session allowed it."
+        "Rio ${version} (${commit}) is synced. The shell restart was requested when the session allowed it."
 
     tui_section_start "If something looks off"
     tui_list_item "Verify the result: inir status"
@@ -1612,7 +1612,7 @@ _report_update_failure() {
     _write_update_status "failed:${code}:${msg}"
 }
 
-# ": GitHub is having trouble right now (HTTP 504), not iNiR" when a server this step used is down (net_down,
+# ": GitHub is having trouble right now (HTTP 504), not Rio" when a server this step used is down (net_down,
 # sdata/lib/environment-variables.sh), for the line the update notice shows
 _net_cause() { net_down "$@" && printf ': %s' "$NET_DOWN_CAUSE"; }
 
@@ -1679,7 +1679,7 @@ run_update_simulated() {
 
     # Step 2 — verbose op: header + simulated per-file lines
     _step_phase_header 2 "Syncing files"
-    tui_info "Syncing iNiR..."
+    tui_info "Syncing Rio..."
     sleep 1
     tui_check_ok "scripts/inir         (current)"
     tui_check_ok "modules/ii/bar          (3 files updated)"
@@ -1994,7 +1994,7 @@ run_update() {
         return "$route_rc"
     fi
     if [[ $update_route == managed ]]; then
-        tui_warn "This iNiR installation is package-managed"
+        tui_warn "This Rio installation is package-managed"
         tui_status_line "Install Mode:" "$installed_mode" ""
         [[ -n "$package_name" ]] && tui_status_line "Package:" "$package_name" ""
         if [[ -n "$update_hint" ]]; then
@@ -2054,7 +2054,7 @@ run_update() {
         # older Nix modules linked the store's read-only payload here, where no family can be installed
         [[ -L "$own_runtime" && "$(readlink -f "$own_runtime")" == /nix/store/* ]] && rm -f "$own_runtime"
         if [[ ! -f "$own_runtime/shell.qml" ]]; then
-            tui_info "First start of this iNiR package: setting up your copy of it"
+            tui_info "First start of this Rio package: setting up your copy of it"
             "$REPO_ROOT/setup" install -y --skip-deps
             return $?
         fi
@@ -2069,7 +2069,7 @@ run_update() {
             tui_success "Rio Shell is up to date with your package"
             return 0
         fi
-        tui_info "Your iNiR package moved to $(get_repo_version) ($(get_repo_commit)): syncing your copy of it"
+        tui_info "Your Rio package moved to $(get_repo_version) ($(get_repo_commit)): syncing your copy of it"
         snapshot_due="Before sync to the package's $(get_repo_commit)"
     elif [[ $update_route == pulled ]]; then
         unset _II_POST_PULL
@@ -2161,7 +2161,7 @@ run_update() {
 
                 if $rewrite_detected; then
                     tui_warn "Detected an upstream force-push on origin/${tracked_branch}."
-                    tui_info "This clean checkout is still on the previously published lineage, so iNiR can recover it safely."
+                    tui_info "This clean checkout is still on the previously published lineage, so Rio can recover it safely."
                 else
                     tui_warn "Explicit repository realignment requested for origin/${tracked_branch}."
                 fi
@@ -2172,7 +2172,7 @@ run_update() {
                 if [[ "$realign_rc" -eq 6 ]]; then
                     _step_phase_fail "Repository contains local history"
                     _report_update_failure 23 "Realignment refused because this checkout has local commits, is detached, or no previous remote lineage can prove the reset safe. Nothing was changed"
-                    tui_error "Realignment refused: iNiR cannot prove this checkout contains only the old published history."
+                    tui_error "Realignment refused: Rio cannot prove this checkout contains only the old published history."
                     tui_info "Nothing was reset. Local commits and detached checkouts are preserved."
                     return 23
                 elif [[ "$realign_rc" -ne 0 ]]; then
@@ -2190,7 +2190,7 @@ run_update() {
             fi
 
             _report_update_failure 20 "Repository history diverged from origin/${tracked_branch}. Run: inir update --realign"
-            tui_error "This checkout diverged from origin/${tracked_branch}, and iNiR cannot prove it was only an upstream rewrite."
+            tui_error "This checkout diverged from origin/${tracked_branch}, and Rio cannot prove it was only an upstream rewrite."
             tui_info "Refusing to destroy local commits automatically."
             show_repo_realign_guidance "$tracked_branch"
             return 20
@@ -2203,7 +2203,7 @@ run_update() {
                 tui_info "From the checkout you are in:"
                 tui_dim "  cd ${invoked_from} && git pull --ff-only && ./setup install"
             else
-                tui_info "From the folder you cloned iNiR into:"
+                tui_info "From the folder you cloned Rio into:"
                 tui_dim "  git pull --ff-only && ./setup install"
             fi
             tui_info "Without one:"
@@ -2235,8 +2235,8 @@ run_update() {
             if ! $packaged; then setup_fingerprint_pam; fi
             # The binary has its own releases: an up-to-date shell still gets a newer one.
             if ! require_inir_cli_binary; then
-                _report_update_failure 25 "Could not get the inir command iNiR runs on$(_net_cause github.com). inir update tries again"
-                tui_error "Could not get the inir command iNiR runs on (the reason is just above). Run inir update again once it is solved"
+                _report_update_failure 25 "Could not get the inir command Rio runs on$(_net_cause github.com). inir update tries again"
+                tui_error "Could not get the inir command Rio runs on (the reason is just above). Run inir update again once it is solved"
                 return 25
             fi
             _update_hub_plugins || true
@@ -2275,23 +2275,17 @@ run_update() {
         cli_ready=true
     fi
     if ! $cli_ready; then
-        _report_update_failure 25 "Could not get the inir command iNiR runs on, so nothing changed$(_net_cause github.com). inir update tries again"
-        tui_error "Could not get the inir command iNiR runs on (the reason is just above), so nothing changed. Run inir update again once it is solved"
+        _report_update_failure 25 "Could not get the inir command Rio runs on, so nothing changed$(_net_cause github.com). inir update tries again"
+        tui_error "Could not get the inir command Rio runs on (the reason is just above), so nothing changed. Run inir update again once it is solved"
         [[ -z "$cli_stage" ]] || rm -rf -- "$cli_stage"
         return 25
     fi
     if [[ "$(realpath "$REPO_ROOT")" != "$(realpath "$hub_runtime" 2>/dev/null)" ]]; then
-        tui_info "Fetching your families from the hub..."
+        tui_info "Installing bundled Rio Shell plugins..."
         # shellcheck disable=SC2086
         if ! needed="$(hub_plugins_needed "$hub_runtime" "$REPO_ROOT")" || ! hub_fetch_plugins "$(get_repo_version)" $needed; then
-            local cause
-            cause="$(_net_cause https://inir.space/hub/index.json github.com)"
-            if [[ -n "$cause" ]]; then
-                _report_update_failure 25 "Could not get your families from the hub, so nothing changed${cause}. inir update tries again"
-            else
-                _report_update_failure 25 "Could not get your families from the hub, so nothing changed. The reason is in the update's output; inir update tries again"
-            fi
-            tui_error "Could not get your families from the hub (the reason is just above), so nothing changed. Run inir update again once it is solved"
+            _report_update_failure 25 "Could not extract bundled Rio Shell plugins, so nothing changed. Re-run rio update"
+            tui_error "Could not extract bundled Rio Shell plugins (the reason is just above), so nothing changed."
             [[ -z "$cli_stage" ]] || rm -rf -- "$cli_stage"
             return 25
         fi
@@ -2347,7 +2341,7 @@ run_update() {
     local repo_commit=$(get_repo_commit)
 
     _step_phase_header 2 "Syncing files"
-    tui_info "Syncing iNiR..."
+    tui_info "Syncing Rio..."
 
     II_SOURCE="${REPO_ROOT}"
     II_TARGET="${XDG_CONFIG_HOME}/quickshell/inir"
@@ -2551,8 +2545,8 @@ run_update() {
         fi
     fi
 
-    # Umbriel: iNiR's config there is refreshed like any other default (files the person changed are kept); with
-    # Umbriel installed and no config yet, or the early port's one, iNiR's goes in so the session starts whole.
+    # Umbriel: Rio's config there is refreshed like any other default (files the person changed are kept); with
+    # Umbriel installed and no config yet, or the early port's one, Rio's goes in so the session starts whole.
     # Nothing when the person picked Niri alone.
     if source "$REPO_ROOT/scripts/lib/compositor.sh" 2>/dev/null; then
         local _umbriel_state
@@ -2587,7 +2581,7 @@ run_update() {
         tui_warn "Could not add elogind's boot mounts: a login can hang when D-Bus starts elogind first"
     fi
     if ! reconcile_inir_supervisor >/dev/null; then
-        tui_error "Could not reconcile the iNiR supervisor; see why with: ./setup doctor"
+        tui_error "Could not reconcile the Rio supervisor; see why with: ./setup doctor"
         return 1
     fi
 
@@ -2630,7 +2624,7 @@ run_update() {
                    if [[ "$src_real" != "$tgt_real" ]] && [[ -n "$snapshot_id" ]] && restore_update_snapshot "$snapshot_id"; then
                        _report_update_failure 24 "The new version did not load; the previous version was restored"
                        tui_warn "Went back to the version you had; your checkout keeps the new one for the next try"
-                       not_loaded="iNiR went back to the version you had. inir update tries again."
+                       not_loaded="Rio went back to the version you had. inir update tries again."
                    else
                        _report_update_failure 24 "The new version did not load. Run: ./setup rollback"
                        tui_warn "Run './setup rollback' to go back to the previous version"

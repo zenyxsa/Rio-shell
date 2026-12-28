@@ -33,7 +33,7 @@ version_at_least() {
 }
 
 fedora_quickshell_compatible() {
-  # iNiR imports Quickshell.Networking and uses 0.3-era pragmas, so Fedora's
+  # Rio imports Quickshell.Networking and uses 0.3-era pragmas, so Fedora's
   # current 0.2.1 package is not sufficient even though the package name exists.
   local version=""
   if command -v qs &>/dev/null; then
@@ -423,7 +423,7 @@ if ! fc-list | grep -qi "Rubik"; then
     log_success "Rubik installed"
 fi
 
-# Geist (used by default in iNiR)
+# Geist (used by default in Rio)
 if ! fc-list | grep -qi "Geist"; then
   log_info "Downloading Geist font..."
   TEMP_DIR="${TMPDIR:-/tmp}/geist-font-$$"
@@ -482,7 +482,7 @@ provider_themes-download() { fedora_icon_themes && fedora_cursor_themes && fedor
 provider_repos() {
 tui_info "Checking Fedora package sources..."
 
-# Fedora 44+ has a quickshell package, but iNiR currently needs Quickshell 0.3+.
+# Fedora 44+ has a quickshell package, but Rio currently needs Quickshell 0.3+.
 # Prefer an official package as soon as Fedora catches up; until then use the
 # release COPR rather than silently installing an incompatible 0.2.x runtime.
 if fedora_quickshell_compatible; then

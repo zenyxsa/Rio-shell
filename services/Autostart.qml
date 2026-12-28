@@ -22,9 +22,9 @@ import Quickshell.Io
  * Source of truth is the niri startup file
  *   ~/.config/niri/config.d/50-startup.kdl
  * which uses `spawn-at-startup` / `spawn-sh-at-startup` directives run by the
- * compositor at login. iNiR does NOT spawn these itself — niri owns startup.
+ * compositor at login. Rio does NOT spawn these itself — niri owns startup.
  *
- * To stay safe for every user (the file ships base iNiR lines for polkit,
+ * To stay safe for every user (the file ships base Rio lines for polkit,
  * cliphist, XDG_MENU_PREFIX, etc.), this service only ever touches a
  * marker-delimited section:
  *
@@ -33,7 +33,7 @@ import Quickshell.Io
  *   // <<< inir-managed-autostart <<<
  *
  * Everything outside the markers is read-only as far as this service is
- * concerned — base iNiR lines and any hand-written user lines are preserved
+ * concerned — base Rio lines and any hand-written user lines are preserved
  * verbatim across every write. If the markers are absent (first run), they are
  * appended at the end of the file.
  *
@@ -56,7 +56,7 @@ Singleton {
     // ── Paths / environment ──────────────────────────────────────────────
 
     readonly property bool rin: CompositorService.isRin
-    // iNiR manages login apps on Niri and Umbriel (their startup file) and on Rin (XDG autostart).
+    // Rio manages login apps on Niri and Umbriel (their startup file) and on Rin (XDG autostart).
     readonly property bool supported: CompositorService.isNiri || root.rin
     // The name the families read; it means `supported`.
     readonly property bool isNiri: root.supported
@@ -76,14 +76,14 @@ Singleton {
 
     readonly property string beginMarker: `${_comment} >>> inir-managed-autostart >>>`
     readonly property string endMarker: `${_comment} <<< inir-managed-autostart <<<`
-    readonly property string sectionHeader: `${_comment} Managed by iNiR Settings — add or remove entries via Settings › Autostart.`
+    readonly property string sectionHeader: `${_comment} Managed by Rio Settings — add or remove entries via Settings › Autostart.`
 
     // ── Model ────────────────────────────────────────────────────────────
 
     // Each entry: { type: "app"|"command", desktopId?: string, command?: string, enabled: bool }
     property var entries: []
     // spawn-at-startup / spawn-sh-at-startup lines found OUTSIDE the managed
-    // markers (base iNiR lines + hand-written user lines). Each:
+    // markers (base Rio lines + hand-written user lines). Each:
     //   { tokens: [string], enabled: bool, raw: string }
     // Read-only — we never rewrite these, only reflect them in the UI so the
     // user sees what niri is already launching.
@@ -293,7 +293,7 @@ Singleton {
         }
 
         // Scan lines OUTSIDE the markers for spawn directives the user (or
-        // iNiR defaults) already has — reflected read-only in the UI.
+        // Rio defaults) already has — reflected read-only in the UI.
         const external = []
         const outside = (head + "\n" + tail).split("\n")
         for (let i = 0; i < outside.length; i++) {
@@ -478,7 +478,7 @@ Singleton {
 
     /// Login autostart manager. On Rin each entry is a desktop file in `~/.config/autostart`; on Umbriel and Hyprland the
     /// managed section sits in their `config.d/50-startup` file; on Niri: Reads and writes the managed section of `~/.config/niri/config.d/50-startup.kdl`
-    /// (delimited by `// >>> inir-managed-autostart >>>` / `// <<< inir-managed-autostart <<<`). Base iNiR lines and
+    /// (delimited by `// >>> inir-managed-autostart >>>` / `// <<< inir-managed-autostart <<<`). Base Rio lines and
     /// any hand-written `spawn-at-startup` lines outside the markers are preserved verbatim; toggling an entry
     /// comments the line out instead of deleting it. Safe no-op on non-Niri compositors (the page shows a guard
     /// instead).
@@ -516,7 +516,7 @@ Singleton {
 
     // ── Rin: XDG autostart ───────────────────────────────────────────────
     // Rin's session starts xdg-desktop-autostart.target, so each managed entry is its own desktop file,
-    // ~/.config/autostart/inir-autostart-NNN.desktop, marked X-iNiR-Autostart; a disabled one carries Hidden=true.
+    // ~/.config/autostart/inir-autostart-NNN.desktop, marked X-Rio-Autostart; a disabled one carries Hidden=true.
     // A command runs from base64 through sh: systemd's generator reads `$` and `\` in Exec its own way. Every
     // other desktop file there is external.
     readonly property string rinPrefix: "inir-autostart-"
@@ -548,11 +548,11 @@ Singleton {
                 if (keys[key] === undefined) keys[key] = t.slice(eq + 1).trim()
             }
             const enabled = keys["Hidden"] !== "true" && keys["X-GNOME-Autostart-enabled"] !== "false"
-            const kind = name.startsWith(root.rinPrefix) ? keys["X-iNiR-Autostart"] : undefined
+            const kind = name.startsWith(root.rinPrefix) ? keys["X-Rio-Autostart"] : undefined
             if (kind === "app") {
-                entries.push({ type: "app", desktopId: root._desktopText(keys["X-iNiR-App"]), enabled: enabled })
+                entries.push({ type: "app", desktopId: root._desktopText(keys["X-Rio-App"]), enabled: enabled })
             } else if (kind === "command") {
-                entries.push({ type: "command", command: root._desktopText(keys["X-iNiR-Command"]), enabled: enabled })
+                entries.push({ type: "command", command: root._desktopText(keys["X-Rio-Command"]), enabled: enabled })
             } else {
                 const tokens = root._desktopText(keys["Exec"]).replace(/%[a-zA-Z%]/g, "").replace(/"/g, "")
                     .split(/\s+/).filter(t => t.length > 0)
@@ -585,9 +585,9 @@ Singleton {
     // $1: the folder, then five words an entry: kind, what it starts, the same as a desktop value, its name, Hidden=true or "".
     readonly property string rinWrite: 'dir=$1; shift; mkdir -p "$dir" || exit 1; rm -f "$dir"/inir-autostart-*.desktop; i=0; '
         + 'while [ $# -ge 5 ]; do i=$((i + 1)); f="$dir/inir-autostart-$(printf %03d "$i").desktop"; '
-        + 'if [ "$1" = app ]; then run="gtk-launch $2"; key="X-iNiR-App=$3"; '
-        + 'else run="sh -c \\"echo $(printf %s "$2" | base64 -w0) | base64 -d | sh\\""; key="X-iNiR-Command=$3"; fi; '
-        + 'printf "[Desktop Entry]\\nType=Application\\nName=%s\\nExec=%s\\nX-iNiR-Autostart=%s\\n%s\\n" "$4" "$run" "$1" "$key" > "$f" || exit 1; '
+        + 'if [ "$1" = app ]; then run="gtk-launch $2"; key="X-Rio-App=$3"; '
+        + 'else run="sh -c \\"echo $(printf %s "$2" | base64 -w0) | base64 -d | sh\\""; key="X-Rio-Command=$3"; fi; '
+        + 'printf "[Desktop Entry]\\nType=Application\\nName=%s\\nExec=%s\\nX-Rio-Autostart=%s\\n%s\\n" "$4" "$run" "$1" "$key" > "$f" || exit 1; '
         + '[ -z "$5" ] || printf "%s\\n" "$5" >> "$f"; shift 5; done'
 
     Process {

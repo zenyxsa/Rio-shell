@@ -1,4 +1,4 @@
-# iNiR on NixOS: what setup does as root on Arch (packages, services, groups, the login screen), declared here; what
+# Rio on NixOS: what setup does as root on Arch (packages, services, groups, the login screen), declared here; what
 # it does as the person (their copy of the shell, the families, their config) the shell's own setup still does, at
 # the first start after the package moves (`inir run`, package.nix).
 { commit ? "unknown" }:
@@ -19,19 +19,19 @@ in
       type = lib.types.listOf lib.types.str;
       default = [ ];
       example = [ "alice" ];
-      description = "People who use iNiR: they join the groups setup adds on other distros (video, input, i2c, ydotool).";
+      description = "People who use Rio: they join the groups setup adds on other distros (video, input, i2c, ydotool).";
     };
     fonts.enable = lib.mkOption {
       type = lib.types.bool;
       default = true;
-      description = "Install the fonts iNiR's styles use.";
+      description = "Install the fonts Rio's styles use.";
     };
     desktop = {
-      enable = lib.mkEnableOption "a complete Niri session for iNiR: Niri, a login screen, PipeWire, NetworkManager, Bluetooth and the rest setup turns on elsewhere";
+      enable = lib.mkEnableOption "a complete Niri session for Rio: Niri, a login screen, PipeWire, NetworkManager, Bluetooth and the rest setup turns on elsewhere";
       displayManager = lib.mkOption {
         type = lib.types.enum [ "sddm" "greetd" "none" ];
         default = "sddm";
-        description = "Login screen. `sddm` wears iNiR's ii-pixel theme; `none` leaves it to the rest of your config.";
+        description = "Login screen. `sddm` wears Rio's ii-pixel theme; `none` leaves it to the rest of your config.";
       };
       loginBackground = lib.mkOption {
         type = lib.types.nullOr lib.types.path;
@@ -83,7 +83,7 @@ in
 
     (lib.mkIf cfg.niriConfig.seed {
       systemd.user.services.inir-niri-seed = {
-        description = "Copy iNiR's Niri config on first login";
+        description = "Copy Rio's Niri config on first login";
         wantedBy = [ "default.target" ];
         before = [ "niri.service" ];
         serviceConfig = {

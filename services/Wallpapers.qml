@@ -313,7 +313,7 @@ Singleton {
     }
 
     // The files on screen now, watched by the desktop's own process: one that changes is read again, and one moved or
-    // deleted outside iNiR gives way (every surface read a missing file: no colours, hundreds of "Cannot open"
+    // deleted outside Rio gives way (every surface read a missing file: no colours, hundreds of "Cannot open"
     // warnings) to the main wallpaper, or the main one to the first picture of the wallpapers folder, else a bundled
     // one, and the person is told once.
     readonly property var shownPictures: {
@@ -419,7 +419,7 @@ Singleton {
         }
     }
     function _tell(title: string, text: string): void {
-        Quickshell.execDetached(["notify-send", "-a", "iNiR", "-i", "image-missing", title, text])
+        Quickshell.execDetached(["notify-send", "-a", "Rio", "-i", "image-missing", title, text])
     }
 
     Process {
@@ -1232,7 +1232,7 @@ Singleton {
     }
 
     // The image the desktop actually shows on an output: the backdrop's when it replaces the wallpaper
-    // ("show only the backdrop", ii and iRiS), the active family's own when it keeps one (an output's own picture
+    // ("show only the backdrop", ii and Rio), the active family's own when it keeps one (an output's own picture
     // still wins, as on its desktop), the main wallpaper otherwise. Glass, Lume and the rest screens read this one,
     // or they show a wallpaper nobody sees.
     readonly property bool desktopShowsBackdrop: root.useBackdropWallpaper

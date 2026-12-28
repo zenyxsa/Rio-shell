@@ -1175,7 +1175,7 @@ Scope {
                     antialiasing: true
                     // Only poses drawn hugging the left canvas edge flip on the
                     // right edge; everything else (badge text, asymmetric props)
-                    // must render as drawn — mirroring reverses the iNiR badge.
+                    // must render as drawn — mirroring reverses the Rio badge.
                     mirror: root.edge === "right" && (root._manifest.mirrorOnRight ?? ["edge-peek"]).includes(root.pose)
 
                     // She isn't just a swapped photo: a slow breathing pulse runs

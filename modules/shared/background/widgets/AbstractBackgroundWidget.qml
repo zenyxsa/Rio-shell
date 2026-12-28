@@ -35,7 +35,7 @@ AbstractWidget {
     property int screenHeight: root.desktop?.screen?.height ?? 0
     property int scaledScreenWidth: root.screenWidth
     property int scaledScreenHeight: root.screenHeight
-    // Read by nothing here since 3.1.2; families released before it (iRiS's lock widgets) still set it, and a family a
+    // Read by nothing here since 3.1.2; families released before it (Rio's lock widgets) still set it, and a family a
     // newer base refuses to load stops the whole family. Keep it until every published family has let it go.
     property real wallpaperScale: 1
     property string outputName: root.desktop?.screen?.name ?? ""
@@ -68,7 +68,7 @@ AbstractWidget {
     readonly property string editInstanceKey: root.outputName + "::" + root.configEntryName
     readonly property bool editSelected: GlobalStates.widgetEditMode
         && GlobalStates.selectedDesktopWidget === root.editInstanceKey
-    // iRiS stack (DesktopWidgetStacks): this widget is one page of several that share a place.
+    // Rio stack (DesktopWidgetStacks): this widget is one page of several that share a place.
     readonly property var stack: DesktopWidgetStacks.info(root.outputName, root.configEntryName)
     readonly property bool stacked: root.stack !== null
     readonly property bool stackShown: root.stack === null || root.stack.shown
@@ -635,7 +635,7 @@ AbstractWidget {
     readonly property string identityGlyph: DesktopWidgetRegistry.glyph(root.configEntryName)
     readonly property string displayName: DesktopWidgetRegistry.displayName(root.configEntryName)
     readonly property color identityTint: FamilyStyle.identityOf(DesktopWidgetRegistry.tint(root.configEntryName))
-    // The page that holds position, lock and removal: "arrange" in an iRiS face's sheet, "layout" otherwise.
+    // The page that holds position, lock and removal: "arrange" in an Rio face's sheet, "layout" otherwise.
     readonly property string _arrangeTab: "arrange"
 
     function openQuickControls(tab: string): void {
@@ -805,7 +805,7 @@ AbstractWidget {
         : root._onBlurredLock ? false
         : root._schemeInk ? FamilyStyle.light
         : root._hasBrightness && root.backdropIsLight
-    // The same for content on glass (iRiS faces).
+    // The same for content on glass (Rio faces).
     readonly property bool glassInkOnLight: root.forceDarkInk ? true : root.forceLightInk ? false
         : root._onBlurredLock ? false
         : root.positionColorAdaptationEnabled && root._hasBrightness && root.backdropIsBright
@@ -900,7 +900,7 @@ AbstractWidget {
         : root.printFaced ? Plugins.part(Plugins.active, "designFace")
         : DesktopWidgetRegistry.customFace(root.configEntryName, DesktopWidgetDesign.faceDesign)
     readonly property bool hasFamilyFace: root.familyFaceUrl.length > 0
-    // Which of the family's face designs draws it (its own, or one of `faces`: Prism in iRiS), and that design's face.
+    // Which of the family's face designs draws it (its own, or one of `faces`: Prism in Rio), and that design's face.
     readonly property string familyFaceDesign: root.familyDesign ? (root._designResolved.wear || DesktopWidgetDesign.faceDesign) : ""
     readonly property string wornFaceUrl: root.familyFaceDesign.length > 0 && root.familyFaceDesign !== DesktopWidgetDesign.faceDesign
         ? DesktopWidgetDesign.partOf(root.configEntryName, root.familyFaceDesign) : ""
@@ -940,7 +940,7 @@ AbstractWidget {
     // pages have. A drawing that takes any box carries a free width and height over the class, which follows to the
     // nearest one; S, M or L clears them. The shared (Material) drawings always do, under any family; a family's own
     // faces do where its plugin.json says `widgetFreeSize`. The drawing decides, never the family around it: a Material
-    // widget under iRiS was held to S/M/L it was never drawn for (his 11-02).
+    // widget under Rio was held to S/M/L it was never drawn for (his 11-02).
     readonly property var sizes: DesktopWidgetRegistry.sizesOf(root.configEntryName)
     // Always small to large; the manifest's first is only the default.
     readonly property var sizeChoices: DesktopWidgetRegistry.sizeOrder.filter(size => (root.stacked ? root.stack.sizes : root.sizes).includes(size))
@@ -1143,7 +1143,7 @@ AbstractWidget {
         id: faceLoader
         anchors.fill: parent
         active: root.familyFaced && root.lookIn
-        // A face answers to its own rows (Material, Opacity in iRiS Settings); Material's Opacity and Dimming are hidden
+        // A face answers to its own rows (Material, Opacity in Rio Settings); Material's Opacity and Dimming are hidden
         // while a face is drawn, and a value left there from before faded it to a ghost with no row to undo it.
         opacity: 1
         property string named: ""

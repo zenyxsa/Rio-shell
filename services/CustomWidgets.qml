@@ -308,7 +308,7 @@ Singleton {
             resizableAxes: { uniform: "widgetScale" },
             defaultSize: { width: 200, height: 80 }
         });
-        const source = `// ${pascal} — custom iNiR desktop widget
+        const source = `// ${pascal} — custom Rio desktop widget
 // Full SDK reference: inir-hub guides/widgets.md
 // Example widget: defaults/widgets/example-widget/
 

@@ -10,12 +10,12 @@ In Settings, search for **Show media on the rest screen**. Turn it off to hide t
 
 - **Volume up and down** and **Mute** use the Volume keys. **Mic mute** uses the Mic Mute key. They work on the lock screen too.
 - The on-screen display shows volume and brightness changes.
-- **Per-app volume**: the right sidebar (Material) has a volume mixer. Waffle's volume control has a **Volume mixer** button and a list of the apps making sound. iRiS lists them in **iRiS Settings › Sound & Feedback › Apps playing**.
+- **Per-app volume**: the right sidebar (Material) has a volume mixer. Waffle's volume control has a **Volume mixer** button and a list of the apps making sound. Rio lists them in **Rio Settings › Sound & Feedback › Apps playing**.
 
 ## Sounds
 
 Notification and session sounds start off. Turn them on and pick a pack in Material's **Settings › General › Sounds**
-or the sound settings of iRiS and NiHiL. **Orbit** is the default pack; five more ship with iNiR, and you can choose a
+or the sound settings of Rio and NiHiL. **Orbit** is the default pack; five more ship with Rio, and you can choose a
 sound per event. Install your own packs in `~/.local/share/inir/sounds`.
 
 ## Visualiser sources
@@ -32,9 +32,9 @@ A toggle in the right sidebar turns EasyEffects on or off.
 
 ## Media players
 
-Any player that speaks MPRIS shows up, such as Spotify, Firefox, mpv or VLC. Controls appear in the bar, the media controls popup and the right sidebar (Material), and in the media pane of the action centre (Waffle). In iRiS they play on the Island, and **iRiS Settings › Now Playing** sets how.
+Any player that speaks MPRIS shows up, such as Spotify, Firefox, mpv or VLC. Controls appear in the bar, the media controls popup and the right sidebar (Material), and in the media pane of the action centre (Waffle). In Rio they play on the Island, and **Rio Settings › Now Playing** sets how.
 
-When several players are running, iNiR shows:
+When several players are running, Rio shows:
 
 1. the player you picked yourself, if it is still running,
 2. otherwise the first player that is playing,

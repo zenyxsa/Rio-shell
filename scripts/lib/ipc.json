@@ -62,7 +62,7 @@
    "name": "altSwitcher",
    "family": "shared",
    "description": "Alt+Tab window switcher. Works across workspaces, unlike some other implementations we won't name.",
-   "notes": "Fresh installs give Alt+Tab to Niri's Recent Windows. `inir altSwitcher opens inir` hands it to iNiR's\nswitcher with a marked block at the end of `~/.config/niri/config.d/90-user-extra.kdl`; `opens niri` removes\nthat block. Your own binds are left as they are. The same choice is in Settings, next to the switcher's\noptions.\n\n```kdl\nAlt+Tab { spawn \"inir\" \"altSwitcher\" \"next\"; }\nAlt+Shift+Tab { spawn \"inir\" \"altSwitcher\" \"previous\"; }\n```",
+   "notes": "Fresh installs give Alt+Tab to Niri's Recent Windows. `inir altSwitcher opens inir` hands it to Rio's\nswitcher with a marked block at the end of `~/.config/niri/config.d/90-user-extra.kdl`; `opens niri` removes\nthat block. Your own binds are left as they are. The same choice is in Settings, next to the switcher's\noptions.\n\n```kdl\nAlt+Tab { spawn \"inir\" \"altSwitcher\" \"next\"; }\nAlt+Shift+Tab { spawn \"inir\" \"altSwitcher\" \"previous\"; }\n```",
    "example": "Alt+Tab { spawn \"inir\" \"altSwitcher\" \"next\"; }\nAlt+Shift+Tab { spawn \"inir\" \"altSwitcher\" \"previous\"; }",
    "functions": [
     {
@@ -211,7 +211,7 @@
   {
    "name": "autostart",
    "family": "shared",
-   "description": "Login autostart manager. On Rin each entry is a desktop file in `~/.config/autostart`; on Umbriel and Hyprland the managed section sits in their `config.d/50-startup` file; on Niri: Reads and writes the managed section of `~/.config/niri/config.d/50-startup.kdl` (delimited by `// >>> inir-managed-autostart >>>` / `// <<< inir-managed-autostart <<<`). Base iNiR lines and any hand-written `spawn-at-startup` lines outside the markers are preserved verbatim; toggling an entry comments the line out instead of deleting it. Safe no-op on non-Niri compositors (the page shows a guard instead).",
+   "description": "Login autostart manager. On Rin each entry is a desktop file in `~/.config/autostart`; on Umbriel and Hyprland the managed section sits in their `config.d/50-startup` file; on Niri: Reads and writes the managed section of `~/.config/niri/config.d/50-startup.kdl` (delimited by `// >>> inir-managed-autostart >>>` / `// <<< inir-managed-autostart <<<`). Base Rio lines and any hand-written `spawn-at-startup` lines outside the markers are preserved verbatim; toggling an entry comments the line out instead of deleting it. Safe no-op on non-Niri compositors (the page shows a guard instead).",
    "notes": "The Settings UI (ii: AutostartConfig, waffle: WAutostartPage) is the primary interface; these IPC calls exist\nfor scripts/keybinds. Apps the user already launches via hand-written lines outside the markers are detected\nand shown as \"External\" (read-only) in the list.",
    "example": "",
    "functions": [
@@ -310,7 +310,7 @@
      "args": [
       "query"
      ],
-     "description": "While arranging (iRiS), find a widget from the bar: the words to look for, `open` for an empty field, `next`/`previous` to move the selection, `take` to add or show the selected widget, `close`. Ctrl+F opens it",
+     "description": "While arranging (Rio), find a widget from the bar: the words to look for, `open` for an empty field, `next`/`previous` to move the selection, `take` to add or show the selected widget, `close`. Ctrl+F opens it",
      "values": [
       "open",
       "next",
@@ -780,7 +780,7 @@
   {
    "name": "colorMode",
    "family": "shared",
-   "description": "The system's light or dark mode, the one the shell and your apps share. With iRiS keeping a scheme (Dark, Ink or Light), `set` moves that scheme too.",
+   "description": "The system's light or dark mode, the one the shell and your apps share. With Rio keeping a scheme (Dark, Ink or Light), `set` moves that scheme too.",
    "notes": "```kdl\nMod+Alt+L { spawn \"inir\" \"colorMode\" \"set\" \"toggle\"; }\n```",
    "example": "Mod+Alt+L { spawn \"inir\" \"colorMode\" \"set\" \"toggle\"; }",
    "functions": [
@@ -799,7 +799,7 @@
     {
      "name": "get",
      "args": [],
-     "description": "JSON: the mode in use, the colour theme, the saved choice, whether the wallpaper decides and iRiS's scheme",
+     "description": "JSON: the mode in use, the colour theme, the saved choice, whether the wallpaper decides and Rio's scheme",
      "values": []
     }
    ]
@@ -822,7 +822,7 @@
   {
    "name": "connections",
    "family": "shared",
-   "description": "Short notices when something is plugged in, connected, unplugged or lost: networks, the internet, Bluetooth devices, USB devices by name (mice, keyboards, controllers, cameras, phones), the charger, the sound output, displays, and drives and memory cards with their name and size. Each family shows them its own way: a pill under the bar in Material, a panel in Waffle, the Island in iRiS. Settings has a switch for each kind.",
+   "description": "Short notices when something is plugged in, connected, unplugged or lost: networks, the internet, Bluetooth devices, USB devices by name (mice, keyboards, controllers, cameras, phones), the charger, the sound output, displays, and drives and memory cards with their name and size. Each family shows them its own way: a pill under the bar in Material, a panel in Waffle, the Island in Rio. Settings has a switch for each kind.",
    "notes": "",
    "example": "",
    "functions": [
@@ -1045,7 +1045,7 @@
   {
    "name": "equalizer",
    "family": "ii",
-   "description": "Open the ii-family EasyEffects output equalizer. The integration is optional and disabled until you enable it. Run `inir settings`, then go to **Modules → Optional → EasyEffects Equalizer** and enable the switch. While it is disabled the IPC target is intentionally not constructed. On a fresh empty EasyEffects output pipeline, iNiR bootstraps a neutral 10-band `iNiR Equalizer` preset. Existing non-empty effect chains are never replaced automatically.",
+   "description": "Open the ii-family EasyEffects output equalizer. The integration is optional and disabled until you enable it. Run `inir settings`, then go to **Modules → Optional → EasyEffects Equalizer** and enable the switch. While it is disabled the IPC target is intentionally not constructed. On a fresh empty EasyEffects output pipeline, Rio bootstraps a neutral 10-band `Rio Equalizer` preset. Existing non-empty effect chains are never replaced automatically.",
    "notes": "```kdl\nCtrl+Alt+F { spawn \"inir\" \"equalizer\" \"toggle\"; }\n```",
    "example": "Ctrl+Alt+F { spawn \"inir\" \"equalizer\" \"toggle\"; }",
    "functions": [
@@ -1105,7 +1105,7 @@
     {
      "name": "configure",
      "args": [],
-     "description": "Convert the active Equalizer to the iNiR 10-band layout",
+     "description": "Convert the active Equalizer to the Rio 10-band layout",
      "values": []
     }
    ]
@@ -1281,7 +1281,7 @@
      "args": [
       "id"
      ],
-     "description": "Put an installed item to use here: a widget on the Island (iRiS) or the desktop, a colour theme applied",
+     "description": "Put an installed item to use here: a widget on the Island (Rio) or the desktop, a colour theme applied",
      "values": []
     },
     {
@@ -1317,7 +1317,7 @@
   {
    "name": "iris",
    "family": "iris",
-   "description": "iRiS bar and Island design. Available while the iRiS bar is enabled.",
+   "description": "Rio bar and Island design. Available while the Rio bar is enabled.",
    "notes": "```bash\ninir iris open\ninir iris page desktop\ninir iris toggle\ninir iris dock toggle\ninir iris card toggle\ninir iris bubble right top-right\ninir iris appBubble kitty top-right\ninir iris pin right\ninir iris status\ninir iris close\n```",
    "example": "",
    "functions": [
@@ -1393,7 +1393,7 @@
      "args": [
       "action"
      ],
-     "description": "iRiS themes, each a whole redesign of the family: `list`, `apply:<id>`, `save:<name>` (what you see now becomes a theme file), `import:<path>` (a shared `.json`), `export` or `export:<id>` (prints the theme as JSON to share) and `folder` (where theme files live, `~/.config/inir/iris/themes`)",
+     "description": "Rio themes, each a whole redesign of the family: `list`, `apply:<id>`, `save:<name>` (what you see now becomes a theme file), `import:<path>` (a shared `.json`), `export` or `export:<id>` (prints the theme as JSON to share) and `folder` (where theme files live, `~/.config/inir/iris/themes`)",
      "values": [
       "list",
       "apply:",
@@ -1409,7 +1409,7 @@
      "args": [
       "section"
      ],
-     "description": "Open iRiS Settings on a section: `general`, `appearance`, `motion`, `bar`, `bubbles`, `dock`, `desktop`, `windows`, `sidebars`, `controlCenter`, `spotlight`, `orbit`, `notifications`, `sound`, `capture`, `display`, `keyboard`, `battery`, `gaming`, `lock`, `player`, `anime`, `sources` or `system`; add `/<group>` to open that group, e.g. `bubbles/behaviour` or `lock/security`. It also takes `next`, `prev`, `back`, `forward` (the history), `search:<words>` and `open` (the first result), and `tune:open` / `tune:close` (every Fine-tune fold on the page)",
+     "description": "Open Rio Settings on a section: `general`, `appearance`, `motion`, `bar`, `bubbles`, `dock`, `desktop`, `windows`, `sidebars`, `controlCenter`, `spotlight`, `orbit`, `notifications`, `sound`, `capture`, `display`, `keyboard`, `battery`, `gaming`, `lock`, `player`, `anime`, `sources` or `system`; add `/<group>` to open that group, e.g. `bubbles/behaviour` or `lock/security`. It also takes `next`, `prev`, `back`, `forward` (the history), `search:<words>` and `open` (the first result), and `tune:open` / `tune:close` (every Fine-tune fold on the page)",
      "values": [
       "general",
       "appearance",
@@ -1447,7 +1447,7 @@
     {
      "name": "settingsClose",
      "args": [],
-     "description": "Close iRiS Settings in either host, over the desktop or as a window; a bare `inir settings` is a toggle",
+     "description": "Close Rio Settings in either host, over the desktop or as a window; a bare `inir settings` is a toggle",
      "values": []
     },
     {
@@ -1488,7 +1488,7 @@
      "args": [
       "action"
      ],
-     "description": "`reveal`, `hide` or `toggle` the iRiS Dock (revealed stays until hidden or an app is chosen)",
+     "description": "`reveal`, `hide` or `toggle` the Rio Dock (revealed stays until hidden or an app is chosen)",
      "values": [
       "reveal",
       "hide",
@@ -1684,7 +1684,7 @@
      "args": [
       "action"
      ],
-     "description": "Customize iRiS on the shell itself: the Island grows a capsule (Themes, Look, Pieces, undo, Done) and whatever you click (a piece, the Island, the Dock) grows its own options: `on`, `off`, `toggle`, a sheet (`themes`, `pieces`, or a Look tab: `material`, `colour`, `type`, `motion`, `bodies`, `places`, `transients`, `desktop`), `island`, `dock` or a piece to inspect (`vitals`, `left`, `app:kitty`)",
+     "description": "Customize Rio on the shell itself: the Island grows a capsule (Themes, Look, Pieces, undo, Done) and whatever you click (a piece, the Island, the Dock) grows its own options: `on`, `off`, `toggle`, a sheet (`themes`, `pieces`, or a Look tab: `material`, `colour`, `type`, `motion`, `bodies`, `places`, `transients`, `desktop`), `island`, `dock` or a piece to inspect (`vitals`, `left`, `app:kitty`)",
      "values": [
       "on",
       "off",
@@ -1759,7 +1759,7 @@
      "args": [
       "name"
      ],
-     "description": "Set iRiS accent: `blue`, `mint`, `rose`, `lilac` or `wallpaper`",
+     "description": "Set Rio accent: `blue`, `mint`, `rose`, `lilac` or `wallpaper`",
      "values": [
       "blue",
       "mint",
@@ -1873,7 +1873,7 @@
      "args": [
       "name"
      ],
-     "description": "Set how iRiS morphs: `direct`, `liquid`, `glide`, `snap`, `elastic` or `instant`",
+     "description": "Set how Rio morphs: `direct`, `liquid`, `glide`, `snap`, `elastic` or `instant`",
      "values": [
       "direct",
       "liquid",
@@ -1923,7 +1923,7 @@
       "path",
       "value"
      ],
-     "description": "Set any iRiS option by path, e.g. `iris.appearance.theme.pieceShape squircle` or `iris.bubbles.scale 120` (values are JSON when they parse)",
+     "description": "Set any Rio option by path, e.g. `iris.appearance.theme.pieceShape squircle` or `iris.bubbles.scale 120` (values are JSON when they parse)",
      "values": []
     },
     {
@@ -1931,13 +1931,13 @@
      "args": [
       "amount"
      ],
-     "description": "How much the wallpaper shapes iRiS, `0`-`100`; any other word prints what was read from the wallpaper",
+     "description": "How much the wallpaper shapes Rio, `0`-`100`; any other word prints what was read from the wallpaper",
      "values": []
     },
     {
      "name": "tokens",
      "args": [],
-     "description": "JSON with the colours iRiS resolved for the current look and the contrast of each text, accent and fill on the surface it sits on (worst case over glass), plus the ones below their target",
+     "description": "JSON with the colours Rio resolved for the current look and the contrast of each text, accent and fill on the surface it sits on (worst case over glass), plus the ones below their target",
      "values": []
     },
     {
@@ -1945,7 +1945,7 @@
      "args": [
       "section"
      ],
-     "description": "JSON with every row iRiS Settings declares in a section (`appearance`, `dock`...; empty for all): the paths it writes, whether it is shown now, whether the Design owns it, its value and choices. `<section>@<page>` lists 40 rows at a time, for sections too long for one reply",
+     "description": "JSON with every row Rio Settings declares in a section (`appearance`, `dock`...; empty for all): the paths it writes, whether it is shown now, whether the Design owns it, its value and choices. `<section>@<page>` lists 40 rows at a time, for sections too long for one reply",
      "values": [
       "appearance",
       "dock"
@@ -1973,7 +1973,7 @@
      "args": [
       "id"
      ],
-     "description": "The colour theme the shell and your apps wear: an id such as `catppuccin-mocha` or `iris-ink`, `auto` to follow the wallpaper, `list` for the ones iRiS shows, or `current` for the one in use",
+     "description": "The colour theme the shell and your apps wear: an id such as `catppuccin-mocha` or `iris-ink`, `auto` to follow the wallpaper, `list` for the ones Rio shows, or `current` for the one in use",
      "values": [
       "catppuccin-mocha",
       "iris-ink",
@@ -1987,7 +1987,7 @@
      "args": [
       "name"
      ],
-     "description": "Set the iRiS appearance preset: `iris`, `soft`, `round`, `crisp`, `angular` or `contrast`",
+     "description": "Set the Rio appearance preset: `iris`, `soft`, `round`, `crisp`, `angular` or `contrast`",
      "values": [
       "iris",
       "soft",
@@ -2128,7 +2128,7 @@
     {
      "name": "menuClose",
      "args": [],
-     "description": "Close whichever iRiS or shell context menu is open",
+     "description": "Close whichever Rio or shell context menu is open",
      "values": []
     },
     {
@@ -2201,7 +2201,7 @@
   {
    "name": "irisDev",
    "family": "iris",
-   "description": "Simulated hands for measuring iRiS (present while iRiS is the family).",
+   "description": "Simulated hands for measuring Rio (present while Rio is the family).",
    "notes": "```bash\ninir irisDev dragSim extra-clock 8; inir dev meter 2400; sleep 3; inir dev metered\n```",
    "example": "",
    "functions": [
@@ -2211,7 +2211,7 @@
       "slot",
       "perFrame"
      ],
-     "description": "Simulate carrying an iRiS bubble (slot id, default `extra-clock`) around the focused output for 2.5 s, publishing the given number of moves per frame (1–16); never writes the config",
+     "description": "Simulate carrying an Rio bubble (slot id, default `extra-clock`) around the focused output for 2.5 s, publishing the given number of moves per frame (1–16); never writes the config",
      "values": [
       "extra-clock"
      ]
@@ -2223,7 +2223,7 @@
       "x",
       "y"
      ],
-     "description": "Drop an iRiS bubble (slot id, or `app:<id>`) at a point of the focused output, released after 200 ms",
+     "description": "Drop an Rio bubble (slot id, or `app:<id>`) at a point of the focused output, released after 200 ms",
      "values": [
       "app:"
      ]
@@ -2450,7 +2450,7 @@
      "args": [
       "name"
      ],
-     "description": "How a look with layouts is composed; iRiS: `cover` (your picture sharp, the clock in a corner), `frame` (the picture hung in a mat) or `lens` (the time cut out of the picture)",
+     "description": "How a look with layouts is composed; Rio: `cover` (your picture sharp, the clock in a corner), `frame` (the picture hung in a mat) or `lens` (the time cut out of the picture)",
      "values": [
       "cover",
       "frame",
@@ -2932,7 +2932,7 @@
      "args": [
       "identifier"
      ],
-     "description": "Press a button on the newest notification that has it, as a click would (e.g. `open` on a new iNiR notice)",
+     "description": "Press a button on the newest notification that has it, as a click would (e.g. `open` on a new Rio notice)",
      "values": []
     }
    ]
@@ -2940,7 +2940,7 @@
   {
    "name": "orbit",
    "family": "shared",
-   "description": "Niri-only session navigator. On ii it presents nearby workspaces and readable window previews, with MRU Trail navigation and temporary Stash parking. On iRiS it is the Island growing into one strip per workspace, with a search that lights up the windows that match; `stage`, `orbital`, `studio` and `toggleView` are ii's and do nothing there, `pocket` and `find` open Orbit, and `next` and `previous` move Niri to the workspace below or above.",
+   "description": "Niri-only session navigator. On ii it presents nearby workspaces and readable window previews, with MRU Trail navigation and temporary Stash parking. On Rio it is the Island growing into one strip per workspace, with a search that lights up the windows that match; `stage`, `orbital`, `studio` and `toggleView` are ii's and do nothing there, `pocket` and `find` open Orbit, and `next` and `previous` move Niri to the workspace below or above.",
    "notes": "",
    "example": "",
    "functions": [
@@ -3269,7 +3269,7 @@
   {
    "name": "panelFamily",
    "family": "shared",
-   "description": "Switch between the three shell families: Material ii (default), Waffle (Windows 11-like), and iRiS (the Island family).",
+   "description": "Switch between the three shell families: Material ii (default), Waffle (Windows 11-like), and Rio (the Island family).",
    "notes": "```kdl\nMod+Shift+W { spawn \"inir\" \"panelFamily\" \"cycle\"; }\n```",
    "example": "Mod+Shift+W { spawn \"inir\" \"panelFamily\" \"cycle\"; }",
    "functions": [
@@ -3936,7 +3936,7 @@
   {
    "name": "sidebarLeft",
    "family": "shared",
-   "description": "Left sidebar: AI chat and apps in Material; the customizable Focus panel in iRiS. In iRiS, `open`, `close` and `toggle` use the family-owned panel; AI detach and expanded-layout actions apply to Material.",
+   "description": "Left sidebar: AI chat and apps in Material; the customizable Focus panel in Rio. In Rio, `open`, `close` and `toggle` use the family-owned panel; AI detach and expanded-layout actions apply to Material.",
    "notes": "",
    "example": "",
    "functions": [
@@ -3993,7 +3993,7 @@
   {
    "name": "sidebarRight",
    "family": "shared",
-   "description": "Right sidebar: quick toggles, notepad and settings in Material; the customizable Today panel in iRiS.",
+   "description": "Right sidebar: quick toggles, notepad and settings in Material; the customizable Today panel in Rio.",
    "notes": "",
    "example": "",
    "functions": [
@@ -4092,7 +4092,7 @@
   {
    "name": "timer",
    "family": "shared",
-   "description": "The pomodoro, countdown and stopwatch every family shows (iRiS draws them as Live Activities in the Island).",
+   "description": "The pomodoro, countdown and stopwatch every family shows (Rio draws them as Live Activities in the Island).",
    "notes": "",
    "example": "",
    "functions": [
@@ -4496,7 +4496,7 @@
      "args": [
       "path"
      ],
-     "description": "Heart a wallpaper or take the heart back: a file, or `-` for the one on the focused screen. Prints `added` or `removed` and the path; favourites are a source of the iRiS picker",
+     "description": "Heart a wallpaper or take the heart back: a file, or `-` for the one on the focused screen. Prints `added` or `removed` and the path; favourites are a source of the Rio picker",
      "values": [
       "added",
       "removed"
@@ -4513,7 +4513,7 @@
      "args": [
       "name"
      ],
-     "description": "Show only one kind of wallpaper in the library: `all`, `still`, `live` (videos) or `gif`. iRiS only; the filter also sits beside the search field whenever the folder holds more than one kind",
+     "description": "Show only one kind of wallpaper in the library: `all`, `still`, `live` (videos) or `gif`. Rio only; the filter also sits beside the search field whenever the folder holds more than one kind",
      "values": [
       "all",
       "still",
@@ -4526,7 +4526,7 @@
      "args": [
       "step"
      ],
-     "description": "Move the picker's selection by that many wallpapers, as the arrow keys do (negative goes back); the desktop preview follows. iRiS only, while the picker is open",
+     "description": "Move the picker's selection by that many wallpapers, as the arrow keys do (negative goes back); the desktop preview follows. Rio only, while the picker is open",
      "values": []
     },
     {
@@ -4567,7 +4567,7 @@
   {
    "name": "widgetStacks",
    "family": "shared",
-   "description": "iRiS widget stacks: several desktop widgets sharing one place, one page shown at a time. Service: `services/DesktopWidgetStacks.qml`. Applies while the widgets wear the iRiS design.",
+   "description": "Rio widget stacks: several desktop widgets sharing one place, one page shown at a time. Service: `services/DesktopWidgetStacks.qml`. Applies while the widgets wear the Rio design.",
    "notes": "",
    "example": "",
    "functions": [
@@ -4582,7 +4582,7 @@
      "args": [
       "widgets"
      ],
-     "description": "Stack two or more iRiS widgets joined with `+` (`weather+monthCalendar`); the first one's place and size become the stack's",
+     "description": "Stack two or more Rio widgets joined with `+` (`weather+monthCalendar`); the first one's place and size become the stack's",
      "values": [
       "weather+monthCalendar"
      ]

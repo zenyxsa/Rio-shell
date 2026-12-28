@@ -337,7 +337,7 @@ Scope {
     readonly property var steps: [
         {
             icon: "waving_hand", title: Translation.tr("Welcome"),
-            headline: Translation.tr("Welcome to iNiR"),
+            headline: Translation.tr("Welcome to Rio"),
             subtitle: Translation.tr("Pick the desktop you want to start with. The next steps adapt to it.")
         },
         ...((root.familyWelcome?.steps?.length ?? 0) === 3 ? root.familyWelcome.steps : root.baseSteps),
@@ -359,8 +359,8 @@ Scope {
     ]
 
     readonly property var readyLinks: [
-        { label: Translation.tr("Docs"), glyph: "menu_book", url: "https://inir.space/docs/" },
-        { label: Translation.tr("Troubleshoot"), glyph: "build", url: "https://inir.space/docs/limitations/" },
+        { label: Translation.tr("Docs"), glyph: "menu_book", url: "https://github.com/zenyxsa/Rio-shell/tree/main/docs" },
+        { label: Translation.tr("Troubleshoot"), glyph: "build", url: "https://github.com/zenyxsa/Rio-shell/blob/main/docs/LIMITATIONS.md" },
         { label: Translation.tr("Report a bug"), glyph: "bug_report", url: "https://github.com/zenyxsa/Rio-Shell/issues" }
     ]
 
@@ -403,7 +403,7 @@ Scope {
         if (root._openAfterClose.length > 0) Qt.openUrlExternally(root._openAfterClose)
         else if (root._launchAfterClose.length > 0) ShellExec.inir(root._launchAfterClose)
         else if (root._markFirstRun)
-            Quickshell.execDetached(["notify-send", Translation.tr("Welcome to iNiR"), Translation.tr("Press Super+/ for all keyboard shortcuts."), "-a", "iNiR"])
+            Quickshell.execDetached(["notify-send", Translation.tr("Welcome to Rio"), Translation.tr("Press Super+/ for all keyboard shortcuts."), "-a", "Rio"])
         Qt.quit()
     }
     Connections {

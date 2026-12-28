@@ -403,7 +403,7 @@ Singleton {
     // `notify` announces a notification that arrived; it shows nothing. Post one with `send`.
     signal notify(notification: var);
     function send(summary: string, body: string, urgency: string, timeoutMs: int): void {
-        Quickshell.execDetached(["notify-send", "-a", "iNiR", "-u", urgency.length > 0 ? urgency : "normal",
+        Quickshell.execDetached(["notify-send", "-a", "Rio", "-u", urgency.length > 0 ? urgency : "normal",
             "-t", String(timeoutMs > 0 ? timeoutMs : 10000), "--", summary, body])
     }
     signal discard(id: int);
@@ -445,7 +445,7 @@ Singleton {
         }
 
         // 3) Defaults by urgency (use enum comparison, not fragile toString).
-        // A family with banners of its own (setting `bannerDuration`, iRiS) times low and normal itself.
+        // A family with banners of its own (setting `bannerDuration`, Rio) times low and normal itself.
         const familyDuration = Number(Plugins.setting(Plugins.active, "bannerDuration", 0));
         if (familyDuration > 0 && notification.urgency !== NotificationUrgency.Critical)
             return Math.max(1000, familyDuration);
@@ -510,7 +510,7 @@ Singleton {
                 }
                 root.list = [...root.list, newNotifObject];
 
-                // A family that shows jobs live (flag `liveJobs`, iRiS's Island) keeps their notice in the list, without a popup.
+                // A family that shows jobs live (flag `liveJobs`, Rio's Island) keeps their notice in the list, without a popup.
                 if (job && Plugins.flag(Plugins.active, "liveJobs")) {
                     notifFileView.setText(stringifyList(root.list));
                     return
@@ -699,7 +699,7 @@ Singleton {
     }
 
     function _focusSender(sender, launch: bool): void {
-        if (!sender || sender.appName === "iNiR") return
+        if (!sender || sender.appName === "Rio") return
         const lower = text => String(text ?? "").toLowerCase()
         const keys = [sender.desktopEntry, sender.appIcon, sender.appName].map(lower)
             .filter(key => key.length > 0 && !key.includes("/"))
@@ -820,7 +820,7 @@ Singleton {
             root.silent = !root.silent
         }
 
-        /// Press a button on the newest notification that has it, as a click would (e.g. `open` on a new iNiR notice)
+        /// Press a button on the newest notification that has it, as a click would (e.g. `open` on a new Rio notice)
         function invokeAction(identifier: string): string {
             const notif = root.list.slice().reverse().find(n => (n.actions ?? []).some(a => a.identifier === identifier))
             if (!notif) return "No notification offers " + identifier

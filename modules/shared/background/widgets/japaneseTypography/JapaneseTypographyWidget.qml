@@ -15,7 +15,7 @@ AbstractBackgroundWidget {
 
     configEntryName: "japaneseTypography"
 
-    // Under an iRiS Design that prints this widget (AIRISU), the print is its face; elsewhere it draws itself.
+    // Under an Rio Design that prints this widget (AIRISU), the print is its face; elsewhere it draws itself.
     printPart: "widgetJapanese"
     printKey: "japaneseTypography"
     resizeMinWidth: 220

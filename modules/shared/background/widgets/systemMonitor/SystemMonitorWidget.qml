@@ -129,7 +129,7 @@ AbstractBackgroundWidget {
     }
 
     function _tileShape(key: string): int {
-        // iRiS keeps glyph badges plain round; expressive shapes are Material's.
+        // Rio keeps glyph badges plain round; expressive shapes are Material's.
         if (root.familyDesign) return MaterialShape.Shape.Circle
         switch (key) {
             case "cpu": return MaterialShape.Shape.Gem;
@@ -256,7 +256,7 @@ AbstractBackgroundWidget {
     // Animation duration for smooth value transitions
     readonly property int _animDuration: Appearance.animation.elementMove.duration
     // Values tick every second: easing them behind windows repaints the desktop for nothing. Every mode's body
-    // exists at once (they crossfade) and iRiS draws its own face over all of them: each body eases only while
+    // exists at once (they crossfade) and Rio draws its own face over all of them: each body eases only while
     // it is the one shown, or a hidden one repaints the whole desktop window on every reading.
     readonly property bool animatesValues: Appearance.animationsEnabled && root.motionActive
     // The smallest change of a meter that eases (a fraction of its range).

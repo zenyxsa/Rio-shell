@@ -1,4 +1,4 @@
-# Install dependencies for iNiR on AerynOS
+# Install dependencies for Rio on AerynOS
 # This script is meant to be sourced, not run directly.
 
 # shellcheck shell=bash
@@ -290,7 +290,7 @@ provider_gum || log_warning "gum is still missing; setup prompts fall back to pl
 provider_cliphist || log_warning "cliphist is still missing; clipboard history stays off until it is installed"
 provider_power-profiles || log_warning "power-profiles-daemon could not be installed; the profile buttons stay off"
 provider_missioncenter || log_warning "Mission Center is still missing; configure another task manager in Settings"
-provider_fonts-download || log_warning "Some iNiR fonts could not be installed; run ./setup doctor to retry"
+provider_fonts-download || log_warning "Some Rio fonts could not be installed; run ./setup doctor to retry"
 if ${INSTALL_TOOLKIT:-true}; then
   provider_translate-shell || log_warning "translate-shell is still missing; the translator stays off"
   provider_hyprpicker || log_warning "hyprpicker is still missing; the color picker stays off until it is installed"

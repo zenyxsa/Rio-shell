@@ -1,18 +1,18 @@
 # Vesktop theme
 
-iNiR can colour Discord to match your wallpaper, through Vesktop. It comes with three themes, and they update when you change your wallpaper or theme preset.
+Rio can colour Discord to match your wallpaper, through Vesktop. It comes with three themes, and they update when you change your wallpaper or theme preset.
 
 ## Turn it on
 
 1. Install [Vesktop](https://github.com/Vencord/Vesktop).
-2. Check that **Vesktop/Discord** is on. It is on by default. Find it under **Settings › Advanced › Color generation** in Material, **Waffle Settings › Themes › Theming** in Waffle, or **iRiS Settings › Style › App colours** in iRiS.
+2. Check that **Vesktop/Discord** is on. It is on by default. Find it under **Settings › Advanced › Color generation** in Material, **Waffle Settings › Themes › Theming** in Waffle, or **Rio Settings › Style › App colours** in Rio.
 3. Setup copies the themes into `~/.config/vesktop/themes/`. In Vesktop, open **Settings › Vencord › Themes** and turn on one of them.
 
 ## The themes
 
-- **iNiR Material** uses Material You colours on the System24 layout, with the Oxanium font.
-- **iNiR TUI** is the same layout in a terminal style, with square panels and the JetBrainsMono Nerd Font.
-- **iNiR Midnight** uses the Midnight layout with the same colours.
+- **Rio Material** uses Material You colours on the System24 layout, with the Oxanium font.
+- **Rio TUI** is the same layout in a terminal style, with square panels and the JetBrainsMono Nerd Font.
+- **Rio Midnight** uses the Midnight layout with the same colours.
 
 ## When the colours change
 

@@ -1,5 +1,5 @@
-# Uninstall command for iNiR
-# Safely removes iNiR while preserving user data and shared resources
+# Uninstall command for Rio
+# Safely removes Rio while preserving user data and shared resources
 # This script is meant to be sourced.
 
 # shellcheck shell=bash
@@ -15,54 +15,54 @@ uninstall_native_files() {
 }
 
 ###############################################################################
-# Configuration - What iNiR installs/manages
+# Configuration - What Rio installs/manages
 ###############################################################################
 
 # Categories of files:
-# - inir_only: Files created exclusively by iNiR, safe to remove
+# - inir_only: Files created exclusively by Rio, safe to remove
 # - shared: Files that may be used by other apps, ask before removing
 # - user_data: User's personal data, preserve by default
 
-# iNiR-exclusive files (safe to remove)
+# Rio-exclusive files (safe to remove)
 declare -A INIR_ONLY_PATHS=(
-    ["${XDG_CONFIG_HOME}/quickshell/inir"]="iNiR shell configuration"
-    ["${INIR_CONFIG_DIR}"]="iNiR user preferences"
-    ["${XDG_STATE_HOME}/quickshell/user"]="iNiR state (notifications, todo)"
-    ["${XDG_CACHE_HOME}/quickshell/inir"]="iNiR cache"
-    ["${XDG_BIN_HOME}/inir"]="iNiR launcher"
-    ["${HOME}/.local/bin/inir_super_overview_daemon.py"]="iNiR super daemon"
-    ["${XDG_CONFIG_HOME}/systemd/user/inir.service"]="iNiR user service"
+    ["${XDG_CONFIG_HOME}/quickshell/inir"]="Rio shell configuration"
+    ["${INIR_CONFIG_DIR}"]="Rio user preferences"
+    ["${XDG_STATE_HOME}/quickshell/user"]="Rio state (notifications, todo)"
+    ["${XDG_CACHE_HOME}/quickshell/inir"]="Rio cache"
+    ["${XDG_BIN_HOME}/inir"]="Rio launcher"
+    ["${HOME}/.local/bin/inir_super_overview_daemon.py"]="Rio super daemon"
+    ["${XDG_CONFIG_HOME}/systemd/user/inir.service"]="Rio user service"
     ["${XDG_CONFIG_HOME}/systemd/user/rio-super-overview.service"]="Rio Shell super-tap daemon"
     ["${XDG_CONFIG_HOME}/systemd/user/inir-super-overview.service"]="Legacy super-tap daemon"
-    ["${XDG_CONFIG_HOME}/service/inir"]="iNiR runit user service"
-    ["${XDG_CONFIG_HOME}/service/inir-xembedsniproxy"]="iNiR XEmbed runit service"
-    ["${XDG_CONFIG_HOME}/service/inir-super-overview"]="iNiR Super-tap runit service"
-    ["${XDG_CONFIG_HOME}/vesktop/themes/system24.theme.css"]="iNiR Vesktop Material theme"
+    ["${XDG_CONFIG_HOME}/service/inir"]="Rio runit user service"
+    ["${XDG_CONFIG_HOME}/service/inir-xembedsniproxy"]="Rio XEmbed runit service"
+    ["${XDG_CONFIG_HOME}/service/inir-super-overview"]="Rio Super-tap runit service"
+    ["${XDG_CONFIG_HOME}/vesktop/themes/system24.theme.css"]="Rio Vesktop Material theme"
     ["${XDG_CONFIG_HOME}/vesktop/themes/rio-tui.theme.css"]="Rio Shell Vesktop TUI theme"
     ["${XDG_CONFIG_HOME}/vesktop/themes/rio-midnight.theme.css"]="Rio Shell Vesktop Midnight theme"
-    ["${XDG_CONFIG_HOME}/vesktop/themes/ii-colors.css"]="iNiR Vesktop colors"
-    ["${XDG_CONFIG_HOME}/Vesktop/themes/system24.theme.css"]="iNiR Vesktop Material theme (alt)"
+    ["${XDG_CONFIG_HOME}/vesktop/themes/ii-colors.css"]="Rio Vesktop colors"
+    ["${XDG_CONFIG_HOME}/Vesktop/themes/system24.theme.css"]="Rio Vesktop Material theme (alt)"
     ["${XDG_CONFIG_HOME}/Vesktop/themes/rio-tui.theme.css"]="Rio Shell Vesktop TUI theme (alt)"
     ["${XDG_CONFIG_HOME}/Vesktop/themes/rio-midnight.theme.css"]="Rio Shell Vesktop Midnight theme (alt)"
-    ["${XDG_CONFIG_HOME}/Vesktop/themes/ii-colors.css"]="iNiR Vesktop colors (alt)"
+    ["${XDG_CONFIG_HOME}/Vesktop/themes/ii-colors.css"]="Rio Vesktop colors (alt)"
     ["${XDG_BIN_HOME}/rio"]="Rio Shell CLI wrapper"
     ["${XDG_BIN_HOME}/inir"]="Underlying shell launcher"
     ["${XDG_DATA_HOME}/applications/rio.desktop"]="Rio Shell desktop entry"
     ["${XDG_DATA_HOME}/applications/rio-settings.desktop"]="Rio Shell settings desktop entry"
-    ["${XDG_DATA_HOME}/applications/inir.desktop"]="Legacy iNiR desktop entry"
-    ["${XDG_DATA_HOME}/applications/inir-settings.desktop"]="Legacy iNiR settings desktop entry"
-    ["${XDG_DATA_HOME}/icons/hicolor/scalable/apps/inir.svg"]="iNiR launcher icon"
-    ["${HOME}/.local/bin/sync-pixel-sddm.py"]="iNiR SDDM theme sync helper"
-    ["${XDG_CONFIG_HOME}/environment.d/inir.conf"]="iNiR session environment"
-    ["${XDG_DATA_HOME:-$HOME/.local/share}/inir"]="iNiR data (qs-rs, inir-accel, the inir command, plugins, yt-dlp, OCR models)"
+    ["${XDG_DATA_HOME}/applications/inir.desktop"]="Legacy Rio desktop entry"
+    ["${XDG_DATA_HOME}/applications/inir-settings.desktop"]="Legacy Rio settings desktop entry"
+    ["${XDG_DATA_HOME}/icons/hicolor/scalable/apps/inir.svg"]="Rio launcher icon"
+    ["${HOME}/.local/bin/sync-pixel-sddm.py"]="Rio SDDM theme sync helper"
+    ["${XDG_CONFIG_HOME}/environment.d/inir.conf"]="Rio session environment"
+    ["${XDG_DATA_HOME:-$HOME/.local/share}/inir"]="Rio data (qs-rs, inir-accel, the inir command, plugins, yt-dlp, OCR models)"
 )
 
 # Shared configs - may be used by other apps or user customizations
 # Format: path -> "description|app_command|critical_level"
-# critical_level: essential (user likely needs), optional (can remove), inir_default (iNiR created)
+# critical_level: essential (user likely needs), optional (can remove), inir_default (Rio created)
 declare -A SHARED_PATHS=(
     ["${XDG_CONFIG_HOME}/niri/config.kdl"]="Niri compositor config|niri|essential"
-    ["${XDG_CONFIG_HOME}/matugen"]="iNiR theming templates|python3|optional"
+    ["${XDG_CONFIG_HOME}/matugen"]="Rio theming templates|python3|optional"
     ["${XDG_CONFIG_HOME}/fuzzel"]="Fuzzel launcher config|fuzzel|optional"
     ["${XDG_CONFIG_HOME}/Kvantum"]="Kvantum Qt theme|kvantummanager|optional"
     ["${XDG_CONFIG_HOME}/kdeglobals"]="KDE global settings||optional"
@@ -70,9 +70,9 @@ declare -A SHARED_PATHS=(
     ["${XDG_CONFIG_HOME}/gtk-3.0/gtk.css"]="GTK3 custom styles||optional"
     ["${XDG_CONFIG_HOME}/gtk-4.0/gtk.css"]="GTK4 custom styles||optional"
     ["${XDG_CONFIG_HOME}/fontconfig/conf.d/90-rio-shell.conf"]="Rio Shell font rendering||inir_default"
-    ["${XDG_CONFIG_HOME}/fontconfig/conf.d/60-inir-void-font-aliases.conf"]="iNiR font aliases (Void)||inir_default"
+    ["${XDG_CONFIG_HOME}/fontconfig/conf.d/60-inir-void-font-aliases.conf"]="Rio font aliases (Void)||inir_default"
     ["${XDG_DATA_HOME:-$HOME/.local/share}/color-schemes/Darkly.colors"]="Darkly color scheme||inir_default"
-    ["${XDG_DATA_HOME:-$HOME/.local/share}/color-schemes/iNiR-qtct.conf"]="qt5ct/qt6ct palette||inir_default"
+    ["${XDG_DATA_HOME:-$HOME/.local/share}/color-schemes/Rio-qtct.conf"]="qt5ct/qt6ct palette||inir_default"
 )
 
 # Quickshell state that may be shared with other quickshell configs
@@ -93,7 +93,7 @@ declare -A INIR_PREINSTALL_RESTORE_FILES=(
     ["${XDG_CONFIG_HOME}/mpv/mpv.conf"]="MPV config"
 )
 
-# Packages that iNiR may have installed - with usage context
+# Packages that Rio may have installed - with usage context
 # Format: command -> "package_name|description|shared_usage"
 # shared_usage: inir_only, compositor, system_tool, optional_tool
 declare -A INIR_PACKAGES=(
@@ -153,7 +153,7 @@ has_other_niri_usage() {
     [[ $niri_refs -gt 0 ]]
 }
 
-# Check if niri config has user customizations beyond iNiR defaults
+# Check if niri config has user customizations beyond Rio defaults
 niri_config_has_user_customizations() {
     local config="${XDG_CONFIG_HOME}/niri/config.kdl"
     [[ ! -f "$config" ]] && return 1
@@ -172,7 +172,7 @@ niri_config_has_user_customizations() {
         grep -qi "$marker" "$config" 2>/dev/null && return 0
     done
     
-    # Check if file was modified after iNiR install
+    # Check if file was modified after Rio install
     local install_marker="${INIR_CONFIG_DIR}/installed_true"
     if [[ -f "$install_marker" && -f "$config" ]]; then
         [[ "$config" -nt "$install_marker" ]] && return 0
@@ -248,7 +248,7 @@ get_package_removal_safety() {
     
     case "$pkg_usage" in
         inir_only)
-            # Only used by iNiR - safe to remove if no other qs configs
+            # Only used by Rio - safe to remove if no other qs configs
             if has_other_quickshell_configs; then
                 echo "keep_qs"
             else
@@ -361,12 +361,12 @@ uninstall_handle_shared_configs() {
                     reason="has custom changes"
                 else
                     rec="remove"
-                    reason="app not found, iNiR default"
+                    reason="app not found, Rio default"
                 fi
                 ;;
             inir_default)
                 rec="remove"
-                reason="created by iNiR"
+                reason="created by Rio"
                 ;;
         esac
 
@@ -615,7 +615,7 @@ uninstall_show_packages() {
     echo ""
     tui_subtitle "Installed packages"
     echo ""
-    echo -e "${STY_FAINT}iNiR may have installed these packages. Review before removing.${STY_RST}"
+    echo -e "${STY_FAINT}Rio may have installed these packages. Review before removing.${STY_RST}"
     echo ""
 
     # Detect distro
@@ -643,7 +643,7 @@ uninstall_show_packages() {
             safe)
                 safe_to_remove+=("$pkg_name")
                 echo -e "  ${STY_GREEN}✓${STY_RST} $pkg_name - $pkg_desc"
-                echo -e "    ${STY_FAINT}Safe to remove (only used by iNiR)${STY_RST}"
+                echo -e "    ${STY_FAINT}Safe to remove (only used by Rio)${STY_RST}"
                 ;;
             ask)
                 ask_before_remove+=("$pkg_name")
@@ -759,7 +759,7 @@ uninstall_show_packages() {
                     [[ -f "$name" ]] && home_built+=("${name##*/}")
                 done
                 if [[ ${#home_built[@]} -gt 0 ]]; then
-                    echo -e "  ${STY_FAINT}# Built by iNiR into ~/.local (bin, lib, share): ${home_built[*]}${STY_RST}"
+                    echo -e "  ${STY_FAINT}# Built by Rio into ~/.local (bin, lib, share): ${home_built[*]}${STY_RST}"
                     echo ""
                 fi
                 ;;
@@ -814,7 +814,7 @@ run_uninstall() {
        [[ ! -d "${XDG_CONFIG_HOME}/quickshell/inir" ]] && \
        [[ ! -f "${INIR_CONFIG_DIR}/version.json" ]] && \
        [[ ! -f "${XDG_BIN_HOME}/inir" ]]; then
-        tui_warn "iNiR does not appear to be installed"
+        tui_warn "Rio does not appear to be installed"
         return 1
     fi
 
@@ -858,7 +858,7 @@ run_uninstall() {
     fi
     
     echo -e "${STY_FAINT}What will happen:${STY_RST}"
-    echo "  • iNiR shell configuration will be removed"
+    echo "  • Rio shell configuration will be removed"
     if is_running_niri_session; then
         echo -e "  • ${STY_YELLOW}Your Niri session will continue (without the shell UI)${STY_RST}"
         echo -e "  • ${STY_YELLOW}Niri config will be preserved (you're using it!)${STY_RST}"
@@ -944,7 +944,7 @@ EOF
     echo -e "  cp -r $backup_dir/quickshell-inir ${XDG_CONFIG_HOME}/quickshell/inir"
     echo ""
     local _total_elapsed=$(( SECONDS - _uninstall_start ))
-    echo -e "${STY_FAINT}To reinstall iNiR:${STY_RST}"
+    echo -e "${STY_FAINT}To reinstall Rio:${STY_RST}"
     echo -e "  git clone https://github.com/zenyxsa/Rio-Shell.git && cd Rio-Shell && ./setup install"
     echo ""
     echo -e "${STY_FAINT}Total time: ${_total_elapsed}s${STY_RST}"

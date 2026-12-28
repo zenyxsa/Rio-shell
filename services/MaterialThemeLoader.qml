@@ -53,7 +53,7 @@ Singleton {
         if (Config.options?.appearance?.wallpaperTheming?.autoDarkLightMode ?? false)
             Config.setNestedValue("appearance.wallpaperTheming.autoDarkLightMode", false)
         // A scheme the family was told to keep is the mode: leaving it behind would put the shell and the apps in different
-        // ones on the next regeneration. A light scheme by another name (iRiS's ink) stays itself.
+        // ones on the next regeneration. A light scheme by another name (Rio's ink) stays itself.
         const schemeKey = Plugins.settingKey(Plugins.active, "scheme")
         const scheme = String(Plugins.setting(Plugins.active, "scheme", "auto"))
         if (schemeKey.length > 0 && scheme !== "auto")
@@ -436,8 +436,8 @@ Singleton {
     // containers with their own plates and every other style resolves back to
     // the Material roles.
     function _styleAppPaletteOverlay(): var {
-        // A family that hands its own surface to the generator (flag `appsPalette`, iRiS's IrisAppsSync): the Material
-        // style's layers are another family's, and overwrote the apps' ramp with them (#242122 over iRiS's #221f20).
+        // A family that hands its own surface to the generator (flag `appsPalette`, Rio's IrisAppsSync): the Material
+        // style's layers are another family's, and overwrote the apps' ramp with them (#242122 over Rio's #221f20).
         if (Plugins.flag(Plugins.active, "appsPalette")) return null
         const c = root._familyAppPalette ?? Appearance.colors
         if (!c) return null
@@ -599,7 +599,7 @@ Singleton {
             Config.setNestedValue("lock.loginScreen", look)
             return look
         }
-        /// How a look with layouts is composed; iRiS: `cover` (your picture sharp, the clock in a corner), `frame` (the
+        /// How a look with layouts is composed; Rio: `cover` (your picture sharp, the clock in a corner), `frame` (the
         /// picture hung in a mat) or `lens` (the time cut out of the picture)
         function style(name: string): string {
             const styles = Plugins.loginScreens.reduce((all, look) => all.concat(Plugins.loginStyles(look)), [])
@@ -635,8 +635,8 @@ Singleton {
         }
     }
 
-    // iRiS hands the generator a surface of its own (ThemeService.appsSurfaceSeed). A new wallpaper is generated at
-    // once with the surface of the old one, and again once iRiS has read the new wallpaper: applying both restyled
+    // Rio hands the generator a surface of its own (ThemeService.appsSurfaceSeed). A new wallpaper is generated at
+    // once with the surface of the old one, and again once Rio has read the new wallpaper: applying both restyled
     // every app twice, first with the wrong body. Apps wait for the generation that carries the wanted surface, or
     // 10 s if none comes.
     readonly property var _generatedThemeMeta: {
@@ -654,7 +654,7 @@ Singleton {
         onTriggered: {
             if (!root._surfaceHeld) return
             if (ThemeService.appsRoleGeneration.length > 0 && root._generatedThemeMeta.washi_generation !== undefined) {
-                console.warn("[MaterialThemeLoader] Waiting for the current iRiS app roles")
+                console.warn("[MaterialThemeLoader] Waiting for the current Rio app roles")
                 return
             }
             root._applyExternalTheming(true)
@@ -668,7 +668,7 @@ Singleton {
         onFileChanged: reload()
     }
 
-    // iRiS can finish its terminal palette after colors.json, or without a
+    // Rio can finish its terminal palette after colors.json, or without a
     // Material palette change. Coalesce both events through the same timer.
     FileView {
         path: root.defaultApplyExternal && Config.options?.appearance?.wallpaperTheming?.enableTerminal

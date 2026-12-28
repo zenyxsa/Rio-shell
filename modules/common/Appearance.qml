@@ -140,7 +140,7 @@ Singleton {
     readonly property bool nativeBlurSupported: CompositorService.isRin || CompositorService.isHyprland || _niriBlurSupported
         || (CompositorService.isUmbriel && familyNativeGlass && _umbrielManaged)
 
-    // Read the same version-matched config probe as iRiS. A disabled
+    // Read the same version-matched config probe as Rio. A disabled
     // compositor must not leave a translucent tint over an unblurred desktop.
     Process {
         id: nativeBlurProbe
@@ -181,7 +181,7 @@ Singleton {
         printErrors: false
         onFileChanged: reload()
         onLoaded: {
-            root._umbrielManaged = /^# iNiR — Umbriel configuration/m.test(text())
+            root._umbrielManaged = /^# Rio — Umbriel configuration/m.test(text())
                 && text().includes("umbriel-colors.toml")
             if (root._umbrielManaged) CompositorConfig.ask()
         }
@@ -199,7 +199,7 @@ Singleton {
         printErrors: false
         onFileChanged: reload()
         onLoaded: {
-            const match = /^# iNiR native glass areas: (.*)$/m.exec(text())
+            const match = /^# Rio native glass areas: (.*)$/m.exec(text())
             root._umbrielRuleAreas = match ? match[1].trim().split(",").filter(Boolean) : []
         }
         onLoadFailed: root._umbrielRuleAreas = []

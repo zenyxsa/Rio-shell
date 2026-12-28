@@ -1,8 +1,8 @@
-# 10 — Input and cursor (iNiR defaults, the same as its Niri config)
+# 10 — Input and cursor (Rio defaults, the same as its Niri config)
 
 [general]
 mod_key = "Super"
-# iNiR has its own cheatsheet (Mod+/).
+# Rio has its own cheatsheet (Mod+/).
 show_cheatsheet = false
 
 [input.keyboard]

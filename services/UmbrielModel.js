@@ -220,7 +220,7 @@ function actionRequests(ids, request, ctx) {
         return before.concat(requests, after)
     }
     switch (name) {
-    // iNiR's own names for Umbriel's scratchpad, which Niri has no equal for. Focusing a hidden member reveals it.
+    // Rio's own names for Umbriel's scratchpad, which Niri has no equal for. Focusing a hidden member reveals it.
     case "MoveWindowToScratchpad": return onWindow(args.id, [_a("window-move-to-scratchpad", { scratchpad: args.scratchpad })], false)
     case "RestoreWindowFromScratchpad": return onWindow(args.id, [_a("window-restore-from-scratchpad", { scratchpad: args.scratchpad })], false)
     case "ToggleScratchpad": return [_a("scratchpad-toggle", { scratchpad: args.scratchpad })]
@@ -288,7 +288,7 @@ function actionRequests(ids, request, ctx) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Key bindings: Umbriel's `[keybinds]` tables (iNiR's 70-binds.toml, then the person's 90-user-extra.toml, whose
+// Key bindings: Umbriel's `[keybinds]` tables (Rio's 70-binds.toml, then the person's 90-user-extra.toml, whose
 // keys replace or, set to "", remove ours) in the cheatsheet's shape: categories from the `# Heading` comment above
 // each group, `Mod` as Super.
 
@@ -358,9 +358,9 @@ const _apps = [["Terminal", ["foot", "kitty", "alacritty", "wezterm", "ghostty",
     ["File manager", ["dolphin", "nautilus", "thunar", "nemo", "pcmanfm", "ranger", "inir-files"]],
     ["Browser", ["firefox", "zen-browser", "chromium", "brave", "vivaldi"]]]
 
-// iNiR's own calls by what they do: Umbriel runs `inir TARGET FUNCTION`, Rin sends `shell TARGET FUNCTION`.
+// Rio's own calls by what they do: Umbriel runs `inir TARGET FUNCTION`, Rin sends `shell TARGET FUNCTION`.
 const _shellNames = {
-    "overview toggle": "iNiR overview", "overlay toggle": "iNiR overlay", "taskview toggle": "Task view",
+    "overview toggle": "Rio overview", "overlay toggle": "Rio overlay", "taskview toggle": "Task view",
     "search toggle": "Search", "clipboard toggle": "Clipboard", "cheatsheet toggle": "Cheatsheet", "settings": "Settings",
     "session toggle": "Power menu", "lock activate": "Lock screen", "lock focus": "Focus the lock screen",
     "region menu": "Region tools", "region screenshot": "Screenshot a region", "region screen": "Screenshot the screen",
@@ -376,7 +376,7 @@ const _shellNames = {
     "mpris previous": "Previous track", "terminal": "Terminal", "browser": "Browser"
 }
 
-// `names` gives the compositor's own words first (Rin's overview-toggle is iNiR's overview, not Umbriel's).
+// `names` gives the compositor's own words first (Rin's overview-toggle is Rio's overview, not Umbriel's).
 function _humanize(action, names) {
     let text = String(action ?? "").trim()
     const named = (names ?? {})[text] ?? _names[text]

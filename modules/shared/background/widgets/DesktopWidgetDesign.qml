@@ -16,7 +16,7 @@ QtObject {
     readonly property var spec: Plugins.manifests[Plugins.active]?.widgetDesign
         ?? ({ key: "design", shared: "background.widgets.design", plain: "individual", choices: ["individual"] })
     readonly property string faceDesign: root.spec.face ?? ""
-    // A design the active family wears over the person's shared pick while something of its own decides it (an iRiS
+    // A design the active family wears over the person's shared pick while something of its own decides it (an Rio
     // Design that brings its widgets' faces): `{ family, design }`, set by that family. It counts only while that family
     // is the active one, so nothing clears it on the way out (a write while a reload tore the shell down redrew every
     // face over a look already gone). Their key is never written: taking the Design off gives their pick back.

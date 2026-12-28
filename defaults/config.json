@@ -1625,7 +1625,7 @@
         "niriWindowListUpdateIntervalMsGameMode": 500
     },
     "hotspot": {
-        "ssid": "iNiR Hotspot",
+        "ssid": "Rio Hotspot",
         "password": "",
         "band": "bg"
     },
@@ -2239,21 +2239,74 @@
                 ]
             },
             "faces": {
-                "ledger": { "ahead": 720 },
-                "tiles": { "lit": "hour", "day": true },
-                "dial": { "marks": "hours", "beside": "day" },
-                "marquee": { "events": true, "weather": true, "sun": true },
-                "duo": { "temperature": true },
-                "headline": { "beside": "sky", "temperature": true },
-                "rings": { "outer": "day", "middle": "battery", "inner": "month" },
-                "aura": { "colours": "spectrum", "turns": true },
-                "comet": { "counts": "hour", "trail": "tail", "colours": "spectrum", "laps": true },
-                "lumen": { "light": "battery", "pool": true },
-                "glyph": { "foot": "battery", "notifications": true, "events": true, "figure": true },
-                "tide": { "fill": "battery", "figure": true },
-                "status": { "carry": "auto", "connection": true, "sound": true },
-                "forecast": { "hours": 3, "labels": true, "colour": true },
-                "world": { "zone": "Asia/Tokyo", "second": "none", "apart": true, "watch": true }
+                "ledger": {
+                    "ahead": 720
+                },
+                "tiles": {
+                    "lit": "hour",
+                    "day": true
+                },
+                "dial": {
+                    "marks": "hours",
+                    "beside": "day"
+                },
+                "marquee": {
+                    "events": true,
+                    "weather": true,
+                    "sun": true
+                },
+                "duo": {
+                    "temperature": true
+                },
+                "headline": {
+                    "beside": "sky",
+                    "temperature": true
+                },
+                "rings": {
+                    "outer": "day",
+                    "middle": "battery",
+                    "inner": "month"
+                },
+                "aura": {
+                    "colours": "spectrum",
+                    "turns": true
+                },
+                "comet": {
+                    "counts": "hour",
+                    "trail": "tail",
+                    "colours": "spectrum",
+                    "laps": true
+                },
+                "lumen": {
+                    "light": "battery",
+                    "pool": true
+                },
+                "glyph": {
+                    "foot": "battery",
+                    "notifications": true,
+                    "events": true,
+                    "figure": true
+                },
+                "tide": {
+                    "fill": "battery",
+                    "figure": true
+                },
+                "status": {
+                    "carry": "auto",
+                    "connection": true,
+                    "sound": true
+                },
+                "forecast": {
+                    "hours": 3,
+                    "labels": true,
+                    "colour": true
+                },
+                "world": {
+                    "zone": "Asia/Tokyo",
+                    "second": "none",
+                    "apart": true,
+                    "watch": true
+                }
             },
             "scrollBubbles": true,
             "trailing": "controls",

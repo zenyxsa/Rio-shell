@@ -1,4 +1,4 @@
-// iRiS login, Cover ("Portada"): the picture as a cover, sharp and in full colour; one editorial column in the
+// Rio login, Cover ("Portada"): the picture as a cover, sharp and in full colour; one editorial column in the
 // bottom-left corner. A huge light clock, then who you are on a baseline that is the password; the accent
 // only marks what acts.
 import QtQuick 2.15

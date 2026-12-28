@@ -1,4 +1,4 @@
-# System setup for iNiR
+# System setup for Rio
 # This script is meant to be sourced.
 
 # shellcheck shell=bash

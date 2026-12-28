@@ -1,10 +1,10 @@
-# 30 — Default window rules for iNiR on Rin
-# Loaded in name order before user files and 90-settings.toml (iNiR Settings).
+# 30 — Default window rules for Rio on Rin
+# Loaded in name order before user files and 90-settings.toml (Rio Settings).
 
 [[window-rule]]
 match = [
-    { app-id = '^(inir|inir-settings|org\.quickshell)$', title = '^iNiR Settings$' },
-    { app-id = '^(inir|inir-settings|org\.quickshell)$', title = '^Settings — iNiR$' },
+    { app-id = '^(inir|inir-settings|org\.quickshell)$', title = '^Rio Settings$' },
+    { app-id = '^(inir|inir-settings|org\.quickshell)$', title = '^Settings — Rio$' },
 ]
 default-column-width = 0.66667
 

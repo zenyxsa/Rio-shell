@@ -1,4 +1,4 @@
-# Install dependencies for iNiR on Arch-based systems
+# Install dependencies for Rio on Arch-based systems
 # This script is meant to be sourced, not run directly.
 
 # shellcheck shell=bash
@@ -219,7 +219,7 @@ done
 #####################################################################################
 # Other shells the person kept (sdata/lib/conflicts.sh): one that brings its own
 # Quickshell fork (noctalia-qs) holds the quickshell slot, so stable quickshell is
-# not swapped in over it; iNiR runs on qs-rs and falls back to that fork.
+# not swapped in over it; Rio runs on qs-rs and falls back to that fork.
 #####################################################################################
 for _qs_pkg in ${INIR_KEPT_SHELLS:-}; do
   # Read whole, no pipe: under pipefail an early-exiting grep would fail the test.
@@ -463,7 +463,7 @@ if $INSTALL_FONTS; then
   for font in "${CRITICAL_FONTS[@]}"; do
     if ! pacman -Q "$font" &>/dev/null && ! $AUR_HELPER -S $installflags "$font" 2>/dev/null; then
       net_down github.com aur.archlinux.org
-      log_error "CRITICAL: Failed to install $font — some iNiR typography may fall back"
+      log_error "CRITICAL: Failed to install $font — some Rio typography may fall back"
       log_warning "Try: $AUR_HELPER -S $font"
     fi
   done
@@ -485,7 +485,7 @@ fi
 
 #####################################################################################
 # Register dependencies with pacman via meta-package
-# This prevents "clean orphans" from removing iNiR's deps.
+# This prevents "clean orphans" from removing Rio's deps.
 # The meta-package contains no files — only dependency declarations.
 #####################################################################################
 tui_info "Registering dependencies with pacman..."
@@ -506,7 +506,7 @@ if [[ -f "$_meta_dir/PKGBUILD" ]]; then
       local_pkg=(*.pkg.tar.zst)
       if [[ -f "${local_pkg[0]}" ]]; then
         if pkg_sudo pacman -U --noconfirm --needed "${local_pkg[0]}" 2>/dev/null; then
-          log_success "Meta-package inir-deps registered — orphan cleaner will skip iNiR deps"
+          log_success "Meta-package inir-deps registered — orphan cleaner will skip Rio deps"
         else
           # Some deps might be AUR-only and not satisfy pacman's check.
           # Fall back to installing without dep verification.

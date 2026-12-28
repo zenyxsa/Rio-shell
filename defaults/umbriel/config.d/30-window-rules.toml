@@ -1,10 +1,10 @@
 # 30 — Window rules
 
-# iNiR's settings window opens at two thirds of the screen (the shell and Settings are app id "inir-settings";
+# Rio's settings window opens at two thirds of the screen (the shell and Settings are app id "inir-settings";
 # org.quickshell is an older shell's).
 [[window_rule]]
 match.app_id = "^(inir|inir-settings|org\\.quickshell)$"
-match.title = ["^iNiR Settings$", "^Settings — iNiR$"]
+match.title = ["^Rio Settings$", "^Settings — Rio$"]
 default_scrolling_extent = 0.66667
 
 # Games: square corners, no shadow, tearing allowed.

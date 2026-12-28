@@ -141,7 +141,7 @@ Scope {
             // Unlock the keyring if configured to do so
             if (Config.options?.lock?.security?.unlockKeyring ?? true) root.unlockKeyring(); // Async
 
-            // A family's surface that recedes on unlock (iRiS) says how long it takes; the session stays locked until then.
+            // A family's surface that recedes on unlock (Rio) says how long it takes; the session stays locked until then.
             if (root.recedeDuration > 0) {
                 root.receding = true
                 recedeRelease.restart()
@@ -216,7 +216,7 @@ Scope {
             Loader {
                 id: lockSurfaceLoader
                 active: GlobalStates.screenLocked && Config.ready
-                // A surface that arrives from the wallpaper (iRiS) loads in one go: an async first frame is a bare colour flash.
+                // A surface that arrives from the wallpaper (Rio) loads in one go: an async first frame is a bare colour flash.
                 asynchronous: !Plugins.flag(root._cachedFamily, "lockSurfaceSync")
                 anchors.fill: parent
                 // Don't animate opacity - causes issues during hot-reload

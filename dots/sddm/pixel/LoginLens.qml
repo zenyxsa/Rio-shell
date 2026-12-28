@@ -1,4 +1,4 @@
-// iRiS login, Lens ("Lente"): the picture out of focus, and the time cut out of it as a lens onto the sharp picture.
+// Rio login, Lens ("Lente"): the picture out of focus, and the time cut out of it as a lens onto the sharp picture.
 // What you type arrives as Material shapes in the accent.
 import QtQuick 2.15
 import QtQuick.Effects

@@ -248,7 +248,7 @@ Scope {
                 root.toggle()
         }
         /// Heart a wallpaper or take the heart back: a file, or `-` for the one on the focused screen. Prints `added`
-        /// or `removed` and the path; favourites are a source of the iRiS picker
+        /// or `removed` and the path; favourites are a source of the Rio picker
         function favorite(path: string): string {
             const file = FileUtils.trimFileProtocol(path === "-" || path === "" ? Wallpapers.desktopWallpaperPath(root.focusedMonitorName) : path)
             if (file.length === 0) return "No wallpaper to favourite"
@@ -258,7 +258,7 @@ Scope {
         }
         /// JSON list of the hearted wallpapers: files, or the page of a web one not downloaded yet
         function favorites(): string { return JSON.stringify(Wallpapers.favorites.map(entry => entry.web && !entry.path ? entry.page || entry.file : entry.path)) }
-        /// Show only one kind of wallpaper in the library: `all`, `still`, `live` (videos) or `gif`. iRiS only; the
+        /// Show only one kind of wallpaper in the library: `all`, `still`, `live` (videos) or `gif`. Rio only; the
         /// filter also sits beside the search field whenever the folder holds more than one kind
         function kind(name: string): string {
             if (!["all", "still", "live", "gif"].includes(name))
@@ -268,7 +268,7 @@ Scope {
             return name
         }
         /// Move the picker's selection by that many wallpapers, as the arrow keys do (negative goes back); the
-        /// desktop preview follows. iRiS only, while the picker is open
+        /// desktop preview follows. Rio only, while the picker is open
         function move(step: int): string {
             if (!GlobalStates.wallpaperSelectorOpen && !GlobalStates.coverflowSelectorOpen) return "The picker is closed"
             GlobalStates.wallpaperSelectorMoveRequested(step)

@@ -12,7 +12,7 @@ Item {
     property int horizontalAlignment: Text.AlignHCenter
     property int verticalAlignment: Text.AlignVCenter
 
-    // Opt-in gradient down the glyph's own colour (the iRiS tile pack uses it so a
+    // Opt-in gradient down the glyph's own colour (the Rio tile pack uses it so a
     // glyph keeps its identity hue). Off, the glyph is one flat colour as always.
     property bool glyphGradient: false
     // The variable font's wght axis: a family can draw its glyphs lighter or bolder.

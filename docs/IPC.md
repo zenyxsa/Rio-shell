@@ -1,6 +1,6 @@
 # IPC Reference
 
-iNiR exposes IPC targets you can call from Niri keybinds, scripts, or your terminal.
+Rio exposes IPC targets you can call from Niri keybinds, scripts, or your terminal.
 
 > **Quick discovery:** `inir help` lists all targets, `inir <target> --help` shows available functions.
 > Tab completion knows every target, function and the values each one takes: `inir completions install`.

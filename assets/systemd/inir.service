@@ -4,8 +4,8 @@ Description=Rio Shell
 # Hyprland, whichever the person logged into.  Niri and Umbriel are Type=notify
 # and Hyprland imports its environment before it starts hyprland-session.target,
 # so ordering after them guarantees DISPLAY, WAYLAND_DISPLAY and the compositor's
-# socket are already published to the user manager before iNiR starts.  Only a wants link
-# under one of them starts it ('inir service enable'); stopping it stops iNiR.
+# socket are already published to the user manager before Rio starts.  Only a wants link
+# under one of them starts it ('inir service enable'); stopping it stops Rio.
 PartOf=niri.service umbriel.service rin-session.target hyprland-session.target
 After=niri.service umbriel.service rin-session.target hyprland-session.target
 # Keep the StatusNotifier watcher ready before desktop autostart applications

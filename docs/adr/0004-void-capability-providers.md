@@ -1,6 +1,6 @@
 # ADR-0004: Void capabilities require a complete provider contract
 
-An integration is supported on Void only when iNiR can provision its provider,
+An integration is supported on Void only when Rio can provision its provider,
 activate any required service, operate it through the existing UI, and verify
 the result. Merely detecting a binary or leaving a visible control that fails
 is not support.
@@ -22,7 +22,7 @@ A capability contract contains five independently testable parts:
 - **provider**: package, Flatpak ID, or pinned upstream source;
 - **provisioning**: an idempotent installer or repair path;
 - **activation**: runit, turnstile user service, or direct session process;
-- **operation**: the existing iNiR UI action works without distro knowledge;
+- **operation**: the existing Rio UI action works without distro knowledge;
 - **verification**: a repeatable local or Void VM check.
 
 Controls without a complete contract must not claim that the capability is

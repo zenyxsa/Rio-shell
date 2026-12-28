@@ -7,7 +7,7 @@ import qs.modules.common.functions
 import qs.modules.common.widgets
 // One choice in a widget's quick controls. It sizes from its whole content with equal side padding,
 // and in a grid it takes the cell's width and keeps its icon and label centred together.
-// iRiS draws the Island's quiet fill with the accent on the chosen one; the ii family its Global Style.
+// Rio draws the Island's quiet fill with the accent on the chosen one; the ii family its Global Style.
 Rectangle {
     id: root
 

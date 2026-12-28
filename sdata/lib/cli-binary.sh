@@ -156,7 +156,7 @@ inir_setup_cli() {
     install_inir_cli_binary
   fi
   inir_native_find setup-stages >/dev/null && return 0
-  printf 'iNiR setup needs the inir command of this version%s\n' \
+  printf 'Rio setup needs the inir command of this version%s\n' \
     "$([[ "${INIR_FETCH_CLI:-1}" == 1 ]] || printf ' (INIR_FETCH_CLI=0: the package or INIR_CLI must provide it)')" >&2
   return 25
 }

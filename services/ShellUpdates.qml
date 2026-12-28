@@ -9,7 +9,7 @@ import Quickshell.Io
 import Quickshell.Services.Notifications
 
 /*
- * iNiR shell update checker service.
+ * Rio shell update checker service.
  * Periodically checks the git repo for new commits and exposes
  * update state to UI widgets. Separate from system Updates service.
  *
@@ -64,9 +64,9 @@ Singleton {
             root.commitsBehind = 3
             root.remoteCommit = "simulated"
             root.remoteVersion = root.localVersion.length > 0 ? root.localVersion + "+1" : ""
-            root.commitLog = ["a1b2c3d|feat(iris): a pending update to look at|1 hour ago|iNiR",
-                "e4f5a6b|fix(bar): a fix that comes with it|2 hours ago|iNiR",
-                "c7d8e9f|chore: one more commit|3 hours ago|iNiR"].join("\n")
+            root.commitLog = ["a1b2c3d|feat(iris): a pending update to look at|1 hour ago|Rio",
+                "e4f5a6b|fix(bar): a fix that comes with it|2 hours ago|Rio",
+                "c7d8e9f|chore: one more commit|3 hours ago|Rio"].join("\n")
             root.latestMessage = "a1b2c3d feat(iris): a pending update to look at"
             root.hasUpdate = true
         }
@@ -753,7 +753,7 @@ Singleton {
                 if (result.fetchError) {
                     root.consecutiveFetchErrors++
                     print("[ShellUpdates] Fetch failed (attempt " + root.consecutiveFetchErrors + ")")
-                    // A server down (5xx, 429) is named, so a GitHub outage is not read as iNiR broken (11-09)
+                    // A server down (5xx, 429) is named, so a GitHub outage is not read as Rio broken (11-09)
                     const err = result.fetchError
                     const code = (err.match(/returned error: (5\d\d|429)\b/) ?? [])[1] ?? ""
                     const host = (err.match(/'[a-z+]+:\/\/(?:[^@\/']*@)?([^\/:']+)/) ?? [])[1] ?? ""

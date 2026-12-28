@@ -1,13 +1,13 @@
 # Architecture Overview
 
-iNiR runs its main shell in one QML process, with separate entry points for standalone windows. See [Compositors](COMPOSITORS.md) for supported and experimental compositor integration. This repository is the base: the services, the
+Rio runs its main shell in one QML process, with separate entry points for standalone windows. See [Compositors](COMPOSITORS.md) for supported and experimental compositor integration. This repository is the base: the services, the
 config, the kit, the surfaces every look shares, setup and update. Everything you see on top of it (the families,
 Designs, themes, widgets, web apps) is a plugin from [inir-hub](https://github.com/snowarch/inir-hub).
 
 ```
 Your apps
    |
-iNiR: the base (services, config, shared surfaces) + the family you picked, from the hub
+Rio: the base (services, config, shared surfaces) + the family you picked, from the hub
    |
 qs-rs: Quickshell in Rust, with its own Qt (Quickshell when qs-rs can't start)
    |
@@ -20,7 +20,7 @@ The core native runtime, accelerator and CLI are distributed as pinned prebuilt 
 
 | Piece | Job | Reaches you through |
 |---|---|---|
-| iNiR (this repo) | The base, in QML, plus setup and update | `git clone` + `./setup install`, then `inir update` |
+| Rio (this repo) | The base, in QML, plus setup and update | `git clone` + `./setup install`, then `inir update` |
 | [inir-hub](https://github.com/snowarch/inir-hub) | Every plugin: the four families, components, themes, widgets, web apps | [inir.space/hub](https://inir.space/hub); setup and update install the families your config uses |
 | [qs-rs](https://github.com/snowarch/qs-rs) | The runtime: Quickshell rewritten in Rust, bundled with its own Qt | A release bundle, pinned by sha256 in `sdata/prebuilt.json` |
 | [inir-accel](https://github.com/snowarch/inir-accel) | What the shell runs in the background: colours, thumbnails, sensors, search | A release binary, pinned the same way |
@@ -36,7 +36,7 @@ As of 2026-12-13 the prerelease base pins Files 0.2.4 and qs-rs 0.1.18. Files ru
 
 - **Material (ii)**: the default. Bar on an edge, sidebars, overview, ten global styles.
 - **Waffle**: Windows 11 layouts, with a taskbar at the bottom.
-- **iRiS**: one Island that sits on any edge or becomes a full-width bar, plus a Dock.
+- **Rio**: one Island that sits on any edge or becomes a full-width bar, plus a Dock.
 - **NiHiL**: its own panel, dashboard and settings, with distinct typography and controls.
 
 Only one family runs at a time; Super+Shift+W cycles them. A plugin is a folder with a `plugin.json`, installed to
@@ -48,7 +48,7 @@ empty and the base falls back:
 shell.qml             -> Plugins.part(family, "critical")      first frame
 shell.qml             -> Plugins.part(family, "panels")        everything else
 shell.qml             -> Plugins.part(id, "panel")             a component's panel, worn with the families it lists
-settings.qml          -> Plugins.part(family, "settingsApp")   its Settings window (iRiS keeps Settings in the shell)
+settings.qml          -> Plugins.part(family, "settingsApp")   its Settings window (Rio keeps Settings in the shell)
 welcome.qml           -> Plugins.part(family, "welcome")       its own steps in the first-run wizard
 shared surfaces       -> Plugins.part(family, "lockSurface")   what a family draws on a shared surface
 ShellLayoutController -> Plugins.part(family, "layout")        where its bar, dock and sidebars sit

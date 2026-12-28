@@ -563,7 +563,7 @@ Singleton {
             };
             if (!root.configCity) {
                 // Reverse geocode to get a nice city name
-                reverseGeocoder.command = ["curl", "-s", "-A", "iNiR/Weather (+https://inir.space)", "--max-time", "10",
+                reverseGeocoder.command = ["curl", "-s", "-A", "Rio/Weather (+https://github.com/zenyxsa/Rio-shell)", "--max-time", "10",
                     "https://nominatim.openstreetmap.org/reverse?format=json&lat=" + root.configLat + "&lon=" + root.configLon + "&zoom=10&accept-language=" + root.placeLanguage];
                 reverseGeocoder.running = true;
             } else {
@@ -576,7 +576,7 @@ Singleton {
             // User provided city name — forward geocode for coordinates + validated name
             console.info("[Weather] Using manual city:", root.redactedLogLocationName(root.configCity));
             const q = encodeURIComponent(root.configCity);
-            forwardGeocoder.command = ["curl", "-s", "-A", "iNiR/Weather (+https://inir.space)", "--max-time", "10",
+            forwardGeocoder.command = ["curl", "-s", "-A", "Rio/Weather (+https://github.com/zenyxsa/Rio-shell)", "--max-time", "10",
                 "https://nominatim.openstreetmap.org/search?format=jsonv2&q=" + q + "&limit=5&addressdetails=1&accept-language=" + root.placeLanguage];
             forwardGeocoder.running = true;
             return;
@@ -930,7 +930,7 @@ Singleton {
                         root.location = { valid: true, lat: lat, lon: lon, name: "" };
                         console.info("[Weather] GPS location:", root.redactedLogCoordinates(lat, lon));
                         // Reverse geocode for display name
-                        reverseGeocoder.command = ["curl", "-s", "-A", "iNiR/Weather (+https://inir.space)", "--max-time", "10",
+                        reverseGeocoder.command = ["curl", "-s", "-A", "Rio/Weather (+https://github.com/zenyxsa/Rio-shell)", "--max-time", "10",
                             "https://nominatim.openstreetmap.org/reverse?format=json&lat=" + lat + "&lon=" + lon + "&zoom=10&accept-language=" + root.placeLanguage];
                         reverseGeocoder.running = true;
                         return;

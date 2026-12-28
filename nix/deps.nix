@@ -1,4 +1,4 @@
-# What iNiR needs on NixOS, dep by dep as sdata/deps.toml names them: the same things setup installs on Arch.
+# What Rio needs on NixOS, dep by dep as sdata/deps.toml names them: the same things setup installs on Arch.
 #   pkgs    on the shell's PATH and installed for the person (apps, tools, icons, themes, Qt plugins)
 #   fonts   fonts.packages / home.packages
 #   qml     QML modules for nixpkgs' Quickshell, the runtime where qs-rs has no build (it carries its own Qt)
@@ -10,7 +10,7 @@ let
   inherit (pkgs) lib;
   kde = pkgs.kdePackages;
 
-  # the Google Fonts families iNiR's styles name (Arch gets them from the AUR, Fedora downloads them)
+  # the Google Fonts families Rio's styles name (Arch gets them from the AUR, Fedora downloads them)
   googleFonts = pkgs.google-fonts.override {
     fonts = [ "GoogleSansFlex" "Oxanium" "Gabarito" "SpaceGrotesk" "ReadexPro" ];
   };

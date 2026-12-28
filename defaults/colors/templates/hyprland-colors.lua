@@ -1,4 +1,4 @@
--- Written by iNiR from the theme on every colour change; edits here are lost. Your own: config.d/90-user-extra.lua.
+-- Written by Rio from the theme on every colour change; edits here are lost. Your own: config.d/90-user-extra.lua.
 hl.config({
     general = { col = { active_border = "${primary_ff}", inactive_border = "${outline_variant_ff}" } },
     group = {

@@ -7,7 +7,7 @@ Your apps' notifications show as popups, then wait in the history. Do Not Distur
 <!-- preview shot=notifications -->
 
 - Normal popups close after 7 seconds, low ones after 5, unless the app asks for its own time. Set `notifications.timeoutNormal` and `notifications.timeoutLow` (milliseconds) in `config.json` to change that.
-- Critical popups without their own timeout stay for 30 seconds. Material has no setting for that. iRiS has **Longest a banner stays**.
+- Critical popups without their own timeout stay for 30 seconds. Material has no setting for that. Rio has **Longest a banner stays**.
 - **Anchor** picks the corner, Top Right by default. In Waffle, use **Waffle Settings › Interface › Notifications › Popup position**, bottom right by default.
 - Popups stay hidden while the right sidebar (Material) or the notification centre (Waffle) is open.
 - An app that sends more than 20 notifications in one second loses the extra ones. Critical notifications always get through.
@@ -29,7 +29,7 @@ Notifications are grouped by app. Each group shows how many there are, whether a
 
 Removing something never asks "are you sure". It goes at once, and a notice with **Undo** brings it back. The notice
 uses your notification style, and `inir undo` does the same from a terminal. This covers world clocks, desktop
-presets, clipboard entries, autostart entries, calendar events and sources, custom widgets, mascots, keybinds (iRiS
+presets, clipboard entries, autostart entries, calendar events and sources, custom widgets, mascots, keybinds (Rio
 Shortcuts, Material's Cheatsheet settings), AI chats and todo tasks.
 
 Clearing the whole clipboard history and forgetting a Wi-Fi network or a Bluetooth device still ask first: those
@@ -41,4 +41,4 @@ can't come back.
 
 ## Another notification daemon
 
-If mako or dunst is running when iNiR starts, a dialog asks whether to stop it. Say yes to let iNiR handle notifications.
+If mako or dunst is running when Rio starts, a dialog asks whether to stop it. Say yes to let Rio handle notifications.

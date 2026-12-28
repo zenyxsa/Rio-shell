@@ -103,7 +103,7 @@ Singleton {
     function hosted(output: string): bool { return Boolean(root.hosts[output]) }
 
     // ── A chosen widget's controls ──
-    // A family that draws them at true size beside the card (iRiS's edit window) says so per output; the widget then
+    // A family that draws them at true size beside the card (Rio's edit window) says so per output; the widget then
     // keeps its own sheet closed and hands itself over while its controls are open.
     property var sheetHosts: ({})
     function setSheetHost(output: string, on: bool): void {

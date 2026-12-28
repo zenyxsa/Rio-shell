@@ -8,7 +8,7 @@ import qs.modules.common.widgets
 import qs.services
 
 // The quick-controls sheet of a widget drawn by the ii family (or a Material-design widget under
-// iRiS): the widget's name and a close button, then its pages. Its width comes from its content,
+// Rio): the widget's name and a close button, then its pages. Its width comes from its content,
 // bounded by the screen.
 ColumnLayout {
     id: root

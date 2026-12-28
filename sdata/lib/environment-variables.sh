@@ -1,4 +1,4 @@
-# Environment variables for iNiR installer
+# Environment variables for Rio installer
 # This is NOT a script for execution, but for loading variables
 
 # Every setup, old or new, cds into the checkout and sources this file first. A setup that is not the checkout's own
@@ -49,7 +49,7 @@ curl() {
   return "$rc"
 }
 
-# A server down (5xx, 429) makes setup print red lines people read as iNiR broken (GitHub's 504s, 11-09). net_down
+# A server down (5xx, 429) makes setup print red lines people read as Rio broken (GitHub's 504s, 11-09). net_down
 # URL|HOST... asks each (an answer is kept five minutes), names the one that is down and whose problem it is, once a
 # run, on setup's own stderr even where the caller hides curl's, sets NET_DOWN_CAUSE for a failure line and returns 0.
 [[ -n "${INIR_NOTICE_FD:-}" ]] || { exec {INIR_NOTICE_FD}>&2; export INIR_NOTICE_FD INIR_RUN_ID=$$; }
@@ -71,13 +71,13 @@ net_down() {
     read -r code who < "$dir/$host" 2>/dev/null || continue
     [[ $code == 5[0-9][0-9] || $code == 429 ]] || continue
     local seen="HTTP $code"; [[ $who == GitHub ]] && seen+=" from $host"
-    NET_DOWN_CAUSE="$who is having trouble right now ($seen), not iNiR"
+    NET_DOWN_CAUSE="$who is having trouble right now ($seen), not Rio"
     if [[ ! -e "$dir/$host.${INIR_RUN_ID:-0}" ]]; then
       : > "$dir/$host.${INIR_RUN_ID:-0}"
       if [[ $who == GitHub ]]; then
-        msg="GitHub is having trouble right now ($seen). That's GitHub, not iNiR or your system: try again in a while (https://www.githubstatus.com)"
+        msg="GitHub is having trouble right now ($seen). That's GitHub, not Rio or your system: try again in a while (https://www.githubstatus.com)"
       else
-        msg="$who is having trouble right now ($seen). That's that server, not iNiR or your system: try again in a while"
+        msg="$who is having trouble right now ($seen). That's that server, not Rio or your system: try again in a while"
       fi
       { printf '  \e[33m⚠\e[0m %s\n' "$msg" >&"${INIR_NOTICE_FD:-2}"; } 2>/dev/null || printf '  \e[33m⚠\e[0m %s\n' "$msg" >&2
       [[ -n ${INIR_EVENTS_FD:-} ]] && printf 'warn\t%s\n' "$msg" >&"$INIR_EVENTS_FD" 2>/dev/null

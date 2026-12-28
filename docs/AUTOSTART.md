@@ -1,6 +1,6 @@
 # Autostart and session
 
-Choose the apps that start with iNiR, and what happens when you lock, reboot or shut down.
+Choose the apps that start with Rio, and what happens when you lock, reboot or shut down.
 
 ## Apps and commands at login
 
@@ -41,8 +41,8 @@ Material: **Settings › Services › System › Idle & Sleep**. Each timeout is
 - **Lock screen**: 600 seconds by default.
 - **Suspend**: off by default.
 
-**Lock before sleep** is on by default. **Separate timeouts on battery** gives battery its own values. In iRiS, idle is in iRiS Settings instead.
+**Lock before sleep** is on by default. **Separate timeouts on battery** gives battery its own values. In Rio, idle is in Rio Settings instead.
 
 ## Authentication prompts
 
-iNiR is your system's authentication agent. When something needs your password, such as installing a package, the prompt appears in the shell's look. If you run another agent, iNiR steps aside. To turn iNiR's agent off, use **Settings › Modules › Polkit Agent**.
+Rio is your system's authentication agent. When something needs your password, such as installing a package, the prompt appears in the shell's look. If you run another agent, Rio steps aside. To turn Rio's agent off, use **Settings › Modules › Polkit Agent**.

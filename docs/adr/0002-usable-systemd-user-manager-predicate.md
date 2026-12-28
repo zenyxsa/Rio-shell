@@ -1,7 +1,7 @@
 # ADR-0002: The "usable systemd user manager" predicate governs the port
 
 Void can run systemd; an Arch box can lack a working user manager. Every
-systemd-sensitive path in iNiR is therefore gated by a predicate, not by
+systemd-sensitive path in Rio is therefore gated by a predicate, not by
 `command -v systemctl` and not by distro name.
 
 The predicate: the socket `$XDG_RUNTIME_DIR/systemd/private` exists

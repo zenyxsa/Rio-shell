@@ -24,7 +24,7 @@ Any action can also run from a keybind or a script: `inir globalActions run <id>
 
 ## Categories
 
-Actions belong to `system`, `appearance`, `tools`, `media`, `settings`, `setup` or `custom`. Package actions (install, remove, update) sit under `system`. The two iRiS-only actions appear only while iRiS is the active family.
+Actions belong to `system`, `appearance`, `tools`, `media`, `settings`, `setup` or `custom`. Package actions (install, remove, update) sit under `system`. The two Rio-only actions appear only while Rio is the active family.
 
 Use the id in the first column with `inir globalActions run`.
 
@@ -60,8 +60,8 @@ Use the id in the first column with `inir globalActions run`.
 | `wallpaper-coverflow` | Change Wallpaper (Coverflow) | Open the coverflow wallpaper picker |
 | `random-wallpaper` | Random Wallpaper (Konachan) | Set a random wallpaper from Konachan |
 | `style-material` to `style-cookie` | Style: ... | Switch the Global Style: `material`, `cards`, `aurora`, `liquid`, `inir`, `angel`, `regalia`, `zzz`, `editorial` or `cookie` |
-| `frame-music` | Frame Music | Toggle music on the iRiS frame (iRiS only) |
-| `edge-music` | Edge Music | Toggle the Organic Edge music wave (iRiS only) |
+| `frame-music` | Frame Music | Toggle music on the Rio frame (Rio only) |
+| `edge-music` | Edge Music | Toggle the Organic Edge music wave (Rio only) |
 
 ### tools
 
@@ -113,7 +113,7 @@ Use the id in the first column with `inir globalActions run`.
 | `zoom-reset` | Reset Zoom | Reset screen zoom to 100% |
 | `switch-family-ii` | Switch to ii Panel Family | Use the Material layout |
 | `switch-family-waffle` | Switch to Waffle Panel Family | Use the Windows 11 style layout |
-| `switch-family-iris` | Switch to iRiS Panel Family | Use the iRiS layout |
+| `switch-family-iris` | Switch to Rio Panel Family | Use the Rio layout |
 
 ### setup
 

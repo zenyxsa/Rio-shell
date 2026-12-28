@@ -100,7 +100,7 @@ Singleton {
         return root.kinds.find(entry => entry.id === kind)?.one ?? kind
     }
     // The item a family's page puts first: one the hub marks as featured, else the newest,
-    // among those that work in that family and on this iNiR.
+    // among those that work in that family and on this Rio.
     function featuredFor(family: string): var {
         const usable = root.items.filter(item => root.fits(item, family) && item.compatible !== false)
         if (usable.length === 0)
@@ -536,8 +536,8 @@ Singleton {
         root._refreshSoon.restart()
     }
 
-    // What "use it" means for a widget in each family: Material and iRiS show it on the desktop
-    // (iRiS prefers the Island when the widget has a module for it); Waffle's Widgets panel shows
+    // What "use it" means for a widget in each family: Material and Rio show it on the desktop
+    // (Rio prefers the Island when the widget has a module for it); Waffle's Widgets panel shows
     // every widget with a Waffle face by itself.
     function useWidget(id: string, family: string): void {
         const item = root.find(id)
@@ -748,7 +748,7 @@ Singleton {
         }
     }
 
-    /// The community hub (widgets, colour themes, iRiS themes, web apps from
+    /// The community hub (widgets, colour themes, Rio themes, web apps from
     /// [inir-hub](https://github.com/snowarch/inir-hub)) as the running shell sees it. `inir hub
     /// list|search|info|install|update|remove|sync` works with or without the shell running and tells it afterwards;
     /// these functions queue the same actions inside the shell, so its Hub page shows them happening. All families.
@@ -784,8 +784,8 @@ Singleton {
             return "queued"
         }
         // Put an installed item to use in the family on screen: a widget on the Island or the
-        // desktop, a colour theme applied. iRiS themes apply with `inir iris theme apply:<id>`.
-        /// Put an installed item to use here: a widget on the Island (iRiS) or the desktop, a colour theme applied
+        // desktop, a colour theme applied. Rio themes apply with `inir iris theme apply:<id>`.
+        /// Put an installed item to use here: a widget on the Island (Rio) or the desktop, a colour theme applied
         function use(id: string): string {
             const item = root.find(id)
             if (!item || !item.installed)

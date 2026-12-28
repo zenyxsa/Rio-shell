@@ -25,7 +25,7 @@ Automatic application honours the manifest’s `configKey`. Native writers also 
 | `cava` | `cava` | writer | `palette.json` |
 | `claude-code` | `claude-code` | writer | `terminal.json`, `palette.json`, `theme-meta.json` |
 
-The toggles are in Material Settings › Advanced › Color. iRiS Settings has its own App colours group. Vesktop has no target: `ThemeService` runs `inir-accel system24-themegen` for it.
+The toggles are in Material Settings › Advanced › Color. Rio Settings has its own App colours group. Vesktop has no target: `ThemeService` runs `inir-accel system24-themegen` for it.
 
 ## Commands
 
@@ -56,7 +56,7 @@ it once as it lands. The script cannot find the shell from where it is installed
 `INIR_COLOR_RUNTIME`:
 
 ```bash
-source "${INIR_COLOR_RUNTIME:?run by iNiR: inir theme apply myapp}"
+source "${INIR_COLOR_RUNTIME:?run by Rio: inir theme apply myapp}"
 ```
 
 `fastfetch` in inir-hub (`components/fastfetch`) is one.

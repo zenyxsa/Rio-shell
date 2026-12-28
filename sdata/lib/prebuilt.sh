@@ -1,5 +1,5 @@
 # shellcheck shell=bash
-# What iNiR runs prebuilt: qs-rs with its own Qt (runtime/) and inir-accel (accel/), under
+# What Rio runs prebuilt: qs-rs with its own Qt (runtime/) and inir-accel (accel/), under
 # ${XDG_DATA_HOME:-~/.local/share}/inir. sdata/prebuilt.json pins each part (version, file, sha256); where the file
 # lives comes from inir.space/releases/manifest.json, so hosting can move without touching installs, and the sha256
 # only ever from the pin. Fetched before anything is synced (a miss stops with nothing changed), switched on after.
@@ -127,7 +127,7 @@ prebuilt_files_hooks() {
     if [[ ! -x "$bin" ]]; then
         [[ -L "$link" && "$(readlink "$link")" == */files/current/bin/inir-files ]] && rm -f "$link"
         [[ -f "$desktop" ]] && rm -f "$desktop"
-        # org.freedesktop.FileManager1.service is the name iNiR Files writes; the other one, releases up to 0.2.0.
+        # org.freedesktop.FileManager1.service is the name Rio Files writes; the other one, releases up to 0.2.0.
         for f in "$dbus/org.freedesktop.FileManager1.service" "$dbus/inir-files.FileManager1.service"; do
             [[ -f "$f" ]] && grep -q '^Exec=.*inir-files' "$f" && rm -f "$f"
         done

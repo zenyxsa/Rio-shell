@@ -63,5 +63,5 @@ for dir in "$root" "${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/inir" \
     cd -- "$dir"
     exec ./setup "$@"
 done
-echo "inir: no iNiR found to run setup from; run ./setup install in your iNiR checkout" >&2
+echo "rio: no Rio Shell found to run setup from; run ./setup install in your Rio Shell checkout" >&2
 exit 1

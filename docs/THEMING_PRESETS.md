@@ -12,7 +12,7 @@ By default the shell and the apps you switch on take their colours from your wal
 
 ## Colour themes
 
-**Settings › Themes › Colors › Color Themes** lists the themes, starting with **Auto (Wallpaper)**. Search, filter by tag (Pastel, Retro, Neon and others), or use the favourites and recent themes at the top. The 48 presets include Catppuccin, Gruvbox, Nord, Dracula, Tokyo Night, Rosé Pine, Everforest, Solarized, Monokai and Kanagawa, plus iNiR's own Angel, Regalia and iRiS Ink.
+**Settings › Themes › Colors › Color Themes** lists the themes, starting with **Auto (Wallpaper)**. Search, filter by tag (Pastel, Retro, Neon and others), or use the favourites and recent themes at the top. The 48 presets include Catppuccin, Gruvbox, Nord, Dracula, Tokyo Night, Rosé Pine, Everforest, Solarized, Monokai and Kanagawa, plus Rio's own Angel, Regalia and Rio Ink.
 
 Some themes also change the corner rounding or the font style.
 
@@ -51,15 +51,15 @@ The **Light** and **Dark** buttons switch the shell and the apps between the two
 
 Turning Chrome or Firefox off gives their colours back.
 
-## iRiS
+## Rio
 
-**iRiS Settings › Style › Material** sets the colour style (iRiS, Washi or Material You) and what every surface is made of: Black, Graphite or Midnight, or Wallpaper or Theme. The three dark names change in the light and paper styles.
+**Rio Settings › Style › Material** sets the colour style (Rio, Washi or Material You) and what every surface is made of: Black, Graphite or Midnight, or Wallpaper or Theme. The three dark names change in the light and paper styles.
 
 **Match the shell** makes the shell take the theme's accent, highlight and material too. It shows once a colour theme is picked.
 
-The colour theme itself, **Softer colours** and **A theme for each** (one by day, one at night) are in **iRiS Settings › Style**, in its Colour band. Which apps and terminals follow along is **iRiS Settings › Style › App colours**.
+The colour theme itself, **Softer colours** and **A theme for each** (one by day, one at night) are in **Rio Settings › Style**, in its Colour band. Which apps and terminals follow along is **Rio Settings › Style › App colours**.
 
-With automatic colours and the dark Black material, apps normally get a softer background. Turn on **Pure black in apps** under **App colours** for exact black. This switch appears when apps follow the material and the active Design leaves the surface colour to iRiS.
+With automatic colours and the dark Black material, apps normally get a softer background. Turn on **Pure black in apps** under **App colours** for exact black. This switch appears when apps follow the material and the active Design leaves the surface colour to Rio.
 
 ## Waffle
 

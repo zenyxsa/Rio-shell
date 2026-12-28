@@ -1,4 +1,4 @@
-# Install dependencies for iNiR on Fedora-based systems
+# Install dependencies for Rio on Fedora-based systems
 # This script is meant to be sourced, not run directly.
 
 # shellcheck shell=bash
@@ -74,7 +74,7 @@ if [[ -n "${ONLY_MISSING_DEPS:-}" ]]; then
         [[ " ${_fed_special_cmds[*]} " == *" ${cmd} "* ]] || _fed_special_cmds+=("$cmd")
         ;;
       checkupdates|go)
-        # Legacy Doctor output from older iNiR versions. Neither is a Fedora
+        # Legacy Doctor output from older Rio versions. Neither is a Fedora
         # runtime dependency: checkupdates is Arch-only and Go is only a build fallback.
         ;;
       *)
@@ -414,7 +414,7 @@ fi
 unset FEDORA_REPO_PKGS FEDORA_INSTALLABLE_PKGS
 
 if ! fedora_quickshell_compatible; then
-  log_error "Quickshell 0.3+ is required by iNiR but is unavailable from the configured Fedora repositories"
+  log_error "Quickshell 0.3+ is required by Rio but is unavailable from the configured Fedora repositories"
   log_warning "Fedora's current official quickshell package is 0.2.x; enable a compatible Quickshell repository and rerun setup"
   return 1
 fi
@@ -434,7 +434,7 @@ if ${INSTALL_TOOLKIT:-true}; then
   install_hyprpicker_fedora || log_warning "hyprpicker is still missing; the color picker stays off until it is installed"
 fi
 
-# Non-repository runtime providers. These are required by exposed iNiR
+# Non-repository runtime providers. These are required by exposed Rio
 # features, so a successful fresh install must leave their host commands usable.
 if ! install_awww_fedora; then
   log_warning "awww/awww-daemon are still missing — the internal wallpaper renderer will be used"

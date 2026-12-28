@@ -18,7 +18,7 @@
 #               configures paths and permissions, repairs missing Spicetify
 #               v2.44+ wrapper assets, generates prefs if needed, applies
 #               Spicetify backup with progressive recovery, installs Marketplace,
-#               automatically enables Spicetify theming in iNiR config, and
+#               automatically enables Spicetify theming in Rio config, and
 #               applies the theme.
 # Other distros: falls back to the Flatpak build of Spotify. Spicetify is
 #                skipped because it cannot patch the Flatpak install reliably.
@@ -285,7 +285,7 @@ _enable_spicetify_theming() {
         echo "  · jq not available; cannot enable Spicetify theming in config." >&2
         return 1
     fi
-    echo "  · Enabling Spicetify theming in iNiR config…"
+    echo "  · Enabling Spicetify theming in Rio config…"
     if [[ ! -f "$CONFIG_PATH" ]]; then
         mkdir -p "$(dirname "$CONFIG_PATH")"
         echo '{}' > "$CONFIG_PATH"
@@ -597,9 +597,9 @@ _apply_theme() {
         if [[ "$theme_name" != "Inir" && "$theme_name" != "InirTUI" ]]; then
             theme_name="Inir"
         fi
-        echo "  · Applying iNiR theme ($theme_name)…"
+        echo "  · Applying Rio theme ($theme_name)…"
         if "$THEME_SCRIPT" app-target-native "$(cd "$SCRIPT_DIR/../.." && pwd)/defaults/colors" spicetify --theme "$theme_name"; then
-            echo "  · iNiR theme applied."
+            echo "  · Rio theme applied."
         else
             echo "  · warning: theme script returned non-zero; rerun it manually if Spotify looks unstyled." >&2
         fi
@@ -651,7 +651,7 @@ if is_arch_like; then
     _install_marketplace
     _apply_theme
 
-    setup_done "Spotify + Spicetify ready with iNiR theming enabled. Launch Spotify to verify."
+    setup_done "Spotify + Spicetify ready with Rio theming enabled. Launch Spotify to verify."
 else
     TOTAL=2
     setup_progress 1 $TOTAL "Installing Spotify via Flatpak (no Spicetify on non-Arch)"

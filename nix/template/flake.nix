@@ -1,10 +1,10 @@
 {
-  description = "A NixOS system with Niri and iNiR";
+  description = "A NixOS system with Niri and Rio";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     inir = {
-      url = "github:snowarch/inir";
+      url = "github:zenyxsa/Rio-shell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

@@ -24,7 +24,7 @@ Singleton {
         root._commit = commit ?? null
         root.label = text
         noticeComponent.createObject(root, { gen: root._gen, command: ["timeout", "60", "notify-send",
-            "-a", "iNiR", "-u", "low", "-t", "6000", "-h", "int:transient:1",
+            "-a", "Rio", "-u", "low", "-t", "6000", "-h", "int:transient:1",
             "-h", "string:x-canonical-private-synchronous:inir-undo", "-w", "-A", "undo=" + Translation.tr("Undo"), "--", text] })
     }
 

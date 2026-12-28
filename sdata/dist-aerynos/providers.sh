@@ -207,7 +207,7 @@ provider_darkly() {
   env_file="${XDG_CONFIG_HOME:-$HOME/.config}/environment.d/inir.conf"
   if ! grep -qxF 'QT_PLUGIN_PATH=${HOME}/.local/lib/qt6/plugins${QT_PLUGIN_PATH:+:$QT_PLUGIN_PATH}' "$env_file" 2>/dev/null; then
     mkdir -p "$(dirname "$env_file")"
-    printf '%s\n' '# iNiR: Qt plugins setup builds into the home (Darkly)' \
+    printf '%s\n' '# Rio: Qt plugins setup builds into the home (Darkly)' \
       'QT_PLUGIN_PATH=${HOME}/.local/lib/qt6/plugins${QT_PLUGIN_PATH:+:$QT_PLUGIN_PATH}' >> "$env_file"
   fi
 }

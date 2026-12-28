@@ -1,4 +1,4 @@
-# iNiR through Home Manager: the package, its programs and fonts for this person, and the inir.service unit Niri
+# Rio through Home Manager: the package, its programs and fonts for this person, and the inir.service unit Niri
 # starts. What needs root (Niri itself, PipeWire, NetworkManager, Bluetooth, UPower, power profiles, the login screen,
 # groups) belongs to the system: the NixOS module, or your distro's packages.
 { commit ? "unknown" }:
@@ -17,7 +17,7 @@ in
   options.programs.inir.fonts.enable = lib.mkOption {
     type = lib.types.bool;
     default = true;
-    description = "Install the fonts iNiR's styles use.";
+    description = "Install the fonts Rio's styles use.";
   };
 
   options.programs.inir.configSymlink.enable = lib.mkOption {
@@ -28,9 +28,9 @@ in
 
   config = lib.mkIf cfg.enable {
     warnings = lib.optional cfg.configSymlink.enable
-      "programs.inir.configSymlink.enable does nothing since iNiR 3.1; remove it.";
+      "programs.inir.configSymlink.enable does nothing since Rio 3.1; remove it.";
 
-    # iNiR's programs (icon themes, Qt plugins and apps included, which the wrapper's PATH cannot give) below the
+    # Rio's programs (icon themes, Qt plugins and apps included, which the wrapper's PATH cannot give) below the
     # person's: where they install the same one, theirs wins instead of colliding. Each keeps its place among the
     # others (coreutils leaves `kill` to procps).
     home.packages = [ cfg.package ] ++ map below cfg.package.passthru.runtimeDependencies ++ cfg.extraPackages

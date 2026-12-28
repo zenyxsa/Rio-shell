@@ -17,7 +17,7 @@ import qs.services
 // Each family has its own visual identity:
 //   Waffle  → Fluent acrylic card with decelerate curve and accent shimmer
 //   Material → Ink ripple with Material emphasized curves and container badge
-//   iRiS    → Minimal optical mark with restrained type over a light blur
+//   Rio    → Minimal optical mark with restrained type over a light blur
 Scope {
     id: root
 
@@ -168,7 +168,7 @@ Scope {
         id: holdTimer
         interval: root._holdDuration
         onTriggered: {
-            // a first visit compiles the family under the curtain (~1.5 s for iRiS); lifting on a fixed 200 ms showed
+            // a first visit compiles the family under the curtain (~1.5 s for Rio); lifting on a fixed 200 ms showed
             // its panels building in the reveal. Capped at 2.5 s more, under the watchdog.
             if (root.swapPending && root._holdWaits++ < 50) {
                 holdTimer.restart()
@@ -264,7 +264,7 @@ Scope {
                         anchors.fill: parent
                         source: {
                             const path = root._familyPart?.wallpaperPath ?? (Config.options?.background?.wallpaperPath ?? "")
-                            // The full-size first frame of a video, not the 256 px thumbnail: iRiS barely blurs it.
+                            // The full-size first frame of a video, not the 256 px thumbnail: Rio barely blurs it.
                             return Wallpapers.stillUrlFor(path)
                         }
                         fillMode: Image.PreserveAspectCrop

@@ -14,7 +14,7 @@ import "UmbrielToml.js" as Toml
 //            on a copy of their config before it lands, so a bad line never reaches the running compositor.
 //   Rin      [[window-rule]] tables in Niri's words, in Settings' own rules.d/90-settings.toml; Rin rereads the
 //            folder on each write and keeps its rules when a file does not parse.
-// Only the rules Settings wrote are read back; iNiR's own and the person's hand-written ones stay where they are.
+// Only the rules Settings wrote are read back; Rio's own and the person's hand-written ones stay where they are.
 // CompositorConfig holds it (`CompositorConfig.appRules`): the one place that tells the compositor anything.
 // A rule: { app, title, open: ""|tiled|floating|maximized|fullscreen, workspace: ""|position|name, screen, opacity,
 // hidden, width: 0|fraction, extra: Umbriel keys Settings does not draw, kept as they were }.
@@ -172,7 +172,7 @@ Scope {
     function writeRin(): void {
         if (rinWriter.running) { rinWriter.again = true; return }
         const text = Toml.stringify(root.rinRules.length > 0 ? { "window-rule": root.rinRules.map(root.toRin) } : {},
-            "iNiR Settings writes this file, one window rule per app.\nYour own rules go in another file here; a file later by name wins key by key.")
+            "Rio Settings writes this file, one window rule per app.\nYour own rules go in another file here; a file later by name wins key by key.")
         // Written beside its place and renamed, so Rin never reads half of it.
         rinWriter.command = [Directories.inir, "__compositor-settings", "rin-rules-write", root.rinDir, text]
         rinWriter.running = true

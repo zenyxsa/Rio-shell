@@ -22,7 +22,7 @@ AbstractBackgroundWidget {
             { label: Translation.tr("Fill"), icon: "crop", value: "cover" },
             { label: Translation.tr("Whole"), icon: "fit_screen", value: "contain" }] }
     ]
-    // The iRiS face lends its own clip: the media slots draw inside it instead of under a Material shape.
+    // The Rio face lends its own clip: the media slots draw inside it instead of under a Material shape.
     property Item irisPhotoHost: null
     readonly property bool _hosted: root.familyFaced && root.irisPhotoHost !== null
 
@@ -515,7 +515,7 @@ AbstractBackgroundWidget {
             }
         }
 
-        // empty, it says what goes here and how, like the iRiS face; a picture that failed names itself
+        // empty, it says what goes here and how, like the Rio face; a picture that failed names itself
         ColumnLayout {
             anchors.centerIn: parent
             width: Math.round(Math.min(root.renderedWidth, root.renderedHeight) * 0.7)

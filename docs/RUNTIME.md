@@ -14,14 +14,14 @@ Login: Niri starts and publishes DISPLAY, WAYLAND_DISPLAY and NIRI_SOCKET
      PackageSearch; FirstRunExperience and ConflictKiller load
   -> Config.ready: apply the theme, init the icon theme, load the
      family's critical host (ii: background, bar, dock; Waffle: taskbar,
-     background, backdrop; iRiS: background and Island chassis)
+     background, backdrop; Rio: background and Island chassis)
   -> shell entry: 200 ms after Config.ready (0 with animations off)
   -> Tier 3, 500 ms after the first frame: GameMode, FontSyncService,
      Hyprsunset; then WindowPreviewService, Weather, VoiceSearch and
-     CavaTheme (not iRiS); ScreenTime if enabled. Sets
+     CavaTheme (not Rio); ScreenTime if enabled. Sets
      GlobalStates.deferredPanelsReady, so the family's deferred panels load
   -> Tier 4, 1000 ms after Tier 3: ShellUpdates, Autostart, Hub,
-     NiriAnimationPresets; CalendarSync, Todo, Notepad (not iRiS)
+     NiriAnimationPresets; CalendarSync, Todo, Notepad (not Rio)
 ```
 
 Boot phases are written to `~/.cache/inir/last-boot.json`, and `inir status` shows them.
@@ -36,7 +36,7 @@ Boot phases are written to `~/.cache/inir/last-boot.json`, and `inir status` sho
 
 Setup renders a run file under `~/.config/service/`, and one of two owners starts it:
 
-- **Turnstile**: runit starts iNiR with the session environment that Niri hands over. This run file sets `QS_DISABLE_POLKIT=1`, so the polkit agent that Niri starts in the seat session handles authentication.
+- **Turnstile**: runit starts Rio with the session environment that Niri hands over. This run file sets `QS_DISABLE_POLKIT=1`, so the polkit agent that Niri starts in the seat session handles authentication.
 - **Fallback**: Niri starts a single `runsvdir ~/.config/service`. This path does not set `QS_DISABLE_POLKIT`.
 
 `sv` controls the service on this tier.
@@ -77,7 +77,7 @@ The installer copies `defaults/config.json` into place (`sdata/subcmd-install/3.
 
 - **systemd**: restarts on failure after 5 s, at most 3 starts in 30 s. `ExecStopPost` runs `inir cleanup-orphans`. Exit code 143 (SIGTERM) counts as success.
 - **runit**: runit restarts the service.
-- **Session start**: stale helpers owned by iNiR (old `swayidle` instances, for example) are removed before the next shell starts.
+- **Session start**: stale helpers owned by Rio (old `swayidle` instances, for example) are removed before the next shell starts.
 
 ## Debugging
 

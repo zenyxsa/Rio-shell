@@ -1,4 +1,4 @@
-/* iNiR for Spotify: Spotify's own layout in the shell's palette, face and shapes. Appended after the palette
+/* Rio for Spotify: Spotify's own layout in the shell's palette, face and shapes. Appended after the palette
    bridge, which defines --spice-* and --inir-font (the face the shell shows). */
 :root {
   --inir-r-sheet: 26px; --inir-r-tile: 14px; --inir-r-row: 10px; --inir-r-chip: 7px; --inir-gap: 8px;

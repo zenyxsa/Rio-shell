@@ -1,10 +1,10 @@
-# Quickshell and Qt6 dependencies for iNiR
+# Quickshell and Qt6 dependencies for Rio
 # Based on upstream packaging patterns from end-4
 
 pkgname=inir-quickshell
 pkgver=1.0
 pkgrel=1
-pkgdesc='iNiR - Quickshell and Qt6 dependency bundle'
+pkgdesc='Rio - Quickshell and Qt6 dependency bundle'
 arch=(any)
 license=('GPL-3.0-only')
 depends=(

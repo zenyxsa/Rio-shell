@@ -117,7 +117,7 @@ logo-e = { type = "exec", exec.shell = 'PATH="$HOME/.local/bin:$PATH" exec inir-
 logo-ctrl-space = { type = "exec", exec = "fuzzel" }
 
 
-# Finish the iNiR cycle when either Alt key is released, regardless of Shift.
+# Finish the Rio cycle when either Alt key is released, regardless of Shift.
 [complex-shortcuts.release-Alt_L]
 mod-mask = "release"
 action = { type = "exec", exec.shell = 'PATH="$HOME/.local/bin:$PATH" exec jay run-privileged inir altSwitcher close' }

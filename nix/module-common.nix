@@ -5,7 +5,7 @@
 {
   options = { commit, updateHint }: { config, ... }: {
     options.programs.inir = {
-      enable = lib.mkEnableOption "iNiR, the desktop shell for Niri";
+      enable = lib.mkEnableOption "Rio, the desktop shell for Niri";
 
       package = lib.mkOption {
         type = lib.types.package;
@@ -14,7 +14,7 @@
           withWebEngine = config.programs.inir.webEngine;
         };
         defaultText = lib.literalExpression "inir.packages.\${system}.default";
-        description = "The iNiR package. Its version is the base people run; hub items update themselves.";
+        description = "The Rio package. Its version is the base people run; hub items update themselves.";
       };
 
       webEngine = lib.mkOption {
@@ -26,19 +26,19 @@
       extraPackages = lib.mkOption {
         type = lib.types.listOf lib.types.package;
         default = [ ];
-        description = "More programs installed with iNiR, for the apps and commands your config names.";
+        description = "More programs installed with Rio, for the apps and commands your config names.";
       };
 
       service.enable = lib.mkOption {
         type = lib.types.bool;
         default = true;
-        description = "Start iNiR with Niri through the inir user service.";
+        description = "Start Rio with Niri through the inir user service.";
       };
 
       niriConfig.seed = lib.mkOption {
         type = lib.types.bool;
         default = true;
-        description = "Copy iNiR's Niri config to ~/.config/niri before Niri first starts, when there is none yet.";
+        description = "Copy Rio's Niri config to ~/.config/niri before Niri first starts, when there is none yet.";
       };
     };
   };
@@ -61,7 +61,7 @@
   # The unit as assets/systemd/inir.service states it; the first start after the package moves also brings the
   # person's copy in step with it (hub families included), so it is given longer than a plain start.
   service = cfg: {
-    description = "iNiR shell";
+    description = "Rio shell";
     partOf = [ "niri.service" ];
     after = [ "niri.service" ];
     before = [ "xdg-desktop-autostart.target" ];

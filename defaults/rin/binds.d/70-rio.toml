@@ -1,7 +1,7 @@
 # 70 — Key bindings and hot corners
 #
-# The same keys as iNiR's Niri and Umbriel configs, in Rin's actions (every action: ../README.md). Mod is Super (Alt
-# when Rin runs in a window). `shell TARGET FUNCTION` goes to iNiR in its own process; `spawn inir ...` runs the
+# The same keys as Rio's Niri and Umbriel configs, in Rin's actions (every action: ../README.md). Mod is Super (Alt
+# when Rin runs in a window). `shell TARGET FUNCTION` goes to Rio in its own process; `spawn inir ...` runs the
 # `inir` command, for what is not an IPC call (settings, terminal, browser).
 # Rin reads every *.toml in this folder in name order and reloads on save. Rebind or unbind a key in a later file,
 # such as 90-user.toml: a key set there replaces this one, `"Mod+X" = ""` unbinds it. A file that does not parse
@@ -19,7 +19,7 @@
 "Mod+Shift+O" = "power-off-monitors"
 "Mod+Escape" = { action = "toggle-keyboard-shortcuts-inhibit", allow-inhibiting = false }
 
-# iNiR tools
+# Rio tools
 "Super+G" = "shell overlay toggle"
 "Mod+Space" = "shell overview toggle"
 "Mod+V" = "shell clipboard toggle"

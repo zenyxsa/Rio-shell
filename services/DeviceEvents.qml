@@ -396,7 +396,7 @@ Singleton {
     /// Short notices when something is plugged in, connected, unplugged or lost: networks, the internet, Bluetooth
     /// devices, USB devices by name (mice, keyboards, controllers, cameras, phones), the charger, the sound output,
     /// displays, and drives and memory cards with their name and size. Each family shows them its own way: a pill
-    /// under the bar in Material, a panel in Waffle, the Island in iRiS. Settings has a switch for each kind.
+    /// under the bar in Material, a panel in Waffle, the Island in Rio. Settings has a switch for each kind.
     IpcHandler {
         target: "connections"
 

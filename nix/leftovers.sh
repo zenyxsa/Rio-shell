@@ -1,4 +1,4 @@
-# What iNiR's Nix package up to 3.0.1 could leave in a person's home. Its doctor and `inir service` took the store for
+# What Rio's Nix package up to 3.0.1 could leave in a person's home. Its doctor and `inir service` took the store for
 # a checkout: they linked a launcher (~/.local/bin/inir) and a user unit (~/.config/systemd/user/inir.service) to that
 # store path. Both win over the package's own (PATH order; ~/.config/systemd/user over the system's units), so after
 # the next update the shell no longer starts and `inir` runs a version that is gone. This removes only those, each
@@ -14,10 +14,10 @@ in_payload() { [[ -L "$1" && "$(readlink "$1")" == /nix/store/*/share/quickshell
 drop() {
     rm -f -- "$1" || return 0
     changed=1
-    echo "inir: removed $1, left by an older iNiR package" >&2
+    echo "inir: removed $1, left by an older Rio package" >&2
 }
 
-# the launcher: a link into a store payload, or a copy of iNiR's own (every version sources its config-path helper)
+# the launcher: a link into a store payload, or a copy of Rio's own (every version sources its config-path helper)
 launcher="$bin_dir/inir"
 if in_payload "$launcher"; then
     drop "$launcher"
@@ -25,16 +25,16 @@ elif [[ -f "$launcher" && ! -L "$launcher" ]] && grep -q 'lib/config-path.sh' "$
     drop "$launcher"
 fi
 
-# the unit: a link into a store payload, or a copy of iNiR's own unit (Home Manager's is a link to its own files)
+# the unit: a link into a store payload, or a copy of Rio's own unit (Home Manager's is a link to its own files)
 unit="$unit_dir/inir.service"
 if in_payload "$unit"; then
     drop "$unit"
-elif [[ -f "$unit" && ! -L "$unit" ]] && grep -q '^Description=iNiR shell' "$unit" \
+elif [[ -f "$unit" && ! -L "$unit" ]] && grep -q '^Description=Rio shell' "$unit" \
         && grep -q '^ExecStart=.* run --session' "$unit"; then
     drop "$unit"
 fi
 
-# the launcher drop-in only iNiR writes, and the wants links to that unit
+# the launcher drop-in only Rio writes, and the wants links to that unit
 override="$unit_dir/inir.service.d/override.conf"
 if [[ -f "$override" ]] && head -n 1 "$override" | grep -q '^# Managed locally:'; then
     drop "$override"

@@ -8,9 +8,9 @@ import qs.modules.common
 
 /**
  * FontSyncService - Synchronizes shell fonts with GTK and KDE applications, and hands the shell's type and shape to
- * iNiR's own apps.
+ * Rio's own apps.
  *
- * When the user changes typography settings in iNiR, this service automatically
+ * When the user changes typography settings in Rio, this service automatically
  * updates the system font settings for GTK (via gsettings) and KDE (via kwriteconfig6).
  */
 Singleton {
@@ -27,7 +27,7 @@ Singleton {
     readonly property string monoFont: Config.options?.appearance?.typography?.monospaceFont ?? "JetBrainsMono Nerd Font"
     readonly property real sizeScale: Config.options?.appearance?.typography?.sizeScale ?? 1.0
 
-    // What the shell hands its own apps (iNiR Files) in generated/app-look.json, beside app-palette.json: the faces it
+    // What the shell hands its own apps (Rio Files) in generated/app-look.json, beside app-palette.json: the faces it
     // draws with (the family's own when it keeps one), its size scale and how round its corners are (1 is Material's
     // standard ladder, 0 square). It touches no system setting, so it is written whether syncWithSystem is on or not.
     readonly property string familyFont: String(Plugins.setting(Plugins.active, "font", ""))

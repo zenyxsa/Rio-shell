@@ -1,11 +1,11 @@
-# iNiR — Umbriel configuration
+# Rio — Umbriel configuration
 #
-# Umbriel (https://github.com/noctalia-dev/umbriel) is the second compositor iNiR runs on, next to Niri. The shell
-# finds out which one it runs under by itself; this file is what your first Umbriel login with iNiR installed (or
+# Umbriel (https://github.com/noctalia-dev/umbriel) is the second compositor Rio runs on, next to Niri. The shell
+# finds out which one it runs under by itself; this file is what your first Umbriel login with Rio installed (or
 # `inir compositor add umbriel`, or the installer) puts in ~/.config/umbriel/ for it.
 #
-# Every file below is iNiR's and is refreshed by `inir update` unless you changed it (then yours is kept).
-# Put your own settings in config.d/90-user-extra.toml: it is never touched and wins over iNiR's files.
+# Every file below is Rio's and is refreshed by `inir update` unless you changed it (then yours is kept).
+# Put your own settings in config.d/90-user-extra.toml: it is never touched and wins over Rio's files.
 # What you change in Settings is written to config.d/95-settings.toml, which loads after it: a key set in both
 # follows Settings.
 #
@@ -14,8 +14,8 @@
 #   30  Window rules
 #   40  Session environment
 #   50  Programs started with the session
-#   70  Key bindings (iNiR shell + window management)
-#   80  Layer rules for iNiR's surfaces
+#   70  Key bindings (Rio shell + window management)
+#   80  Layer rules for Rio's surfaces
 #   90  Your additions (optional)
 #   95  What Settings changed (written by the shell)
 #
@@ -34,7 +34,7 @@ files = [
 
 [include.optional]
 files = [
-  # Colours iNiR writes from your wallpaper and theme (borders, overview, tab bar), refreshed on every theme change.
+  # Colours Rio writes from your wallpaper and theme (borders, overview, tab bar), refreshed on every theme change.
   "~/.local/state/quickshell/user/generated/umbriel-colors.toml",
   # Your Niri keys and keyboard, brought over by `inir compositor sync` (also on add and update).
   "config.d/60-from-niri.toml",

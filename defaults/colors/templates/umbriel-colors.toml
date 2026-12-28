@@ -1,4 +1,4 @@
-# Written by iNiR from the theme on every colour change; edits here are lost. Your own: config.d/90-user-extra.toml.
+# Written by Rio from the theme on every colour change; edits here are lost. Your own: config.d/90-user-extra.toml.
 
 [colors]
 background = "${surface_container_FF}"

@@ -157,7 +157,7 @@ install_void_ydotool() {
 # deps.toml recipe names.
 provider_missioncenter() { install_user_missioncenter "$@"; }
 provider_ydotool() { install_void_ydotool "$@"; }
-# The OCR packages call their program tesseract-ocr; iNiR and doctor call tesseract. Alone (setup provider),
+# The OCR packages call their program tesseract-ocr; Rio and doctor call tesseract. Alone (setup provider),
 # it installs the vertical models the install path installs.
 provider_ocr-vertical-models() {
   configure_void_tesseract_command || return 1

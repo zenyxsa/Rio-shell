@@ -1,5 +1,5 @@
-# Meta-package: registers iNiR dependencies with pacman
-# Purpose: prevents "clean orphans" from removing iNiR's deps
+# Meta-package: registers Rio dependencies with pacman
+# Purpose: prevents "clean orphans" from removing Rio's deps
 # This package contains no files — it only declares dependencies.
 #
 # Built and installed automatically by ./setup install.
@@ -8,7 +8,7 @@
 pkgname=inir-deps
 pkgver=3.2.1
 pkgrel=2
-pkgdesc='iNiR desktop shell - dependency tracker (meta-package)'
+pkgdesc='Rio desktop shell - dependency tracker (meta-package)'
 url='https://github.com/zenyxsa/Rio-Shell'
 arch=(any)
 license=('GPL-3.0-only')

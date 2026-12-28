@@ -1,5 +1,5 @@
-// iNiR SDDM: picks the look theme.conf names. inir-accel sddm-sync writes it from lock.loginScreen (Classic, or the
-// look a family declares: iRiS, Waffle) and lock.loginStyle (iRiS's Cover, Frame or Lens), so switching needs no
+// Rio SDDM: picks the look theme.conf names. inir-accel sddm-sync writes it from lock.loginScreen (Classic, or the
+// look a family declares: Rio, Waffle) and lock.loginStyle (Rio's Cover, Frame or Lens), so switching needs no
 // root: this directory belongs to the user who installed it. A look this theme lacks shows Classic.
 import QtQuick 2.15
 import SddmComponents 2.0

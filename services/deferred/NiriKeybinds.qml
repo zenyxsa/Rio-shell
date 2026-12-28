@@ -12,7 +12,7 @@ import "../UmbrielModel.js" as UmbrielModel
 import "../UmbrielToml.js" as Toml
 
 /**
- * Keybinds for Niri compositor with iNiR shell.
+ * Keybinds for Niri compositor with Rio shell.
  * Dynamically parses user's ~/.config/niri/config.kdl
  * Falls back to defaults if parsing fails.
  *
@@ -119,7 +119,7 @@ Singleton {
     }
 
     // Rin's words where they name something else than Umbriel's.
-    readonly property var _rinNames: ({ "overview-toggle": "iNiR overview", "toggle-overview": "iNiR overview",
+    readonly property var _rinNames: ({ "overview-toggle": "Rio overview", "toggle-overview": "Rio overview",
         "quit": "Quit Rin", "session-quit": "Quit Rin", "window-switcher": "Next window", "window-switcher-back": "Previous window" })
     // Rin's [binds] read as Umbriel's [keybinds]: the same lines, only the table's name differs.
     function _rinText(text: string): string {
@@ -130,7 +130,7 @@ Singleton {
     function _readRinBinds(): void {
         const files = CompositorConfig.rinBindFiles ?? []
         const below = files.filter(file => file.path !== CompositorConfig.rinBindsOwn).map(file => root._rinText(file.text))
-        // With no file Rin runs its own keys; the first change puts iNiR's in, so those are shown.
+        // With no file Rin runs its own keys; the first change puts Rio's in, so those are shown.
         root._rinBelow = below.length > 0 ? below : [root._rinText(rinShippedBinds.text())]
         const shown = files.length > 0 ? files.map(file => root._rinText(file.text)) : root._rinBelow
         const list = UmbrielModel.bindListFrom(shown, root._rinNames)
@@ -148,7 +148,7 @@ Singleton {
         printErrors: false
         onLoaded: if (CompositorConfig.rinBindsRead) root._readRinBinds()
     }
-    // Rin takes any file of the folder at once; iNiR reads them again when they are shown (Settings reads them as it
+    // Rin takes any file of the folder at once; Rio reads them again when they are shown (Settings reads them as it
     // opens), and on a save to the two files people edit.
     Connections {
         target: GlobalStates
@@ -223,7 +223,7 @@ Singleton {
         }
         return out
     }
-    // Is this key set by a file under Settings' own (iNiR's 70 or the person's 90)? Removing it then needs "".
+    // Is this key set by a file under Settings' own (Rio's 70 or the person's 90)? Removing it then needs "".
     function _bindBelow(keyCombo: string): bool {
         const texts = root.rin ? root._rinBelow : [umbrielBinds.text(), umbrielUserBinds.text()]
         return UmbrielModel.bindListFrom(texts).binds.some(bind => bind.key_combo === keyCombo)
@@ -269,11 +269,11 @@ Singleton {
         }
     }
 
-    // The binds iNiR ships, what a key goes back to: Niri's read from `defaults/niri` as a person's config would be,
-    // Umbriel's from the files under Settings' own (iNiR's 70 and the person's 90).
+    // The binds Rio ships, what a key goes back to: Niri's read from `defaults/niri` as a person's config would be,
+    // Umbriel's from the files under Settings' own (Rio's 70 and the person's 90).
     property var shippedBinds: []
     // Several keys changed as one, one write after another (Niri's file takes one at a time): `{ combo, action, options }`
-    // gives a key that bind, `{ combo, action: "" }` frees it, `{ combo, shipped: true }` puts back what iNiR's files say.
+    // gives a key that bind, `{ combo, action: "" }` frees it, `{ combo, shipped: true }` puts back what Rio's files say.
     // Settings keeps them in its own history; nothing here offers Undo.
     property var _steps: []
     function applyBinds(steps: var): void {
@@ -408,7 +408,7 @@ Singleton {
         }
     }
 
-    // niri-config reads `$XDG_CONFIG_HOME/niri`: pointed at the shell's defaults it reads iNiR's binds as shipped.
+    // niri-config reads `$XDG_CONFIG_HOME/niri`: pointed at the shell's defaults it reads Rio's binds as shipped.
     Process {
         id: shippedBindsLoader
         command: [root.accelRun, "niri-config", "get-binds"]
@@ -585,10 +585,10 @@ Singleton {
             ]}]
         },
         {
-            name: "iNiR Shell",
+            name: "Rio Shell",
             children: [{ keybinds: [
-                { mods: ["Super"], key: "Space", comment: "iNiR Overview" },
-                { mods: ["Super"], key: "G", comment: "iNiR Overlay" },
+                { mods: ["Super"], key: "Space", comment: "Rio Overview" },
+                { mods: ["Super"], key: "G", comment: "Rio Overlay" },
                 { mods: ["Super"], key: "V", comment: "Clipboard" },
                 { mods: ["Super"], key: "Comma", comment: "Settings" },
                 { mods: ["Super"], key: "Slash", comment: "Cheatsheet" },

@@ -14,13 +14,13 @@ IconToolbarButton {
     property string tooltipPosition: "bottom"
     property bool compact: false
     property bool primary: false
-    // In iRiS: a button with a quiet plate of its own (Add widgets), or one that sits inside a quiet pill (the tools).
+    // In Rio: a button with a quiet plate of its own (Add widgets), or one that sits inside a quiet pill (the tools).
     property bool plate: false
     property bool inPill: false
     // The +/- that appears over a tile on hover; search results act on the widget instead.
     property bool badge: true
     readonly property bool showLabel: !compact && label.length > 0
-    // iRiS draws edit controls in the Island's material: quiet translucent
+    // Rio draws edit controls in the Island's material: quiet translucent
     // states on black, the accent reserved for the one committing action.
     readonly property var look: DesktopWidgetLook.look
     readonly property bool tinted: root.look.tintedKeys

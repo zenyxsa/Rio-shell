@@ -4,7 +4,7 @@ import QtQuick
 import qs
 import qs.modules.common
 import qs.modules.common.widgets
-// A widget's mark at the head of its quick controls. iRiS: the category-tint squircle with a white
+// A widget's mark at the head of its quick controls. Rio: the category-tint squircle with a white
 // glyph (its identity grammar); the ii family: the Global Style's tonal container.
 Rectangle {
     id: root

@@ -146,7 +146,7 @@ if (CompositorService.isHyprland) { /* hyprland-only */ }
 
 ### Distribution Guards
 
-iNiR runs on Arch, Fedora, Debian, Void and Nix. Support for one never changes what the others run: check what the
+Rio runs on Arch, Fedora, Debian, Void and Nix. Support for one never changes what the others run: check what the
 host has (`/run/systemd/system`, `command -v`), never the distro's name, and keep the existing path beside yours.
 Power actions go through `Session.powerAction`, package updates through `PackageSearch`.
 
@@ -210,7 +210,7 @@ Always update these together:
 
 ## Config changes
 
-There are no migrations. When a key or file changes, read the old one as a fallback, or have the update set it right in place (`repair_update_owned_state` in `setup`): safe to run on every update, and only on what iNiR wrote.
+There are no migrations. When a key or file changes, read the old one as a fallback, or have the update set it right in place (`repair_update_owned_state` in `setup`): safe to run on every update, and only on what Rio wrote.
 
 ## Translations
 
@@ -223,10 +223,10 @@ There are no migrations. When a key or file changes, read the old one as a fallb
 Using AI tools to write code is fine: shipping their output untested is
 not. Before opening a PR:
 
-- Run your change on a real iNiR setup and exercise the exact flow you
+- Run your change on a real Rio setup and exercise the exact flow you
   touched. "It looks right" is not testing.
 - Describe in the PR what you ran and what you observed.
-- No invented APIs: every Quickshell/iNiR API you call must exist. Check
+- No invented APIs: every Quickshell/Rio API you call must exist. Check
   existing code or the [Quickshell docs](https://quickshell.org/docs/).
 - No drive-by reformatting, file restructuring, or boilerplate comments
   around code you did not change.
@@ -239,7 +239,7 @@ PRs with no evidence of real testing may be closed without detailed review.
 
 ## License
 
-iNiR is GPL-3.0 with the additional terms in [NOTICE](../NOTICE): keep the credit, don't pass the work off
+Rio is GPL-3.0 with the additional terms in [NOTICE](../NOTICE): keep the credit, don't pass the work off
 as yours, and the names and logos aren't included. By contributing you license your work under GPL-3.0
 and accept that those same terms apply to it. You keep your authorship; it shows in the history.
 

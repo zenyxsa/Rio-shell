@@ -23,7 +23,7 @@ Material: the grid shows up to three coloured dots per day. Click a day to see i
 
 Waffle: click a day in the notification centre to see its events under the grid.
 
-External events show their calendar's name and colour. You cannot edit them in iNiR.
+External events show their calendar's name and colour. You cannot edit them in Rio.
 
 ## Privacy
 

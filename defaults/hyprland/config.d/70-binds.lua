@@ -4,13 +4,13 @@
 -- Docs: https://wiki.hypr.land/configuring/core/binds/
 --       https://wiki.hypr.land/configuring/core/dispatchers/
 --
--- iNiR's shell keys are the same as on Niri; window keys follow the layout of
--- the workspace in front (see 20-layout.lua). iNiR's own actions go through
+-- Rio's shell keys are the same as on Niri; window keys follow the layout of
+-- the workspace in front (see 20-layout.lua). Rio's own actions go through
 -- `inir <target> <function>`; `inir --help` lists them. Rebind or remove a key
 -- in 90-user-extra.lua:
 --   hl.unbind("SUPER + T")
 --   hl.bind("SUPER + T", hl.dsp.exec_cmd("kitty"), { description = "Apps: Terminal" })
--- iNiR's cheatsheet (Mod+/) shows each bind by its description,
+-- Rio's cheatsheet (Mod+/) shows each bind by its description,
 -- "Section: what it does".
 --
 -- What the layout keys do:
@@ -76,15 +76,15 @@ end
 local hold = { locked = true, repeating = true }
 
 section = "System"
-bind("Mod + Tab", inir("overview toggle"), "iNiR overview")
+bind("Mod + Tab", inir("overview toggle"), "Rio overview")
 bind("Mod + SHIFT + E", inir("session toggle"), "Power menu")
 bind("Mod + SHIFT + O", function()
     hl.timer(function() hl.dispatch(hl.dsp.dpms({ action = "off" })) end, { timeout = 500, type = "oneshot" })
 end, "Turn screens off")
 
-section = "iNiR shell"
-bind("SUPER + G", inir("overlay toggle"), "iNiR overlay")
-bind("Mod + space", inir("overview toggle"), "iNiR overview")
+section = "Rio shell"
+bind("SUPER + G", inir("overlay toggle"), "Rio overlay")
+bind("Mod + space", inir("overview toggle"), "Rio overview")
 bind("Mod + V", inir("clipboard toggle"), "Clipboard")
 bind("Mod + ALT + L", inir("lock activate"), "Lock screen", { locked = true })
 bind("Mod + CTRL + SHIFT + L", inir("lock focus"), "Focus the lock screen", { locked = true })

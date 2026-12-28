@@ -47,7 +47,7 @@ Window {
         ? Qt.FramelessWindowHint
         : (Qt.FramelessWindowHint | Qt.WindowTransparentForInput)
 
-    // Passive web wallpapers live below iNiR's desktop surface so widgets and
+    // Passive web wallpapers live below Rio's desktop surface so widgets and
     // desktop items stay usable. Explicit interactive mode moves above that
     // surface and owns desktop input while the user is playing.
     LayerShell.Window.scope: "inir:web-wallpaper"

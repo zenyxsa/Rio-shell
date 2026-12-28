@@ -16,7 +16,7 @@ AbstractBackgroundWidget {
 
     configEntryName: "visualizer"
 
-    // Under an iRiS Design that prints this widget (AIRISU), the print is its face; elsewhere it draws itself.
+    // Under an Rio Design that prints this widget (AIRISU), the print is its face; elsewhere it draws itself.
     printPart: "widgetVisualizer"
     printKey: "visualizer"
     // What a print reads: the spectrum, whether it is moving, and its ceiling.
@@ -41,7 +41,7 @@ AbstractBackgroundWidget {
     semanticPaletteQuickControls: root.paletteMode === "accent"
         || root.paletteMode === "primary"
     readonly property var spectrumPalette: {
-        // iRiS draws its widgets from one solved palette; Cava's colours are Material's.
+        // Rio draws its widgets from one solved palette; Cava's colours are Material's.
         if (root.paletteMode === "accent" || (root.familyDesign && root.paletteMode === "cava"))
             return [root.widgetAccentVisible, root.widgetAccent2Visible, root.widgetAccent3Visible]
         if (root.paletteMode === "primary")

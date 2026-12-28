@@ -1,4 +1,4 @@
-# Robust update system for iNiR
+# Robust update system for Rio
 # This script is meant to be sourced.
 
 # shellcheck shell=bash

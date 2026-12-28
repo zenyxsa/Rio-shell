@@ -16,7 +16,7 @@ What works on Void Linux and how far it was checked. A capability counts as supp
 | Screenshots | XBPS `grim`, `slurp`, `swappy`, `wl-clipboard`, `jq` | VM |
 | Screen recording | GPU Screen Recorder (repository or pinned source provider), `ffmpeg`, PipeWire | Physical GPU required; not yet reverified on Void |
 | Clipboard history and paste | XBPS `wl-clipboard`, `cliphist`; pinned ydotool | VM. Superpaste was not tested on its own |
-| Cloudflare WARP | Pinned upstream package, run as an iNiR runit service | VM for install, daemon, socket, version and logging. Account registration, connection and trace are pending |
+| Cloudflare WARP | Pinned upstream package, run as an Rio runit service | VM for install, daemon, socket, version and logging. Account registration, connection and trace are pending |
 | Mission Center | Flathub `io.missioncenter.MissionCenter` | VM |
 | OCR | XBPS Tesseract language packages, pinned vertical models | VM |
 | Themes, icons and cursors | Pinned adw-gtk3, WhiteSur and Capitaine | VM |
@@ -36,4 +36,4 @@ What works on Void Linux and how far it was checked. A capability counts as supp
 - Install and update add `/etc/runit/core-services/90-inir-elogind.sh`, which mounts elogind's `/run/user` and
   `/run/systemd` at boot. Without it, when D-Bus starts elogind before its own service does, the service mounts an
   empty `/run/user` over it, hides your runtime directory, and the login hangs.
-- An XBPS package for iNiR is out of scope for now.
+- An XBPS package for Rio is out of scope for now.

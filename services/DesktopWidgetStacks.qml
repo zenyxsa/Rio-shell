@@ -9,7 +9,7 @@ import qs
 import qs.modules.common
 
 /**
- * DesktopWidgetStacks - iRiS widget stacks: several widgets sharing one place, one page shown at a time.
+ * DesktopWidgetStacks - Rio widget stacks: several widgets sharing one place, one page shown at a time.
  *
  * A stack is a list of widget keys in `background.widgets.stacks`. The widgets stay what they are; the
  * stack owns what must be one for all of them (place, size class, material, corners, lock), kept in
@@ -35,7 +35,7 @@ Singleton {
     onJayGeometryDemandChanged: CompositorService.setJayGeometryConsumer("widgetStacks", root.jayGeometryDemand)
 
     // Stacks are a family's own faces, so they live while every widget wears them: its face or another design its
-    // faces draw (`faces` in `widgetDesign`: Prism in iRiS), whose pages turn in the same face (11-08: under Prism a
+    // faces draw (`faces` in `widgetDesign`: Prism in Rio), whose pages turn in the same face (11-08: under Prism a
     // widget dropped on another was pushed aside).
     readonly property var _design: Plugins.manifests[Plugins.active]?.widgetDesign ?? ({})
     readonly property bool familySupportsStacks: Boolean(root._design.face)
@@ -541,19 +541,19 @@ Singleton {
         })
     }
 
-    /// iRiS widget stacks: several desktop widgets sharing one place, one page shown at a time. Service:
-    /// `services/DesktopWidgetStacks.qml`. Applies while the widgets wear the iRiS design.
+    /// Rio widget stacks: several desktop widgets sharing one place, one page shown at a time. Service:
+    /// `services/DesktopWidgetStacks.qml`. Applies while the widgets wear the Rio design.
     IpcHandler {
         target: "widgetStacks"
 
         /// Returns JSON: whether stacks are live, each stack's id, pages in order, rotation, interval, the size
         /// classes all its pages share and the page shown on each output
         function status(): string { return root.describe() }
-        /// Stack two or more iRiS widgets joined with `+` (`weather+monthCalendar`); the first one's place and size
+        /// Stack two or more Rio widgets joined with `+` (`weather+monthCalendar`); the first one's place and size
         /// become the stack's
         function create(widgets: string): string {
             const id = root.create(widgets.split("+").map(name => name.trim()).filter(name => name.length > 0))
-            return id.length > 0 ? id : "needs two or more iRiS widgets on the desktop that are not in a stack"
+            return id.length > 0 ? id : "needs two or more Rio widgets on the desktop that are not in a stack"
         }
         /// Add a widget as the last page
         function add(stack: string, widget: string): string {

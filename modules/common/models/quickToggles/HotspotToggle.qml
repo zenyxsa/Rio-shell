@@ -20,7 +20,7 @@ import Quickshell.Io
  * Status is verified by parsing the active connection list, not just exit codes.
  *
  * Config keys read:
- *   hotspot.ssid     — broadcast network name (default: "iNiR Hotspot")
+ *   hotspot.ssid     — broadcast network name (default: "Rio Hotspot")
  *   hotspot.password — WPA2 passphrase generated during installation
  *   hotspot.band     — "bg" (2.4GHz) or "a" (5GHz) (default: "bg")
  */

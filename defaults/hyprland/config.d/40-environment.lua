@@ -2,7 +2,7 @@
 -- 40 — Environment variables
 -- ─────────────────────────────────────────────────────────────────────────────
 -- Set for every process Hyprland starts (startup, keybinds). They do not reach
--- TTY/SSH sessions: iNiR's setup writes those into your shell's config.
+-- TTY/SSH sessions: Rio's setup writes those into your shell's config.
 -- ─────────────────────────────────────────────────────────────────────────────
 
 -- Use Plasma's app-menu prefix so kbuildsycoca6 indexes .desktop files and
@@ -14,7 +14,7 @@ hl.env("QT_QPA_PLATFORM", "wayland")
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 
 -- Qt theming: "kde" reads colours from kdeglobals (plasma-integration);
--- without it iNiR's setup writes "qt6ct" here.
+-- without it Rio's setup writes "qt6ct" here.
 hl.env("QT_QPA_PLATFORMTHEME", "kde")
 hl.env("QT_STYLE_OVERRIDE", "Darkly")
 

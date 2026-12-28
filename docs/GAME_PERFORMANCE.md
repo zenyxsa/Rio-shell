@@ -9,7 +9,7 @@ The Game performance panel shows the game you are playing: its FPS and frametime
 
 ## Get FPS and frametime
 
-FPS comes from MangoHud, not from iNiR, so install MangoHud with your package manager and start the game through it. On Arch that is `sudo pacman -S mangohud`, plus `lib32-mangohud` for 32-bit games.
+FPS comes from MangoHud, not from Rio, so install MangoHud with your package manager and start the game through it. On Arch that is `sudo pacman -S mangohud`, plus `lib32-mangohud` for 32-bit games.
 
 - For a Steam game, add `mangohud %command%` to its launch options.
 - For a Proton game, add `MANGOHUD=1 %command%` instead.
@@ -18,7 +18,7 @@ Keep any options the game already has after `%command%`, then restart the game. 
 
 Until MangoHud writes a log, the panel says what is missing: MangoHud is not installed, MangoHud logging is not active, or it asks you to launch the game with MangoHud logging. It shows `--` for values the game does not report, rather than a guess.
 
-iNiR has no control for MangoHud's log. Set `autostart_log=1` and `output_folder=~/.local/state/quickshell/user/mangohud` in `~/.config/MangoHud/MangoHud.conf`.
+Rio has no control for MangoHud's log. Set `autostart_log=1` and `output_folder=~/.local/state/quickshell/user/mangohud` in `~/.config/MangoHud/MangoHud.conf`.
 
 ## Change the view
 

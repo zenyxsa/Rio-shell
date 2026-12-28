@@ -5,7 +5,7 @@
 --       https://wiki.hypr.land/configuring/core/binds/keyboard-layouts/
 --       https://wiki.hypr.land/configuring/core/binds/gestures/
 --
--- Your keyboard layout comes from Niri when iNiR finds it there
+-- Your keyboard layout comes from Niri when Rio finds it there
 -- (60-from-niri.lua) and from Settings, Keyboard; set it here otherwise.
 -- ─────────────────────────────────────────────────────────────────────────────
 

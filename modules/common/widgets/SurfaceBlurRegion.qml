@@ -4,7 +4,7 @@ import QtQuick
 import Quickshell
 
 // Wayland background-effect accepts integer regions, unlike the antialiased
-// scene graph. Keep the binary boundary under the painted edge (as iRiS does).
+// scene graph. Keep the binary boundary under the painted edge (as Rio does).
 // The item follows the plate and every ancestor transform via Region.item.
 Region {
     id: root

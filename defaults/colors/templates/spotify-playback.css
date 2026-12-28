@@ -1,4 +1,4 @@
-/* === iNiR playback controls fix - auto-generated === */
+/* === Rio playback controls fix - auto-generated === */
 .main-playbackBar__slider,
 .playback-bar__progress-time-elapsed,
 .main-playbackBar__slider::before {
@@ -22,4 +22,4 @@
 .progress-bar__bg {
   background-color: rgba(${rgb_on_surface_variant}, 0.3) !important;
 }
-/* === end iNiR playback controls fix === */
+/* === end Rio playback controls fix === */

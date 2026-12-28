@@ -41,7 +41,7 @@ JsonAdapter {
     }
 
     property JsonObject mascot: JsonObject {
-        property bool enable: false // Show the iNiR mascot illustration across shell surfaces (empty states, About, etc.)
+        property bool enable: false // Show the Rio mascot illustration across shell surfaces (empty states, About, etc.)
         property JsonObject surfaces: JsonObject {
             // Where the static mascot may appear; each maps to a group of placements
             property bool emptyStates: true // Notifications, clipboard, todo, media, calendar, wallpapers, search results
@@ -517,7 +517,7 @@ JsonAdapter {
             // Which widgets each family has out: [{ family, widgets: { key: bool } }], over every widget's own `enable`.
             property list<var> familyEnables: []
             property int familyDesktops: 0 // The last step of ConfigMigrations' family desktops this file took
-            // iRiS widget stacks: [{ id, members: [widget keys], rotate, interval (seconds) }].
+            // Rio widget stacks: [{ id, members: [widget keys], rotate, interval (seconds) }].
             // A stack's place and look live in outputOverrides under "stack:<id>".
             property list<var> stacks: []
             property JsonObject clock: JsonObject {
@@ -1905,7 +1905,7 @@ JsonAdapter {
             property bool requirePasswordToPower: false
         }
         property string loginScreen: "auto" // SDDM look: "auto" (the family's own, plugin.json `loginScreen`, else classic), "classic" or a family's look
-        property string loginStyle: "lens" // the iRiS login's composition: "cover", "frame" or "lens"
+        property string loginStyle: "lens" // the Rio login's composition: "cover", "frame" or "lens"
         property var loginDesigns: ({}) // explicitly applied greeter layouts
         property var loginDrafts: ({}) // private preview drafts, not exported
         property list<var> loginPresets: [] // named login layouts
@@ -2295,7 +2295,7 @@ JsonAdapter {
     }
 
     property JsonObject shelf: JsonObject {
-        property bool enable: true // what you copied, shot and dropped (iRiS shows it on the Island)
+        property bool enable: true // what you copied, shot and dropped (Rio shows it on the Island)
         property int length: 24
         property bool images: true
         property bool clearOnLogout: false
@@ -2569,7 +2569,7 @@ JsonAdapter {
     property JsonObject wallhaven: JsonObject {
         // Enable/disable the Wallpapers tab in the left sidebar
         property bool enable: true
-        // The online sources the Material, Waffle and NiHiL pickers list ("live" is MotionBGs, as in iRiS)
+        // The online sources the Material, Waffle and NiHiL pickers list ("live" is MotionBGs, as in Rio)
         property list<string> sources: ["wallhaven", "live"]
         // Default page size for API search
         property int limit: 24

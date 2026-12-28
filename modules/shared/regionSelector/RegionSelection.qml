@@ -675,7 +675,7 @@ PanelWindow {
 
                 readonly property bool useWaffle: Config.options?.panelFamily === "waffle"
 
-                // Position: waffle = top center, material and iRiS = bottom center
+                // Position: waffle = top center, material and Rio = bottom center
                 readonly property real restTopMargin: 16 + (root.shellInsets.top ?? 0)
                 readonly property real restBottomMargin: 8 + (root.shellInsets.bottom ?? 0)
 

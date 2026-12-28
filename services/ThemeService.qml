@@ -65,7 +65,7 @@ Singleton {
         termBackgroundBrightness: terminalAdjCfg?.backgroundBrightness ?? 0.5,
         softenColors: Config.options?.appearance?.softenColors ?? true,
         autoDarkLightMode: wallpaperThemingCfg?.autoDarkLightMode ?? false,
-        // Light schemes by another name (iRiS's ink) regenerate nothing.
+        // Light schemes by another name (Rio's ink) regenerate nothing.
         familyScheme: ["auto", "dark"].includes(root.familySchemeChoice) ? root.familySchemeChoice : "light",
         preferredDarkMode: root.familySchemeChoice === "auto" && !(wallpaperThemingCfg?.autoDarkLightMode ?? false)
             ? (Config.options?.appearance?.customTheme?.darkmode ?? true) : null,
@@ -218,7 +218,7 @@ Singleton {
         function list(): string { return root.globalStyles.join(", ") }
     }
 
-    /// The system's light or dark mode, the one the shell and your apps share. With iRiS keeping a scheme (Dark, Ink
+    /// The system's light or dark mode, the one the shell and your apps share. With Rio keeping a scheme (Dark, Ink
     /// or Light), `set` moves that scheme too.
     ///
     /// ```kdl
@@ -235,7 +235,7 @@ Singleton {
             else if (Appearance.m3colors.darkmode !== (wanted === "dark")) Appearance.toggleDarkMode()
             return wanted
         }
-        /// JSON: the mode in use, the colour theme, the saved choice, whether the wallpaper decides and iRiS's scheme
+        /// JSON: the mode in use, the colour theme, the saved choice, whether the wallpaper decides and Rio's scheme
         function get(): string {
             return JSON.stringify({
                 mode: Appearance.m3colors.darkmode ? "dark" : "light",

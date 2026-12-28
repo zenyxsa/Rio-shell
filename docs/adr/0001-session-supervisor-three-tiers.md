@@ -1,6 +1,6 @@
 # ADR-0001: Session supervisor in non-systemd = three tiers, not a respawn loop
 
-On distros without a usable systemd user manager (default Void/runit), iNiR
+On distros without a usable systemd user manager (default Void/runit), Rio
 loses the `Restart=on-failure` supervision of `inir.service`. We chose a
 three-tier session supervisor instead of (a) a respawn loop in
 `spawn-sh-at-startup` — rejected because `inir run --session` does `exec qs`,

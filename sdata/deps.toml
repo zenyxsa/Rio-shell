@@ -1,4 +1,4 @@
-# What iNiR installs, per distro. The bash installers (sdata/dist-*/install-deps.sh)
+# What Rio installs, per distro. The bash installers (sdata/dist-*/install-deps.sh)
 # and the inir binary read the same table; a test keeps it equal to what those
 # scripts install.
 #

@@ -1,4 +1,4 @@
-# Install dependencies for iNiR on Debian/Ubuntu-based systems
+# Install dependencies for Rio on Debian/Ubuntu-based systems
 # This script is meant to be sourced, not run directly.
 
 # shellcheck shell=bash
@@ -105,7 +105,7 @@ if [[ -n "${ONLY_MISSING_DEPS:-}" ]]; then
   fi
 
   # Providers which are not native apt packages. Mission Center intentionally
-  # uses Flatpak on Debian; expose a host wrapper because iNiR's launcher and
+  # uses Flatpak on Debian; expose a host wrapper because Rio's launcher and
   # Doctor work with executable commands, not desktop-file-only Flatpak apps.
   if [[ " ${_deb_special_cmds[*]} " == *" missioncenter " ]] && ! command -v missioncenter &>/dev/null; then
     sudo apt install $installflags flatpak >/dev/null 2>&1 || true
@@ -178,12 +178,12 @@ fi
 #####################################################################################
 # Version warnings
 #####################################################################################
-# iNiR needs Qt 6.9 or newer (QtQuick.Effects shadows, typed nested functions); Quickshell itself
+# Rio needs Qt 6.9 or newer (QtQuick.Effects shadows, typed nested functions); Quickshell itself
 # needs 6.6. Stop early instead of failing after a long source build.
 if $IS_UBUNTU; then
   case "$UBUNTU_VERSION" in
     2[0-4].*|25.04)
-      log_error "Ubuntu ${UBUNTU_VERSION} ships Qt older than 6.9, which iNiR needs. Use Ubuntu 26.04 LTS or newer."
+      log_error "Ubuntu ${UBUNTU_VERSION} ships Qt older than 6.9, which Rio needs. Use Ubuntu 26.04 LTS or newer."
       exit 1
       ;;
   esac
@@ -192,11 +192,11 @@ fi
 if $IS_DEBIAN; then
   case "$DEBIAN_VERSION" in
     12*|11*|10*|9*)
-      log_error "Debian ${DEBIAN_VERSION} ships Qt older than 6.9, which iNiR needs. Use Debian 14 (forky) or testing."
+      log_error "Debian ${DEBIAN_VERSION} ships Qt older than 6.9, which Rio needs. Use Debian 14 (forky) or testing."
       exit 1
       ;;
     13*)
-      log_warning "Debian 13 ships Qt 6.8; iNiR needs 6.9. Some surfaces may not load until Qt 6.9 is available (testing or backports)."
+      log_warning "Debian 13 ships Qt 6.8; Rio needs 6.9. Some surfaces may not load until Qt 6.9 is available (testing or backports)."
       ;;
   esac
 fi

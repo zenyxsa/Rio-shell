@@ -1,21 +1,21 @@
 # Rin settings (~/.config/rin)
 
 Rin, the compositor, reads the TOML files here and applies each change on save.
-iNiR writes most of them. Edit only the files marked "you".
+Rio writes most of them. Edit only the files marked "you".
 
 | File | Written by | What it sets |
 |---|---|---|
 | binds.d/70-rio.toml | Rio Shell, at each login | Rio Shell's keys and hot corners. Do not edit: a login replaces it. |
 | binds.d/90-user.toml | you | Your keys. A key here replaces the same key in 70-rio.toml. |
-| binds.d/95-settings.toml | iNiR Settings > Keybinds | Keys changed in Settings. They win over the files before. |
+| binds.d/95-settings.toml | Rio Settings > Keybinds | Keys changed in Settings. They win over the files before. |
 | rules.d/30-rio.toml | Rio Shell, at each login | Default window rules. Do not edit: a login replaces it. |
-| rules.d/90-settings.toml | iNiR Settings > Window rules | Your per-app rules. |
-| rin.windows.toml | iNiR Settings > Windows | Layout, gaps, corners, snap, overview layout, tearing. |
-| rin.appearance.toml | iNiR Settings | Blur, blur radius, glass or liquid background. |
-| rin.animation.toml | iNiR Settings | Animations on or off. |
-| rin.pointer.toml | iNiR Settings | Mouse, touchpad, cursor theme and size. |
-| rin.ime.toml | iNiR Settings | Keyboard layouts and options. |
-| rin.displays.toml | iNiR Settings > Displays | Mode, position, scale, VRR, HDR per display. |
+| rules.d/90-settings.toml | Rio Settings > Window rules | Your per-app rules. |
+| rin.windows.toml | Rio Settings > Windows | Layout, gaps, corners, snap, overview layout, tearing. |
+| rin.appearance.toml | Rio Settings | Blur, blur radius, glass or liquid background. |
+| rin.animation.toml | Rio Settings | Animations on or off. |
+| rin.pointer.toml | Rio Settings | Mouse, touchpad, cursor theme and size. |
+| rin.ime.toml | Rio Settings | Keyboard layouts and options. |
+| rin.displays.toml | Rio Settings > Displays | Mode, position, scale, VRR, HDR per display. |
 | rin.network.toml | you | Proxy. |
 
 Rin reads no other file here.
@@ -42,7 +42,7 @@ Rin reads no other file here.
 
 Rin also takes Niri's spelling of each action (focus-column-left for window-focus-left).
 
-- Programs: spawn ARGV, spawn-sh LINE, terminal, shell TARGET FUNCTION (calls iNiR: "shell overview toggle")
+- Programs: spawn ARGV, spawn-sh LINE, terminal, shell TARGET FUNCTION (calls Rio: "shell overview toggle")
 - Session: session-quit, switch-vt N, dpms-off, dpms-on, toggle-keyboard-shortcuts-inhibit
 - Windows: window-close, window-minimize, window-toggle-fullscreen, window-toggle-maximize,
   window-toggle-floating, switch-focus-between-floating-and-tiling
@@ -58,7 +58,7 @@ Rin also takes Niri's spelling of each action (focus-column-left for window-focu
 - Overview: overview-toggle, overview-open, overview-close, overview-layout-next,
   overview-layout expose|workspaces|grid|carousel
 - Switcher: window-switcher, window-switcher-back
-- iNiR panels: toggle-launcher, toggle-control-center, toggle-notifications, toggle-assistant,
+- Rio panels: toggle-launcher, toggle-control-center, toggle-notifications, toggle-assistant,
   toggle-session-menu, toggle-keyboard, clipboard-history, screenshot-screen, screenshot-region,
   record-region, color-picker, lock-screen
 - Keyboard: keyboard-layout-next, keyboard-layout-prev, switch-layout next|prev|N

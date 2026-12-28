@@ -8,7 +8,7 @@ import qs.modules.shared.background.widgets
 AbstractBackgroundWidget {
     id: root
     configEntryName: "editorial"
-    // Under an iRiS Design that prints this widget (AIRISU), the print is its face; elsewhere it draws itself.
+    // Under an Rio Design that prints this widget (AIRISU), the print is its face; elsewhere it draws itself.
     printPart: "widgetEditorial"
     printKey: "editorial"
     resizeMinWidth: 180

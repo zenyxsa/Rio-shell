@@ -1,4 +1,4 @@
-# iNiR theming template configuration
+# Rio theming template configuration
 #
 # Templates are rendered by inir-accel material-colors (--render-templates flag).
 # The native pipeline generates Material You colors and renders templates.

@@ -1,4 +1,4 @@
-# Package installation functions for iNiR
+# Package installation functions for Rio
 # This is NOT a script for execution, but for loading functions
 # Shared across all distros
 
@@ -26,7 +26,7 @@ _show_privilege_instructions() {
     echo "" >&2
     echo -e "${STY_CYAN}Recommended solutions:${STY_RST}" >&2
     echo "  1. Run it from a terminal, so sudo can ask for your password," >&2
-    echo "     or with the iNiR shell running, which answers password prompts" >&2
+    echo "     or with the Rio shell running, which answers password prompts" >&2
     echo "" >&2
     echo "  2. Configure sudo with passwordless NOPASSWD (quick fix):" >&2
     echo "     sudo visudo" >&2
@@ -353,9 +353,9 @@ ytdlp_build() {
 install-ytdlp(){
   local dir asset tag have base tmp
   dir="$(ytdlp_dir)"
-  # NixOS runs no foreign builds (no FHS loader): the system's yt-dlp (the iNiR package brings it) takes that place
+  # NixOS runs no foreign builds (no FHS loader): the system's yt-dlp (the Rio package brings it) takes that place
   if [[ -e /etc/NIXOS ]]; then
-    have="$(command -v yt-dlp 2>/dev/null)" || { log_warning "YT Music needs yt-dlp; the iNiR package brings it"; return 1; }
+    have="$(command -v yt-dlp 2>/dev/null)" || { log_warning "YT Music needs yt-dlp; the Rio package brings it"; return 1; }
     mkdir -p "$dir" && ln -sfn "$have" "$dir/yt-dlp" && rm -rf "$dir/_internal"
     return
   fi
