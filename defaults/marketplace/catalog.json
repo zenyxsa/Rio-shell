@@ -228,7 +228,7 @@
           "note": "Bundled locally with zero upstream mascot pack fetches."
         }
       ],
-      "shot": "assets/marketplace/rio-mascot.png"
+      "shot": "assets/marketplace/rio-mascot.jpg"
     },
     {
       "id": "rio-example-widget",
@@ -278,7 +278,7 @@
           "note": "Verified working with Rio Shell 3.2.1 CustomWidgets loader."
         }
       ],
-      "shot": "assets/marketplace/rio-example-widget.webp"
+      "shot": "assets/marketplace/rio-example-widget.jpg"
     },
     {
       "id": "rio-washi",
