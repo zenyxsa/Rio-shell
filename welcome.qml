@@ -337,7 +337,7 @@ Scope {
     readonly property var steps: [
         {
             icon: "waving_hand", title: Translation.tr("Welcome"),
-            headline: Translation.tr("Welcome to Rio"),
+            headline: Translation.tr("Welcome to Rio-Shell"),
             subtitle: Translation.tr("Pick the desktop you want to start with. The next steps adapt to it.")
         },
         ...((root.familyWelcome?.steps?.length ?? 0) === 3 ? root.familyWelcome.steps : root.baseSteps),
@@ -403,7 +403,7 @@ Scope {
         if (root._openAfterClose.length > 0) Qt.openUrlExternally(root._openAfterClose)
         else if (root._launchAfterClose.length > 0) ShellExec.inir(root._launchAfterClose)
         else if (root._markFirstRun)
-            Quickshell.execDetached(["notify-send", Translation.tr("Welcome to Rio"), Translation.tr("Press Super+/ for all keyboard shortcuts."), "-a", "Rio"])
+            Quickshell.execDetached(["notify-send", Translation.tr("Welcome to Rio-Shell"), Translation.tr("Press Super+/ for all keyboard shortcuts."), "-a", "Rio-Shell"])
         Qt.quit()
     }
     Connections {
