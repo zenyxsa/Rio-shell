@@ -111,9 +111,16 @@ SERVICE_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
 if [[ -f "$INSTALL_DIR/assets/systemd/rio.service" ]] && command -v systemctl >/dev/null 2>&1; then
     mkdir -p "$SERVICE_DIR"
     cp -a "$INSTALL_DIR/assets/systemd/rio.service" "$SERVICE_DIR/rio.service"
-    # Migrate ExecStart path to ~/.local/bin/inir if /usr/bin/inir is absent.
-    if [[ ! -x /usr/bin/inir && -x "${XDG_BIN_HOME:-$HOME/.local/bin}/inir" ]]; then
-        sed -i "s|/usr/bin/inir|${XDG_BIN_HOME:-$HOME/.local/bin}/inir|g" "$SERVICE_DIR/rio.service"
+    # Migrate ExecStart path to the installed launcher if /usr/bin/inir is absent.
+    if [[ ! -x /usr/bin/inir ]]; then
+        _inir_bin="${XDG_BIN_HOME:-$HOME/.local/bin}/inir"
+        [[ -x "$_inir_bin" ]] || _inir_bin="$(command -v inir 2>/dev/null || true)"
+        [[ -n "$_inir_bin" && -x "$_inir_bin" ]] && sed -i "s|/usr/bin/inir|${_inir_bin}|g" "$SERVICE_DIR/rio.service"
+    fi
+    # Migrate any existing GPU drop-in config from legacy inir.service.d.
+    if [[ -d "$SERVICE_DIR/inir.service.d" ]]; then
+        mkdir -p "$SERVICE_DIR/rio.service.d"
+        cp -rn "$SERVICE_DIR/inir.service.d/." "$SERVICE_DIR/rio.service.d/" 2>/dev/null || true
     fi
     # Migrate away from legacy inir.service (avoid duplicate BusName conflict and double-start).
     rm -f "$SERVICE_DIR/niri.service.wants/inir.service" \

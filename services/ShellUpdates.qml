@@ -536,7 +536,7 @@ Singleton {
     // ─────────────────────────────────────────────────────────────────────────
     // Resume update display after shell restart
     // ─────────────────────────────────────────────────────────────────────────
-    // `setup update` triggers `systemctl --user restart inir.service` as its
+    // `setup update` triggers `systemctl --user restart rio.service` as its
     // last step, killing the shell mid-flow. The new shell instance must
     // detect the prior state from the status file and either clean up
     // (if the final step was reached) or resume polling so the bar indicator

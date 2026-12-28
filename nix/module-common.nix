@@ -1,5 +1,5 @@
-# What the NixOS and Home Manager modules share: the options and the inir.service unit, the same one setup installs
-# on every distro (assets/systemd/inir.service), started by Niri.
+# What the NixOS and Home Manager modules share: the options and the rio.service unit, the same one setup installs
+# on every distro (assets/systemd/rio.service), started by Niri.
 { lib, pkgs }:
 
 {
@@ -58,7 +58,7 @@
     ${builtins.readFile ./leftovers.sh}
   '';
 
-  # The unit as assets/systemd/inir.service states it; the first start after the package moves also brings the
+  # The unit as assets/systemd/rio.service states it; the first start after the package moves also brings the
   # person's copy in step with it (hub families included), so it is given longer than a plain start.
   service = cfg: {
     description = "Rio shell";

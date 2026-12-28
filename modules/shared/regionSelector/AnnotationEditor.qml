@@ -528,7 +528,7 @@ PanelWindow {
                 notify-send "Edit failed" "Could not copy to screenshots folder" -a "Screenshot" -i camera-photo -t 4000;
                 exit 2;
             fi;
-            # Clipboard ownership lives outside inir.service so editing/copying
+            # Clipboard ownership lives outside rio.service so editing/copying
             # never leaves a wl-copy process behind when the shell restarts.
             _clip_helper='${StringUtils.shellSingleQuoteEscape(Directories.inir)}';
             if "$_clip_helper" __clipboard-copy --type image/png < "$_ss" 2>/dev/null && printf '%s' "$_ss" | "$_clip_helper" __clipboard-copy --primary 2>/dev/null; then
