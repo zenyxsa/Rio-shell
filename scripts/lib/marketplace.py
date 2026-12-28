@@ -236,6 +236,7 @@ def _build_item_status(rt: Path, rio_ver: str, item: dict[str, Any], state: dict
         "sourceOffline": False,
         "orphan": False,
         "preview": shot_url,
+        "previewUrl": shot_url,
     })
     return out
 
