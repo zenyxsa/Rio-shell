@@ -8,14 +8,14 @@ import qs.modules.common
 import qs.modules.common.functions
 import qs.services.deferred
 
-// The community hub (github.com/snowarch/inir-hub) as every family's Hub page sees it.
-// `inir hub` (inir-cli) owns the catalogue, downloads, checksums and installs; this service runs it,
-// keeps its last answer, queues actions one at a time and tells the registries that load each
-// kind to look again. Nothing here touches the network on its own: a page asks with refresh().
+// Rio Shell Marketplace (ZenyxSA — https://github.com/zenyxsa/Rio-shell).
+// Backed by scripts/lib/marketplace.py + defaults/marketplace/catalog.json:
+// fully independent, offline-safe, manifest-based, with zero upstream snowarch/inir-hub calls.
 Singleton {
     id: root
 
     readonly property string launcher: Directories.inir
+    readonly property string marketplaceScript: Quickshell.shellDir + "/scripts/lib/marketplace.py"
     // The shell that asks is the one whose version decides what fits.
     readonly property string _runtimeDir: Quickshell.shellDir
 
@@ -26,8 +26,7 @@ Singleton {
     property string inirVersion: ""
     property bool loaded: false
     property bool loading: statusProcess.running
-    // an install from before the inir command (v2.33.0 not yet updated): the hub can't be read until it is
-    readonly property bool cliMissing: root.error.indexOf("needs the inir binary") >= 0
+    readonly property bool cliMissing: false
     property string error: ""
     property real checkedAt: 0
     // Offline the pages keep the last list they had and say so; back online they read it again.
@@ -409,7 +408,7 @@ Singleton {
     }
     Process {
         id: countsProcess
-        command: [root.launcher, "hub", "counts", "--json"]
+        command: ["python3", root.marketplaceScript, "counts", "--json"]
         stdout: StdioCollector {
             id: countsOut
             onStreamFinished: {
@@ -419,7 +418,6 @@ Singleton {
                 } catch (e) {
                     reply = null
                 }
-                // an inir without the verb, or no relay and no last read: the catalogue's counts stay
                 if (reply && reply.items && typeof reply.items === "object")
                     root.liveCounts = reply.items
             }
@@ -427,11 +425,8 @@ Singleton {
     }
     Process {
         id: socialProcess
-        command: [root.launcher, "hub", "social"]
-        onExited: code => {
-            if (code !== 0)
-                console.info("[Hub] votes not published yet, next time:", code)
-        }
+        // Independent marketplace: no external relay publishing.
+        command: ["true"]
     }
 
     // 950, 1.2k, 18k, 2.4M
@@ -467,7 +462,7 @@ Singleton {
         const version = item?.installed || item?.version || ""
         const title = "[" + item.id + "] "
         const detail = [identity, version].filter(Boolean).join(" ")
-        if (repo.toLowerCase() !== "https://github.com/snowarch/inir-hub")
+        if (repo.toLowerCase() !== "https://github.com/zenyxsa/rio-shell")
             return `${repo}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent("Item: " + detail + "\n\n")}`
         const context = [root.inirVersion, Config.options?.panelFamily, CompositorService.compositor].filter(Boolean).join(" · ")
         return `${repo}/issues/new?template=${template}&title=${encodeURIComponent(title)}&item=${encodeURIComponent(detail)}&version=${encodeURIComponent(context)}`
@@ -476,7 +471,7 @@ Singleton {
         const repo = root._repo(item)
         const identity = root._issueItem(item)
         if (!repo || !identity) return []
-        const official = repo.toLowerCase() === "https://github.com/snowarch/inir-hub"
+        const official = repo.toLowerCase() === "https://github.com/zenyxsa/rio-shell"
         const prefixes = { widget: "w", component: "c", design: "d", theme: "t", "iris-theme": "s", webapp: "a", family: "f" }
         const label = identity.length <= 50 ? identity : `${prefixes[item.kind]}/${item.id}`
         const query = official ? `is:issue label:"${label}"` : `is:issue "${identity}" in:body`
@@ -505,7 +500,7 @@ Singleton {
             root.refreshCached()
             return
         }
-        statusProcess.command = [root.launcher, "hub", fetchNow ? "sync" : "status", "--json"]
+        statusProcess.command = ["python3", root.marketplaceScript, fetchNow ? "sync" : "status", "--json"]
         statusProcess.running = true
     }
     // The first look of a session: cached when fresh, so opening a page costs no download.
@@ -589,7 +584,7 @@ Singleton {
             return
         root._current = root._queue[0]
         root._queue = root._queue.slice(1)
-        const command = [root.launcher, "hub", root._current.verb, root._current.id, "--json"]
+        const command = ["python3", root.marketplaceScript, root._current.verb, root._current.id, "--json"]
         if (root._current.approval) command.push("--accept-reach", root._current.approval)
         // A plugin with its own choices undoes what they did before it goes (`run leave`: the person's files back).
         const script = root._current.verb === "remove" ? Plugins.path(root._current.id, String(Plugins.manifests[root._current.id]?.choices?.run ?? "")) : ""
@@ -630,7 +625,7 @@ Singleton {
             root._refreshSoon.restart()
             return
         }
-        statusProcess.command = [root.launcher, "hub", "status", "--cached", "--json"]
+        statusProcess.command = ["python3", root.marketplaceScript, "status", "--cached", "--json"]
         statusProcess.running = true
     }
 
@@ -672,9 +667,8 @@ Singleton {
 
     Process {
         id: statusProcess
-        // The shell that asks is the one whose version decides what fits: without it the command looked only in
-        // ~/.config/quickshell/inir, read 0.0.0 for a shell run from elsewhere and called every item too new.
-        environment: ({ INIR_RUNTIME_DIR: root._runtimeDir })
+        // Rio Marketplace runs locally — avoid unnecessary external network traffic.
+        environment: ({ RIO_RUNTIME_DIR: root._runtimeDir, INIR_RUNTIME_DIR: root._runtimeDir })
         stdout: StdioCollector {
             id: statusOut
             onStreamFinished: {

@@ -190,6 +190,7 @@ Commands:
   settings         Toggle Rio Shell Settings
   welcome          Open the Rio Shell welcome screen
   mascot poke      Summon the Rio mascot on screen
+  marketplace      Manage Rio Marketplace items (status|install|remove|update|check|logs)
   rollback         Restore the previous snapshot
   help             Show this help message
 EOF
@@ -304,6 +305,18 @@ case "${1:-}" in
         if [[ "${2:-}" == "poke" ]] && _rio_ipc mascot poke >/dev/null 2>&1; then
             exit 0
         fi
+        ;;
+    marketplace|hub)
+        shift
+        if [[ -f "$RUNTIME_DIR/scripts/lib/marketplace.py" ]]; then
+            exec python3 "$RUNTIME_DIR/scripts/lib/marketplace.py" "$@"
+        fi
+        repo="$(_rio_find_repo 2>/dev/null || true)"
+        if [[ -n "$repo" && -f "$repo/scripts/lib/marketplace.py" ]]; then
+            exec python3 "$repo/scripts/lib/marketplace.py" "$@"
+        fi
+        echo "rio: marketplace engine not found. Re-run the Rio Shell installer." >&2
+        exit 1
         ;;
 esac
 

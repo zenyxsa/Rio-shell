@@ -1,0 +1,348 @@
+{
+  "schema": 1,
+  "brand": "ZenyxSA",
+  "marketplace": "Rio Marketplace",
+  "repository": "https://github.com/zenyxsa/Rio-shell",
+  "updated": "2026-12-28",
+  "items": [
+    {
+      "id": "iris",
+      "name": "Rio",
+      "kind": "family",
+      "summary": "Flagship desktop shell: dynamic Island, rounded frame, dock, and smooth motion.",
+      "description": "The primary ZenyxSA Rio Shell desktop family, bundled in assets/rio-plugins.tar.gz. Includes the adaptive Island, desktop widgets, Dock, quick settings, notification center, and lock screen.",
+      "version": "3.2.1",
+      "minRioVersion": "3.2.0",
+      "authors": ["ZenyxSA"],
+      "license": "GPL-3.0-or-later",
+      "page": "https://github.com/zenyxsa/Rio-shell",
+      "tags": ["family", "island", "dock", "rio", "core"],
+      "families": ["iris"],
+      "surfaces": ["desktop", "island"],
+      "featured": true,
+      "core": true,
+      "added": "2026-12-20",
+      "updated": "2026-12-28",
+      "dependencies": {
+        "bins": ["qs"],
+        "files": ["assets/rio-plugins.tar.gz"]
+      },
+      "conflicts": [],
+      "install": {
+        "type": "bundled-plugin",
+        "pluginId": "iris",
+        "archive": "assets/rio-plugins.tar.gz"
+      },
+      "changes": [
+        {
+          "version": "3.2.1",
+          "date": "2026-12-28",
+          "note": "Independent Rio Shell branding, live Dock-aware equalizer clearance, and preconfigured defaults."
+        }
+      ],
+      "shot": "docs/shots/rio-desktop.jpg"
+    },
+    {
+      "id": "prism",
+      "name": "Prism",
+      "kind": "design",
+      "summary": "Smoked near-black glass surfaces, crisp white solids, and spectrum accents for Rio.",
+      "description": "Official bundled Design for Rio Shell. Transforms the Island, widgets, and settings surfaces into smoked dark glass with refined highlights.",
+      "version": "1.1.3",
+      "minRioVersion": "3.2.0",
+      "authors": ["ZenyxSA"],
+      "license": "GPL-3.0-or-later",
+      "page": "https://github.com/zenyxsa/Rio-shell",
+      "tags": ["design", "glass", "dark", "prism"],
+      "families": ["iris"],
+      "surfaces": ["desktop", "island"],
+      "featured": true,
+      "core": false,
+      "added": "2026-12-20",
+      "updated": "2026-12-28",
+      "dependencies": {
+        "bins": ["qs"],
+        "plugins": ["iris"],
+        "files": ["assets/rio-plugins.tar.gz"]
+      },
+      "conflicts": [],
+      "install": {
+        "type": "bundled-plugin",
+        "pluginId": "prism",
+        "archive": "assets/rio-plugins.tar.gz"
+      },
+      "changes": [
+        {
+          "version": "1.1.3",
+          "date": "2026-12-28",
+          "note": "Bundled with Rio Shell for offline-safe independent installation."
+        }
+      ],
+      "shot": "docs/shots/rio-style-presets.jpg"
+    },
+    {
+      "id": "rio-bottom-bars",
+      "name": "Bottom Audio Equalizer",
+      "kind": "component",
+      "summary": "Real Bars and 12-segment LED Blocks equalizer that mirrors around the Dock.",
+      "description": "Built-in bottom-edge audio visualizer driven by cava. Dynamically tracks the live Dock width so columns never overlap open apps, stays behind windows, and pauses automatically when windows are present.",
+      "version": "1.0.0",
+      "minRioVersion": "3.2.0",
+      "authors": ["ZenyxSA"],
+      "license": "GPL-3.0-or-later",
+      "page": "https://github.com/zenyxsa/Rio-shell",
+      "tags": ["audio", "equalizer", "visualizer", "cava", "dock"],
+      "families": ["iris"],
+      "surfaces": ["desktop"],
+      "featured": true,
+      "core": false,
+      "added": "2026-12-26",
+      "updated": "2026-12-28",
+      "dependencies": {
+        "bins": ["cava"],
+        "files": ["modules/shared/background/BottomBarsVisualizer.qml"]
+      },
+      "conflicts": [],
+      "install": {
+        "type": "config-toggle",
+        "enablePatch": {
+          "background.edgeWidgets.organic.enable": true,
+          "background.edgeWidgets.organic.shape": "ribbon",
+          "background.edgeWidgets.organic.opacity": 0,
+          "background.edgeWidgets.organic.edges": ["bottom"]
+        },
+        "disablePatch": {
+          "background.edgeWidgets.organic.enable": false
+        }
+      },
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-28",
+          "note": "Dynamic IrisState.dockBody tracking prevents overlap as the Dock grows with open apps."
+        }
+      ],
+      "shot": "docs/shots/rio-terminal.jpg"
+    },
+    {
+      "id": "rio-mascot",
+      "name": "Rio Mascot",
+      "kind": "component",
+      "summary": "Original transparent blue-haired dragon-girl mascot for peeks and desktop companion.",
+      "description": "Official ZenyxSA Rio Shell mascot bundled locally at assets/images/mascot/rio-mascot.png. Toggleable without any external downloads.",
+      "version": "1.0.0",
+      "minRioVersion": "3.2.0",
+      "authors": ["ZenyxSA"],
+      "license": "GPL-3.0-or-later",
+      "page": "https://github.com/zenyxsa/Rio-shell",
+      "tags": ["mascot", "companion", "desktop", "rio"],
+      "families": ["iris"],
+      "surfaces": ["desktop"],
+      "featured": false,
+      "core": false,
+      "added": "2026-12-27",
+      "updated": "2026-12-28",
+      "dependencies": {
+        "files": ["assets/images/mascot/rio-mascot.png"]
+      },
+      "conflicts": [],
+      "install": {
+        "type": "config-toggle",
+        "enablePatch": {
+          "background.widgets.mascot.enable": true
+        },
+        "disablePatch": {
+          "background.widgets.mascot.enable": false
+        }
+      },
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-28",
+          "note": "Bundled locally with zero upstream mascot pack fetches."
+        }
+      ],
+      "shot": "assets/images/mascot/rio-mascot.png"
+    },
+    {
+      "id": "rio-example-widget",
+      "name": "Starter Desktop Widget",
+      "kind": "widget",
+      "summary": "Minimal QML desktop widget template ready to customize for Rio Shell.",
+      "description": "Installs defaults/widgets/example-widget into ~/.config/inir/widgets/example-widget so you can enable, inspect, or fork your own Rio Shell desktop widget.",
+      "version": "1.0.0",
+      "minRioVersion": "3.2.0",
+      "authors": ["ZenyxSA"],
+      "license": "GPL-3.0-or-later",
+      "page": "https://github.com/zenyxsa/Rio-shell",
+      "tags": ["widget", "template", "qml", "starter"],
+      "families": ["iris"],
+      "surfaces": ["desktop"],
+      "featured": false,
+      "core": false,
+      "added": "2026-12-25",
+      "updated": "2026-12-28",
+      "dependencies": {
+        "files": ["defaults/widgets/example-widget/widget.json", "defaults/widgets/example-widget/ExampleWidget.qml"]
+      },
+      "conflicts": [],
+      "install": {
+        "type": "copy-dir",
+        "source": "defaults/widgets/example-widget",
+        "target": "~/.config/inir/widgets/example-widget"
+      },
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-28",
+          "note": "Verified working with Rio Shell 3.2.1 CustomWidgets loader."
+        }
+      ],
+      "shot": "docs/shots/rio-desktop.jpg"
+    },
+    {
+      "id": "rio-washi",
+      "name": "Rio Washi",
+      "kind": "iris-theme",
+      "summary": "Warm paper-toned dark, ink, and light palettes tuned for Rio surfaces.",
+      "description": "Bundled Rio theme preset (defaults/iris-washi.json) with balanced contrast across dark, ink, and light appearances.",
+      "version": "1.0.0",
+      "minRioVersion": "3.2.0",
+      "authors": ["ZenyxSA"],
+      "license": "GPL-3.0-or-later",
+      "page": "https://github.com/zenyxsa/Rio-shell",
+      "tags": ["theme", "washi", "warm", "paper"],
+      "families": ["iris"],
+      "surfaces": ["desktop"],
+      "featured": false,
+      "core": false,
+      "added": "2026-12-24",
+      "updated": "2026-12-28",
+      "dependencies": {
+        "files": ["defaults/iris-washi.json"]
+      },
+      "conflicts": [],
+      "install": {
+        "type": "copy-file",
+        "source": "defaults/iris-washi.json",
+        "target": "~/.config/inir/themes/rio-washi.json"
+      },
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-28",
+          "note": "Bundled locally for offline installation."
+        }
+      ],
+      "shot": "docs/shots/rio-island-designs.jpg"
+    },
+    {
+      "id": "rio-midnight",
+      "name": "Rio Midnight",
+      "kind": "theme",
+      "summary": "Deep midnight Vesktop/Discord stylesheet matching Rio Shell accents.",
+      "description": "Installs dots/.config/vesktop/themes/rio-midnight.theme.css into ~/.config/vesktop/themes/rio-midnight.theme.css for a cohesive dark chat client.",
+      "version": "1.0.0",
+      "minRioVersion": "3.2.0",
+      "authors": ["ZenyxSA"],
+      "license": "GPL-3.0-or-later",
+      "page": "https://github.com/zenyxsa/Rio-shell",
+      "tags": ["theme", "dark", "midnight", "vesktop", "discord"],
+      "families": ["iris"],
+      "surfaces": ["desktop"],
+      "featured": false,
+      "core": false,
+      "added": "2026-12-24",
+      "updated": "2026-12-28",
+      "dependencies": {
+        "files": ["dots/.config/vesktop/themes/rio-midnight.theme.css"]
+      },
+      "conflicts": [],
+      "install": {
+        "type": "copy-file",
+        "source": "dots/.config/vesktop/themes/rio-midnight.theme.css",
+        "target": "~/.config/vesktop/themes/rio-midnight.theme.css"
+      },
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-28",
+          "note": "Ships cleanly with Rio Shell under ZenyxSA."
+        }
+      ],
+      "shot": "docs/shots/rio-settings-home.jpg"
+    },
+    {
+      "id": "rio-tui",
+      "name": "Rio TUI",
+      "kind": "theme",
+      "summary": "Crisp terminal-inspired Vesktop/Discord theme built for Rio Shell.",
+      "description": "Installs dots/.config/vesktop/themes/rio-tui.theme.css into ~/.config/vesktop/themes/rio-tui.theme.css for a clean minimal monospace layout.",
+      "version": "1.0.0",
+      "minRioVersion": "3.2.0",
+      "authors": ["ZenyxSA"],
+      "license": "GPL-3.0-or-later",
+      "page": "https://github.com/zenyxsa/Rio-shell",
+      "tags": ["theme", "tui", "monospace", "vesktop", "discord"],
+      "families": ["iris"],
+      "surfaces": ["desktop"],
+      "featured": false,
+      "core": false,
+      "added": "2026-12-24",
+      "updated": "2026-12-28",
+      "dependencies": {
+        "files": ["dots/.config/vesktop/themes/rio-tui.theme.css"]
+      },
+      "conflicts": [],
+      "install": {
+        "type": "copy-file",
+        "source": "dots/.config/vesktop/themes/rio-tui.theme.css",
+        "target": "~/.config/vesktop/themes/rio-tui.theme.css"
+      },
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-28",
+          "note": "Bundled locally with Rio Shell."
+        }
+      ],
+      "shot": "docs/shots/rio-terminal.jpg"
+    },
+    {
+      "id": "fastfetch",
+      "name": "Fastfetch Integration",
+      "kind": "component",
+      "summary": "Dynamic-color fastfetch setup synced with your Rio Shell wallpaper palette.",
+      "description": "Integrates the local fastfetch plugin when installed under ~/.local/share/inir/plugins/fastfetch alongside the fastfetch binary.",
+      "version": "1.2.0",
+      "minRioVersion": "3.2.0",
+      "authors": ["ZenyxSA"],
+      "license": "GPL-3.0-or-later",
+      "page": "https://github.com/zenyxsa/Rio-shell",
+      "tags": ["fastfetch", "terminal", "colors", "component"],
+      "families": ["iris"],
+      "surfaces": ["desktop"],
+      "featured": false,
+      "core": false,
+      "added": "2026-12-26",
+      "updated": "2026-12-28",
+      "dependencies": {
+        "bins": ["fastfetch"],
+        "pluginDirs": ["~/.local/share/inir/plugins/fastfetch/plugin.json"]
+      },
+      "conflicts": [],
+      "install": {
+        "type": "link-existing-plugin",
+        "pluginId": "fastfetch"
+      },
+      "changes": [
+        {
+          "version": "1.2.0",
+          "date": "2026-12-28",
+          "note": "Tracks local fastfetch plugin installation and binary availability."
+        }
+      ],
+      "shot": "docs/shots/rio-terminal.jpg"
+    }
+  ]
+}
