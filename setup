@@ -333,7 +333,7 @@ repair_update_owned_state() {
         else
             tui_warn "Could not repair legacy Niri shell startup"
         fi
-        sync_launcher_from_repo >/dev/null 2>&1 || tui_warn "Could not refresh the inir launcher"
+        sync_launcher_from_repo >/dev/null 2>&1 || tui_warn "Could not refresh the rio launcher"
         if sync_user_desktop_integration_from_repo; then
             [[ "${INIR_DESKTOP_INTEGRATION_CHANGED:-0}" -gt 0 ]] && tui_success "Refreshed desktop integration"
         else
@@ -2452,7 +2452,7 @@ run_update() {
     # a package puts its own launcher and desktop entries on PATH and XDG_DATA_DIRS
     local launcher_target="${XDG_BIN_HOME}/inir"
     if [[ -f "${REPO_ROOT}/scripts/inir" ]] && ! $packaged; then
-        sync_launcher_from_repo >/dev/null || tui_warn "Could not refresh the inir launcher"
+        sync_launcher_from_repo >/dev/null || tui_warn "Could not refresh the rio launcher"
         if ! command -v inir &>/dev/null && [[ ":$PATH:" != *":${XDG_BIN_HOME}:"* ]]; then
             tui_warn "Launcher installed to ${launcher_target}, but ${XDG_BIN_HOME} is not in PATH for this shell"
         fi

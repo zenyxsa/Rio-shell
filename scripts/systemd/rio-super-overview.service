@@ -1,5 +1,5 @@
 [Unit]
-Description=Super key tap -> Quickshell inir overview toggle
+Description=Super key tap -> Rio Shell overview toggle
 After=graphical-session.target
 
 [Service]

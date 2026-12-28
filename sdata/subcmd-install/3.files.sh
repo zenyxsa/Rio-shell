@@ -103,7 +103,7 @@ if [[ ! "${SKIP_BACKUP}" == true ]]; then auto_backup_configs || return 1; fi
 case "${SKIP_QUICKSHELL}" in
   true) sleep 0;;
   *)
-    tui_info "Installing Quickshell inir config..."
+    tui_info "Installing Rio Shell config..."
 
     # The ii QML code is in the root of this repo, not in dots/
     # We copy it to ~/.config/quickshell/inir/
@@ -130,7 +130,7 @@ case "${SKIP_QUICKSHELL}" in
         if [[ -f "${REPO_ROOT}/scripts/rio" ]]; then
           install -Dm755 "${REPO_ROOT}/scripts/rio" "${XDG_BIN_HOME:-$HOME/.local/bin}/rio"
         fi
-        log_success "Launcher installed (rio / inir)"
+        log_success "Launcher installed (rio)"
         log_success "Launcher path configured for login and interactive shells"
       else
         log_error "Could not install the launcher; see why with: ./setup doctor"
@@ -153,7 +153,7 @@ case "${SKIP_QUICKSHELL}" in
     fi
     # Install the shipped typefaces before the first login, not on the first
     # theme change. The helper uses the CLI's native integration when available.
-    bash "${II_TARGET}/scripts/lib/link-bundled-fonts.sh" || log_warning "Could not register bundled fonts; run inir doctor"
+    bash "${II_TARGET}/scripts/lib/link-bundled-fonts.sh" || log_warning "Could not register bundled fonts; run rio doctor"
 
     # Determine supervisor path once; the shared reconciler owns the service file.
     if [[ "$(inir_supervisor)" == systemd ]] && ! is_packaged_setup; then
@@ -178,16 +178,16 @@ case "${SKIP_QUICKSHELL}" in
       if sync_user_inir_service_from_repo_if_present; then
         _service_refresh_status=0
         if [[ "${INIR_SERVICE_SYNC_CHANGED:-0}" -gt 0 ]]; then
-          log_success "User inir.service refreshed"
+          log_success "User Rio Shell service refreshed"
         else
-          log_success "User inir.service current"
+          log_success "User Rio Shell service current"
         fi
       fi
     fi
 
     if $_use_systemd && [[ -f "$_service_target" ]]; then
       if ensure_user_inir_service_enabled; then
-        log_success "User inir.service enabled (wired to your compositor: Niri, Umbriel or both)"
+        log_success "User Rio Shell service enabled (wired to your compositor: Niri, Umbriel or both)"
       else
         log_warning "Could not wire inir.service to niri.service or umbriel.service — run 'inir service enable'"
       fi
@@ -201,7 +201,7 @@ case "${SKIP_QUICKSHELL}" in
       log_warning "Could not install desktop integration"
     fi
 
-    log_success "Quickshell inir config installed"
+    log_success "Rio Shell config installed"
 
     # qs-rs and inir-accel prebuilt (sdata/lib/prebuilt.sh); without them the shell runs on Quickshell
     if [[ -z "$(prebuilt_unpinned)" ]] && prebuilt_fetch; then
@@ -212,9 +212,9 @@ case "${SKIP_QUICKSHELL}" in
     # YT Music is optional: without network or curl the install still finishes
     # and `inir doctor` installs yt-dlp and Deno later.
     showfun install-ytdlp
-    install-ytdlp || log_warning "YT Music needs yt-dlp; run 'inir doctor' once online"
+    install-ytdlp || log_warning "YT Music needs yt-dlp; run 'rio doctor' once online"
     showfun ensure-ytmusic-js-runtime
-    ensure-ytmusic-js-runtime || log_warning "YT Music needs Deno; run 'inir doctor' once online"
+    ensure-ytmusic-js-runtime || log_warning "YT Music needs Deno; run 'rio doctor' once online"
 
     if [[ "${IS_UPDATE}" == "true" && "${SKIP_VERIFICATION}" != "true" ]] \
         && [[ -n "${NIRI_SOCKET:-}${WAYLAND_DISPLAY:-}" ]] && ! inir_user_service_is_masked; then
@@ -224,7 +224,7 @@ case "${SKIP_QUICKSHELL}" in
         0) log_success "The shell loaded the new files" ;;
         1) log_error "The shell did not load the new files"
            log_warning "Run './setup rollback' to go back to the previous version" ;;
-        *) log_warning "Could not confirm the shell loaded; 'inir logs' shows why" ;;
+        *) log_warning "Could not confirm the shell loaded; 'rio logs' shows why" ;;
       esac
     fi
     ;;
@@ -676,7 +676,7 @@ EOF
     echo -e "${STY_BLUE}${STY_BOLD}┌─ What was installed${STY_RST}"
     echo -e "${STY_BLUE}│${STY_RST}"
     echo -e "${STY_BLUE}│${STY_RST}  ${STY_GREEN}✓${STY_RST} Quickshell inir copied to ~/.config/quickshell/inir/"
-    echo -e "${STY_BLUE}│${STY_RST}  ${STY_GREEN}✓${STY_RST} Niri config wired to the inir launcher"
+    echo -e "${STY_BLUE}│${STY_RST}  ${STY_GREEN}✓${STY_RST} Niri config wired to the rio launcher"
     echo -e "${STY_BLUE}│${STY_RST}  ${STY_GREEN}✓${STY_RST} GTK/Qt theming (Material You + Kvantum + Darkly)"
     echo -e "${STY_BLUE}│${STY_RST}  ${STY_GREEN}✓${STY_RST} Environment variables for ${DETECTED_SHELL:-your shell}"
     echo -e "${STY_BLUE}│${STY_RST}  ${STY_GREEN}✓${STY_RST} Default wallpaper and color scheme"
