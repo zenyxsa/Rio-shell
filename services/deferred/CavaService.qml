@@ -228,6 +228,8 @@ Singleton {
         if (peak >= 2 || root.frameAverage >= 0.35) {
             signalRelease.stop()
             root.audioSignalActive = true
+            if (root._usedFallbackConfig)
+                root._sawFallbackSignal = true
         } else if (root.audioSignalActive && !signalRelease.running) {
             signalRelease.restart()
         }
@@ -369,6 +371,27 @@ Singleton {
         fallbackConfigWriter.running = true
     }
 
+    // If the fallback PipeWire backend attaches cleanly but outputs silence while
+    // audio streams are active, switch automatically to PulseAudio backend.
+    property bool _sawFallbackSignal: false
+    Timer {
+        id: pulseAutoFallbackTimer
+        interval: 4500
+        repeat: false
+        onTriggered: {
+            if (!root.active || !root._usedFallbackConfig || root._usePulseFallback || root._sawFallbackSignal)
+                return
+            const hasAudio = (Audio.outputAppNodes?.length ?? 0) > 0 || Boolean(MprisController.activePlayer?.isPlaying)
+            if (hasAudio) {
+                console.warn("[CavaService] PipeWire fallback stayed silent while audio is active; switching to pulse backend")
+                root._usePulseFallback = true
+                root._pendingRestart = true
+                cavaProc.running = false
+                root._startWithFallbackConfig()
+            }
+        }
+    }
+
     Process {
         id: configGen
         running: false
@@ -424,7 +447,11 @@ Singleton {
             }
         }
         onRunningChanged: {
-            if (!running) {
+            if (running && root._usedFallbackConfig && !root._usePulseFallback) {
+                root._sawFallbackSignal = false
+                pulseAutoFallbackTimer.restart()
+            } else if (!running) {
+                pulseAutoFallbackTimer.stop()
                 if (root._pendingRestart && root.active) {
                     root._pendingRestart = false
                     root._generateConfig()
@@ -439,6 +466,13 @@ Singleton {
         }
         stdout: SplitParser {
             onRead: data => root._publishFrame(data)
+        }
+        stderr: SplitParser {
+            onRead: line => {
+                const msg = String(line ?? "").trim()
+                if (msg.length > 0)
+                    console.warn("[CavaService] cava:", msg)
+            }
         }
     }
 }
