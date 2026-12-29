@@ -50,46 +50,46 @@ Item {
 
         // Outer "O" orbital halo track
         ShapePath {
-            strokeWidth: 20 * root.u
+            strokeWidth: 28 * root.u
             strokeColor: root.accentSoft
             fillColor: "transparent"
             PathAngleArc {
                 centerX: 160 * root.u
                 centerY: 160 * root.u
-                radiusX: 140 * root.u
-                radiusY: 140 * root.u
+                radiusX: 138 * root.u
+                radiusY: 138 * root.u
                 startAngle: 0
                 sweepAngle: 360
             }
         }
 
-        // Primary luminous "O" arc with smooth round caps
+        // Bold primary luminous "O" arc with smooth round caps
         ShapePath {
-            strokeWidth: 14 * root.u
+            strokeWidth: 22 * root.u
             fillColor: "transparent"
             capStyle: ShapePath.RoundCap
             strokeColor: root.accentBright
             PathAngleArc {
                 centerX: 160 * root.u
                 centerY: 160 * root.u
-                radiusX: 140 * root.u
-                radiusY: 140 * root.u
+                radiusX: 138 * root.u
+                radiusY: 138 * root.u
                 startAngle: -135
                 sweepAngle: 245
             }
         }
 
-        // Delicate secondary orbital dash completing the "O" symmetry
+        // Bold secondary orbital dash completing the "O" symmetry
         ShapePath {
-            strokeWidth: 7 * root.u
+            strokeWidth: 14 * root.u
             strokeColor: root.inkMid
             fillColor: "transparent"
             capStyle: ShapePath.RoundCap
             PathAngleArc {
                 centerX: 160 * root.u
                 centerY: 160 * root.u
-                radiusX: 140 * root.u
-                radiusY: 140 * root.u
+                radiusX: 138 * root.u
+                radiusY: 138 * root.u
                 startAngle: 124
                 sweepAngle: 88
             }
