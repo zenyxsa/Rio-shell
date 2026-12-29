@@ -96,8 +96,8 @@ if [[ ! -f "$CONFIG_FILE" && -f "$INSTALL_DIR/defaults/config.json" ]]; then
             | .iris.dock.autoHide = false
             | .iris.dock.reserveSpace = true
             | .background.edgeWidgets.organic.enable = true
-            | .background.edgeWidgets.organic.shape = "ribbon"
-            | .background.edgeWidgets.organic.opacity = 0
+            | .background.edgeWidgets.organic.shape = "flow"
+            | .background.edgeWidgets.organic.opacity = 100
             | .background.edgeWidgets.organic.edges = ["bottom"]
         ' "$INSTALL_DIR/defaults/config.json" > "$CONFIG_FILE"
     else
