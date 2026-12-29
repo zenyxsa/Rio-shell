@@ -120,6 +120,27 @@ _rio_sync_runtime() {
         printf 'iris\nprism\n' > "$data_dir/plugins.list"
         printf 'iris\nprism\n' > "$target/plugins.list"
     fi
+    # Keep runtime version.json in sync with the git checkout so the Update pill
+    # and terminal always agree on the installed commit.
+    local sha ver
+    sha="$(git -C "$repo" rev-parse HEAD 2>/dev/null || true)"
+    ver="$(tr -d '[:space:]' < "$repo/VERSION" 2>/dev/null || echo "0.0.0")"
+    if [[ -n "$sha" ]]; then
+        python3 -c '
+import json, sys, datetime
+from pathlib import Path
+p = Path(sys.argv[1])
+data = {}
+if p.is_file():
+    try: data = json.loads(p.read_text(encoding="utf-8"))
+    except Exception: data = {}
+data["version"] = sys.argv[2]
+data["commit"] = sys.argv[3]
+data["channel"] = "stable"
+data["updatedAt"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+p.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+' "$target/version.json" "$ver" "$sha" 2>/dev/null || true
+    fi
 }
 
 _rio_update() {
@@ -153,9 +174,9 @@ EOF
     local ver="unknown"
     [[ -f "$repo/VERSION" ]] && ver="$(tr -d '[:space:]' < "$repo/VERSION")"
 
-    printf '\n\033[1;35m  ╭───────────────────────────────────────────────╮\033[0m\n'
+    printf '\n\033[1;35m  ╭────────────────────────────────────────────────╮\033[0m\n'
     printf '\033[1;35m  │\033[0m   \033[1mRio Shell %s\033[0m · %s · zenyxsa/Rio-shell   \033[1;35m│\033[0m\n' "$ver" "$RIO_CHANNEL"
-    printf '\033[1;35m  ╰───────────────────────────────────────────────╯\033[0m\n\n'
+    printf '\033[1;35m  ╰────────────────────────────────────────────────╯\033[0m\n\n'
     printf '  \033[36m→\033[0m Repo: \033[1m%s\033[0m\n' "$repo"
 
     local origin_url
@@ -169,7 +190,7 @@ EOF
         fi
     fi
 
-    _rio_set_status "step:1/4:Checking for updates..."
+    _rio_set_status "progress:1:4:Checking for updates..."
     if ! _rio_spin "Fetching latest commits from zenyxsa/Rio-shell..." git -C "$repo" fetch origin "$RIO_BRANCH"; then
         _rio_set_status "failed"
         printf '\n  \033[1;31m✗\033[0m Could not fetch from %s. Check your internet connection.\n' "$RIO_REPO_URL" >&2
@@ -181,13 +202,18 @@ EOF
     remote_sha="$(git -C "$repo" rev-parse --short "origin/$RIO_BRANCH")"
 
     if [[ "$local_sha" == "$remote_sha" ]]; then
+        local rt_sha=""
+        if [[ -f "$RUNTIME_DIR/version.json" ]]; then
+            rt_sha="$(python3 -c 'import json,sys; print(str(json.load(open(sys.argv[1])).get("commit",""))[:7])' "$RUNTIME_DIR/version.json" 2>/dev/null || true)"
+        fi
         printf '  \033[1;32m✓\033[0m Rio Shell is up to date (\033[1m%s\033[0m).\n' "$local_sha"
-        if ((force_sync)); then
-            _rio_set_status "step:3/4:Syncing runtime files..."
+        if ((force_sync)) || [[ -n "$rt_sha" && "$rt_sha" != "$local_sha" && "$check_only" -eq 0 ]]; then
+            [[ "$rt_sha" != "$local_sha" ]] && printf '  \033[36m→\033[0m Syncing runtime (\033[2m%s\033[0m → \033[1m%s\033[0m)...\n' "$rt_sha" "$local_sha"
+            _rio_set_status "progress:3:4:Syncing runtime files..."
             _rio_sync_runtime "$repo"
             rm -f "$CACHE_FILE"
             if systemctl --user is-enabled rio.service >/dev/null 2>&1 || systemctl --user is-active rio.service >/dev/null 2>&1; then
-                _rio_set_status "step:4/4:Restarting Rio Shell..."
+                _rio_set_status "progress:4:4:Restarting Rio Shell..."
                 _rio_spin "Restarting rio.service..." systemctl --user restart rio.service
             fi
         fi
@@ -213,7 +239,7 @@ EOF
         return 1
     fi
 
-    _rio_set_status "step:2/4:Downloading updates..."
+    _rio_set_status "progress:2:4:Downloading updates..."
     if ((ahead > 0)); then
         local backup="backup/rio-pre-update-$(date +%Y%m%d-%H%M%S)"
         git -C "$repo" branch -f "$backup" HEAD
@@ -229,12 +255,12 @@ EOF
         fi
     fi
 
-    _rio_set_status "step:3/4:Syncing runtime files..."
+    _rio_set_status "progress:3:4:Syncing runtime files..."
     _rio_sync_runtime "$repo"
     rm -f "$CACHE_FILE"
 
     if systemctl --user is-enabled rio.service >/dev/null 2>&1 || systemctl --user is-active rio.service >/dev/null 2>&1; then
-        _rio_set_status "step:4/4:Restarting Rio Shell..."
+        _rio_set_status "progress:4:4:Restarting Rio Shell..."
         _rio_spin "Restarting rio.service..." systemctl --user restart rio.service
     fi
 

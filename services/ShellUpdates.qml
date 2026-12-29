@@ -914,6 +914,17 @@ Singleton {
                     // Legacy/initial marker — no granular progress yet
                     root.updateStep = 0
                     root.updateStepMessage = ""
+                } else if (status === "success") {
+                    root.isUpdating = false
+                    root.hasUpdate = false
+                    root.commitsBehind = 0
+                    root.updateStep = 0
+                    root.updateTotalSteps = 0
+                    root.updateStepMessage = ""
+                    updateProgressPoller.running = false
+                    updateWatchdog.running = false
+                    clearStatusFileProc.running = true
+                    root.check()
                 } else if (status.startsWith("failed")) {
                     // The setup process has already exited. Handle this immediately
                     // instead of leaving the bar spinner alive until the 120s watchdog.
