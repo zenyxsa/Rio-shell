@@ -1,9 +1,9 @@
 import QtQuick
 import QtQuick.Shapes
 
-// The Rio Shell mark: a bold geometric "R" monogram by ZenyxSA.
-// Vertical stem and curved bowl in `ink`, diagonal folded leg in `accent`,
-// adapting automatically to the active light or dark theme.
+// The Rio Shell mark: a 3-in-1 geometric "RiO" monogram by ZenyxSA.
+// Fuses the bold "R", vertical "i" with jewel dot, and framing orbital "O" ring
+// into one cohesive vector mark that adapts to the active light or dark theme.
 Item {
     id: root
     property real implicitSize: 48
@@ -20,61 +20,112 @@ Item {
         anchors.centerIn: parent
         preferredRendererType: Shape.CurveRenderer
 
-        // Diagonal accent leg of the "R" (drawn first so stem/bowl edges sit cleanly above)
+        // Outer "O" — sleek broken orbital ring framing the monogram
+        ShapePath {
+            strokeWidth: 16 * root.u
+            strokeColor: root.accent
+            fillColor: "transparent"
+            capStyle: ShapePath.RoundCap
+            PathAngleArc {
+                centerX: 160 * root.u
+                centerY: 160 * root.u
+                radiusX: 144 * root.u
+                radiusY: 144 * root.u
+                startAngle: -125
+                sweepAngle: 235
+            }
+        }
+        // Complementary faint closing arc completing the "O" silhouette
+        ShapePath {
+            strokeWidth: 8 * root.u
+            strokeColor: Qt.rgba(root.ink.r, root.ink.g, root.ink.b, 0.30)
+            fillColor: "transparent"
+            capStyle: ShapePath.RoundCap
+            PathAngleArc {
+                centerX: 160 * root.u
+                centerY: 160 * root.u
+                radiusX: 144 * root.u
+                radiusY: 144 * root.u
+                startAngle: 122
+                sweepAngle: 100
+            }
+        }
+
+        // Diagonal accent leg of the "R" (drawn under the stem/bowl for crisp seams)
         ShapePath {
             strokeWidth: -1
             fillColor: root.accent
             PathPolyline {
                 path: [
-                    Qt.point(108 * root.u, 178 * root.u),
-                    Qt.point(194 * root.u, 178 * root.u),
-                    Qt.point(302 * root.u, 320 * root.u),
-                    Qt.point(212 * root.u, 320 * root.u)
+                    Qt.point(106 * root.u, 162 * root.u),
+                    Qt.point(150 * root.u, 162 * root.u),
+                    Qt.point(204 * root.u, 248 * root.u),
+                    Qt.point(158 * root.u, 248 * root.u)
                 ]
             }
         }
 
         // Left vertical pillar of the "R"
-        ShapePath {
-            strokeWidth: -1
-            fillColor: root.ink
-            PathPolyline {
-                path: [
-                    Qt.point(22 * root.u, 0),
-                    Qt.point(100 * root.u, 0),
-                    Qt.point(100 * root.u, 320 * root.u),
-                    Qt.point(22 * root.u, 320 * root.u)
-                ]
-            }
+        Rectangle {
+            x: 64 * root.u
+            y: 74 * root.u
+            width: 40 * root.u
+            height: 174 * root.u
+            radius: 10 * root.u
+            color: root.ink
         }
 
-        // Curved upper bowl of the "R" (outer loop minus inner counter via OddEvenFill)
+        // Curved upper bowl of the "R" (outer loop minus inner counter)
         ShapePath {
             strokeWidth: -1
             fillColor: root.ink
             fillRule: ShapePath.OddEvenFill
 
-            startX: 98 * root.u
-            startY: 0
-            PathLine { x: 186 * root.u; y: 0 }
+            startX: 94 * root.u
+            startY: 74 * root.u
+            PathLine { x: 144 * root.u; y: 74 * root.u }
             PathCubic {
-                x: 186 * root.u; y: 196 * root.u
-                control1X: 298 * root.u; control1Y: 0
-                control2X: 298 * root.u; control2Y: 196 * root.u
+                x: 144 * root.u; y: 178 * root.u
+                control1X: 204 * root.u; control1Y: 74 * root.u
+                control2X: 204 * root.u; control2Y: 178 * root.u
             }
-            PathLine { x: 98 * root.u; y: 196 * root.u }
-            PathLine { x: 98 * root.u; y: 0 }
+            PathLine { x: 94 * root.u; y: 178 * root.u }
+            PathLine { x: 94 * root.u; y: 74 * root.u }
 
-            // Inner bowl cutout
-            PathMove { x: 100 * root.u; y: 66 * root.u }
-            PathLine { x: 174 * root.u; y: 66 * root.u }
+            // Inner cutout
+            PathMove { x: 104 * root.u; y: 108 * root.u }
+            PathLine { x: 138 * root.u; y: 108 * root.u }
             PathCubic {
-                x: 174 * root.u; y: 132 * root.u
-                control1X: 214 * root.u; control1Y: 66 * root.u
-                control2X: 214 * root.u; control2Y: 132 * root.u
+                x: 138 * root.u; y: 144 * root.u
+                control1X: 162 * root.u; control1Y: 108 * root.u
+                control2X: 162 * root.u; control2Y: 144 * root.u
             }
-            PathLine { x: 100 * root.u; y: 132 * root.u }
-            PathLine { x: 100 * root.u; y: 66 * root.u }
+            PathLine { x: 104 * root.u; y: 144 * root.u }
+            PathLine { x: 104 * root.u; y: 108 * root.u }
+        }
+
+        // Stem of the "i"
+        Rectangle {
+            x: 214 * root.u
+            y: 136 * root.u
+            width: 38 * root.u
+            height: 112 * root.u
+            radius: 12 * root.u
+            color: root.ink
+        }
+
+        // Floating jewel dot of the "i" (echoing the "O" orbital accent)
+        ShapePath {
+            strokeWidth: -1
+            fillColor: root.accent
+            PathAngleArc {
+                centerX: 233 * root.u
+                centerY: 96 * root.u
+                radiusX: 21 * root.u
+                radiusY: 21 * root.u
+                startAngle: 0
+                sweepAngle: 360
+            }
         }
     }
 }
