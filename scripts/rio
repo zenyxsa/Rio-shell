@@ -13,9 +13,10 @@ _rio_find_repo() {
     for cand in \
         "${RIO_REPO_ROOT:-}" \
         "${INIR_REPO_ROOT:-}" \
+        "$HOME/.local/src/Rio-shell" \
         "$HOME/Projects/Rio-shell" \
-        "$HOME/Projects/iNiR" \
         "$HOME/Rio-shell" \
+        "$HOME/Projects/iNiR" \
         "$RUNTIME_DIR"; do
         if [[ -n "$cand" && -d "$cand/.git" ]]; then
             printf '%s\n' "$cand"
@@ -25,16 +26,84 @@ _rio_find_repo() {
     return 1
 }
 
+_rio_state_dir() {
+    local d="${XDG_STATE_HOME:-$HOME/.local/state}/inir"
+    mkdir -p "$d"
+    printf '%s\n' "$d"
+}
+
+_rio_set_status() {
+    local msg="$1"
+    printf '%s\n' "$msg" > "$(_rio_state_dir)/update-status" 2>/dev/null || true
+}
+
+# Animated Braille spinner while a command runs in the background.
+_rio_spin() {
+    local label="$1"
+    shift
+    local log_tmp
+    log_tmp="$(mktemp)"
+    "$@" >"$log_tmp" 2>&1 &
+    local pid=$!
+    local frames=('⠋' '⠙' '⠹' '⠸' '⠼' '⠴' '⠦' '⠧' '⠇' '⠏')
+    local i=0
+    local start_ts
+    start_ts="$(date +%s)"
+    if [[ -t 1 ]]; then
+        printf '\033[?25l'
+        while kill -0 "$pid" 2>/dev/null; do
+            local elapsed=$(( $(date +%s) - start_ts ))
+            printf '\r  \033[1;35m%s\033[0m %s \033[2m(%ss)\033[0m\033[K' "${frames[i]}" "$label" "$elapsed"
+            i=$(( (i + 1) % ${#frames[@]} ))
+            sleep 0.08
+        done
+        printf '\033[?25h'
+    fi
+    wait "$pid"
+    local rc=$?
+    if ((rc == 0)); then
+        printf '\r  \033[1;32m✓\033[0m %s\033[K\n' "$label"
+    else
+        printf '\r  \033[1;31m✗\033[0m %s\033[K\n' "$label"
+        [[ -s "$log_tmp" ]] && sed 's/^/      /' "$log_tmp" >&2
+    fi
+    rm -f "$log_tmp"
+    return "$rc"
+}
+
+_rio_progress_bar() {
+    local label="$1" cur="$2" total="$3"
+    local width=24
+    local filled=$(( cur * width / total ))
+    local empty=$(( width - filled ))
+    local pct=$(( cur * 100 / total ))
+    local bar_done bar_left
+    printf -v bar_done '%*s' "$filled" ''
+    printf -v bar_left '%*s' "$empty" ''
+    bar_done="${bar_done// /█}"
+    bar_left="${bar_left// /░}"
+    printf '\r  \033[1;35m%s\033[0m\033[2m%s\033[0m \033[1m%3d%%\033[0m  %s\033[K' "$bar_done" "$bar_left" "$pct" "$label"
+    (( cur >= total )) && printf '\n'
+}
+
 _rio_sync_runtime() {
     local repo="$1"
     local target="$RUNTIME_DIR"
     mkdir -p "$target/modules"
+    local items=(shell.qml welcome.qml settings.qml killDialog.qml GlobalStates.qml VERSION modules/background modules/common modules/shared services scripts sdata assets defaults translations dots)
+    local total=${#items[@]}
+    local idx=0
     local item
-    for item in shell.qml welcome.qml settings.qml killDialog.qml GlobalStates.qml VERSION modules/background modules/common modules/shared services scripts sdata assets defaults translations dots; do
+    for item in "${items[@]}"; do
+        idx=$((idx + 1))
         if [[ -e "$repo/$item" ]]; then
             rm -rf "${target:?}/$item"
             mkdir -p "$(dirname "$target/$item")"
             cp -a "$repo/$item" "$target/$item"
+        fi
+        if [[ -t 1 ]]; then
+            _rio_progress_bar "Syncing ${item}" "$idx" "$total"
+            sleep 0.02
         fi
     done
     if [[ -f "$repo/scripts/rio" ]]; then
@@ -43,7 +112,7 @@ _rio_sync_runtime() {
     if [[ -f "$repo/assets/rio-plugins.tar.gz" ]]; then
         local data_dir="${XDG_DATA_HOME:-$HOME/.local/share}/inir"
         mkdir -p "$data_dir/plugins"
-        tar -xzf "$repo/assets/rio-plugins.tar.gz" -C "$data_dir/plugins"
+        _rio_spin "Extracting bundled Rio plugins (iris + prism)..." tar -xzf "$repo/assets/rio-plugins.tar.gz" -C "$data_dir/plugins"
         local p
         for p in iris prism; do
             [[ -d "$data_dir/plugins/$p" ]] && ln -sfn "$data_dir/plugins/$p" "$target/modules/$p"
@@ -75,6 +144,7 @@ EOF
 
     local repo
     if ! repo="$(_rio_find_repo)"; then
+        _rio_set_status "failed"
         printf '\033[1;31m✗\033[0m Could not locate your Rio Shell git checkout.\n' >&2
         printf '  Set RIO_REPO_ROOT=/path/to/Rio-shell or clone %s\n' "$RIO_REPO_URL" >&2
         return 1
@@ -83,9 +153,10 @@ EOF
     local ver="unknown"
     [[ -f "$repo/VERSION" ]] && ver="$(tr -d '[:space:]' < "$repo/VERSION")"
 
-    printf '\n\033[1;35mrio update\033[0m   \033[1mRio Shell %s\033[0m · %s · zenyxsa/Rio-shell\n\n' "$ver" "$RIO_CHANNEL"
-    printf '  \033[36m→\033[0m Checking \033[1m%s\033[0m (%s)...\n' "$RIO_REPO_URL" "$RIO_BRANCH"
-    printf '  \033[36m→\033[0m Repo: %s\n' "$repo"
+    printf '\n\033[1;35m  ╭───────────────────────────────────────────────╮\033[0m\n'
+    printf '\033[1;35m  │\033[0m   \033[1mRio Shell %s\033[0m · %s · zenyxsa/Rio-shell   \033[1;35m│\033[0m\n' "$ver" "$RIO_CHANNEL"
+    printf '\033[1;35m  ╰───────────────────────────────────────────────╯\033[0m\n\n'
+    printf '  \033[36m→\033[0m Repo: \033[1m%s\033[0m\n' "$repo"
 
     local origin_url
     origin_url="$(git -C "$repo" remote get-url origin 2>/dev/null || true)"
@@ -98,7 +169,9 @@ EOF
         fi
     fi
 
-    if ! git -C "$repo" fetch --quiet origin "$RIO_BRANCH"; then
+    _rio_set_status "step:1/4:Checking for updates..."
+    if ! _rio_spin "Fetching latest commits from zenyxsa/Rio-shell..." git -C "$repo" fetch origin "$RIO_BRANCH"; then
+        _rio_set_status "failed"
         printf '\n  \033[1;31m✗\033[0m Could not fetch from %s. Check your internet connection.\n' "$RIO_REPO_URL" >&2
         return 1
     fi
@@ -110,53 +183,62 @@ EOF
     if [[ "$local_sha" == "$remote_sha" ]]; then
         printf '  \033[1;32m✓\033[0m Rio Shell is up to date (\033[1m%s\033[0m).\n' "$local_sha"
         if ((force_sync)); then
-            printf '  \033[36m→\033[0m Re-syncing runtime files...\n'
+            _rio_set_status "step:3/4:Syncing runtime files..."
             _rio_sync_runtime "$repo"
             rm -f "$CACHE_FILE"
             if systemctl --user is-enabled rio.service >/dev/null 2>&1 || systemctl --user is-active rio.service >/dev/null 2>&1; then
-                systemctl --user restart rio.service
-                printf '  \033[1;32m✓\033[0m Rio Shell restarted.\n'
+                _rio_set_status "step:4/4:Restarting Rio Shell..."
+                _rio_spin "Restarting rio.service..." systemctl --user restart rio.service
             fi
         fi
+        _rio_set_status "success"
         printf '\n'
         return 0
     fi
 
     local ahead behind
     read -r ahead behind <<<"$(git -C "$repo" rev-list --left-right --count "HEAD...origin/$RIO_BRANCH")"
-    printf '  \033[1;35m•\033[0m New update available: \033[2m%s\033[0m → \033[1m%s\033[0m (%s commit(s))\n' "$local_sha" "$remote_sha" "$behind"
+    printf '\n  \033[1;35m•\033[0m Update available: \033[2m%s\033[0m → \033[1m%s\033[0m (%s commit(s))\n' "$local_sha" "$remote_sha" "$behind"
     git -C "$repo" log --oneline "HEAD..origin/$RIO_BRANCH" | head -n 8 | sed 's/^/      /'
+    printf '\n'
 
     if ((check_only)); then
-        printf '\n  Run \033[1mrio update\033[0m to install.\n\n'
         return 0
     fi
 
     if [[ -n "$(git -C "$repo" status --porcelain)" ]]; then
-        printf '\n  \033[1;31m✗\033[0m Uncommitted local changes detected in %s.\n' "$repo" >&2
+        _rio_set_status "failed"
+        printf '  \033[1;31m✗\033[0m Uncommitted local changes detected in %s.\n' "$repo" >&2
         printf '    Commit or stash them first, then run \033[1mrio update\033[0m again.\n\n' >&2
         return 1
     fi
 
+    _rio_set_status "step:2/4:Downloading updates..."
     if ((ahead > 0)); then
         local backup="backup/rio-pre-update-$(date +%Y%m%d-%H%M%S)"
         git -C "$repo" branch -f "$backup" HEAD
-        printf '  \033[36m→\033[0m Saved local commits to \033[1m%s\033[0m and aligning to zenyxsa/Rio-shell...\n' "$backup"
-        git -C "$repo" reset --hard "origin/$RIO_BRANCH"
+        printf '  \033[36m→\033[0m Saved local commits to \033[1m%s\033[0m\n' "$backup"
+        if ! _rio_spin "Applying update from zenyxsa/Rio-shell..." git -C "$repo" reset --hard "origin/$RIO_BRANCH"; then
+            _rio_set_status "failed"
+            return 1
+        fi
     else
-        printf '  \033[36m→\033[0m Pulling updates from zenyxsa/Rio-shell...\n'
-        git -C "$repo" pull --ff-only origin "$RIO_BRANCH"
+        if ! _rio_spin "Downloading & applying updates..." git -C "$repo" pull --ff-only origin "$RIO_BRANCH"; then
+            _rio_set_status "failed"
+            return 1
+        fi
     fi
 
-    printf '  \033[36m→\033[0m Syncing Rio Shell files to %s...\n' "$RUNTIME_DIR"
+    _rio_set_status "step:3/4:Syncing runtime files..."
     _rio_sync_runtime "$repo"
     rm -f "$CACHE_FILE"
 
     if systemctl --user is-enabled rio.service >/dev/null 2>&1 || systemctl --user is-active rio.service >/dev/null 2>&1; then
-        printf '  \033[36m→\033[0m Restarting Rio Shell...\n'
-        systemctl --user restart rio.service
+        _rio_set_status "step:4/4:Restarting Rio Shell..."
+        _rio_spin "Restarting rio.service..." systemctl --user restart rio.service
     fi
 
+    _rio_set_status "success"
     printf '\n  \033[1;32m✓\033[0m Rio Shell updated to \033[1m%s\033[0m (stable · zenyxsa/Rio-shell).\n\n' "$remote_sha"
 }
 
