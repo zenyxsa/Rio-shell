@@ -29,13 +29,22 @@ window-rule {
     default-column-width { proportion 0.66667; }
 }
 
-// Gaming surfaces: avoid client clipping so fullscreen games remain eligible
-// for direct scanout. Keep the global rounded/clipped behavior for normal apps.
+// Gaming surfaces: force true fullscreen and disable rounding/clipping/borders
+// so Steam and outside games stay clean with direct scanout and no bar/dock overlap.
 window-rule {
-    match app-id=r#"^(gamescope|steam_app_[0-9]+|dota2|lutris|net\.lutris\..*|heroic|com\.heroicgameslauncher\.hgl|org\.prismlauncher\.PrismLauncher|minecraft|wine|wine64)$"#
+    match app-id=r#"(?i)^(gamescope|steam_app_.*|dota2|cs2|lutris|net\.lutris\..*|heroic|com\.heroicgameslauncher\.hgl|org\.prismlauncher\.PrismLauncher|minecraft|wine|wine64|proton.*|bottles|com\.usebottles\.bottles|sober|org\.vinegarhq\.Sober|retroarch|org\.libretro\.RetroArch|pcsx2|rpcs3|dolphin-emu|cemu|ryujinx|yuzu|osu!?|factorio|terraria|celeste|hollow_knight|.*-Win64-Shipping.*|.*\.exe)$"#
 
+    open-fullscreen true
     geometry-corner-radius 0
     clip-to-geometry false
+    draw-border-with-background false
+    opacity 1.0
+    border { off; }
+    focus-ring { off; }
+    shadow { off; }
+    background-effect {
+        blur false
+    }
 }
 
 // Dim unfocused windows slightly for visual hierarchy.

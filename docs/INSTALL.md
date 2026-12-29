@@ -7,8 +7,8 @@ Rio installs with one script. Arch is the main target. Void Linux (glibc and run
 Run these in a terminal:
 
 ```bash
-git clone https://github.com/zenyxsa/Rio-Shell.git
-cd inir
+git clone https://github.com/zenyxsa/Rio-shell.git
+cd Rio-shell
 ./setup install
 ```
 
@@ -18,7 +18,7 @@ When it finishes, restart the computer. Logging out is not enough, because the s
 
 On first login, Rio opens a five-step welcome after the desktop appears. Choose a language and a desktop family, or turn on **Reduce animations** before continuing. The next steps adapt to that family. **Preview** shows the live desktop. Click anywhere or press Escape to return to setup.
 
-The last page lets you revisit choices or open an app launcher, Settings or the shortcut list. **Skip setup** keeps the choices you made and uses the recommended settings for the remaining steps. Run `inir welcome` to revisit setup. Reopening it and skipping leaves your existing settings in place.
+The last page lets you revisit choices or open an app launcher, Settings or the shortcut list. **Skip setup** keeps the choices you made and uses the recommended settings for the remaining steps. Run `rio welcome` to revisit setup. Reopening it and skipping leaves your existing settings in place.
 
 Another shell already installed, such as Noctalia, DankMaterialShell or Caelestia, can stay. Rio runs on its own runtime and config, so the installer only offers to remove it, and `-y` keeps it. Keep the two in different sessions: if that shell lives on Umbriel, answer **Niri only** when the installer asks where Rio runs (it is the default then), and Umbriel keeps its shell as it is.
 
@@ -37,14 +37,14 @@ AerynOS uses the same command. Setup installs everything AerynOS packages with m
 ## Ubuntu 26.04
 
 Ubuntu 26.04 never had a working 2.33 install, so there is nothing to update: start with a fresh install
-(`git clone https://github.com/zenyxsa/Rio-Shell && cd Rio-Shell && ./setup install`) instead of `rio update`.
+(`git clone https://github.com/zenyxsa/Rio-shell.git && cd Rio-shell && ./setup install`) instead of `rio update`.
 
 ## Other distros by hand
 
 If your distro has no automated path, install the packages yourself, then skip setup's dependency step:
 
 1. Install `niri`, `quickshell`, `syntax-highlighting`, `kirigami`, `kdialog`, `wl-clipboard`, `cliphist`, `grim`, `slurp`, and PipeWire with WirePlumber. The [Packages](PACKAGES.md) page has the full list.
-2. From the cloned `inir` folder, run `./setup install --skip-deps`.
+2. From the cloned `Rio-shell` folder, run `./setup install --skip-deps`.
 3. Restart the computer.
 
 ## Did it work?
@@ -57,4 +57,4 @@ After the restart you should see the bar at the top. Then try these:
 - Super+V opens clipboard history.
 - Super+Shift+S opens the region tools.
 
-If something is wrong, `inir doctor` checks the install and fixes what it can. `inir logs` shows why the shell did not start.
+If something is wrong, `rio doctor` checks the install and fixes what it can. `rio logs` shows why the shell did not start.

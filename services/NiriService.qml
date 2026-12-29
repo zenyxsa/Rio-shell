@@ -1301,10 +1301,12 @@ Singleton {
         const ws = root.workspaces?.[win.workspace_id]
         const out = ws ? root.outputs?.[ws.output] : null
         const logical = out?.logical
-        if (logical && nWin[0] >= logical.width && nWin[1] >= logical.height)
+        if (logical && nWin[0] >= logical.width - 4 && nWin[1] >= logical.height - 4)
             return
         const aid = String(win.app_id ?? "").toLowerCase()
-        if (/^(gamescope|steam_app_|dota2|cs2|lutris|heroic|minecraft|wine)/.test(aid))
+        const title = String(win.title ?? "").toLowerCase()
+        if (/(gamescope|steam_app_|dota2|cs2|lutris|heroic|prismlauncher|minecraft|wine|proton|sober|bottles|retroarch|pcsx2|rpcs3|dolphin-emu|cemu|ryujinx|yuzu|osu!?|factorio|terraria|celeste|hollow_knight|shipping\.exe|\.exe$)/.test(aid)
+            || aid === "steam" && title.includes("big picture"))
             return
         const now = Date.now()
         if ((root._maxToEdgesCooldown[win.id] ?? 0) > now)
