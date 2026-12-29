@@ -324,6 +324,51 @@ Singleton {
         }
     }
 
+    // Independent fallback config writer when inir-accel is unavailable or fails
+    // on a fresh device (prevents every visualizer from staying permanently silent).
+    function _fallbackCavaConfig(bars: int): string {
+        const ch = root.cfgStereo ? "stereo" : "mono"
+        return "[general]\n"
+            + "framerate = " + Math.max(1, Math.min(144, root.cfgFramerate)) + "\n"
+            + "bars = " + Math.max(2, bars) + "\n"
+            + "sensitivity = " + Math.max(10, Math.min(500, root.cfgSensitivity)) + "\n"
+            + "autosens = 1\n\n"
+            + "[input]\n"
+            + "method = " + (root._usePulseFallback ? "pulse" : "pipewire") + "\n"
+            + "source = auto\n\n"
+            + "[output]\n"
+            + "method = raw\n"
+            + "raw_target = /dev/stdout\n"
+            + "data_format = ascii\n"
+            + "ascii_max_range = 1000\n"
+            + "channels = " + ch + "\n"
+    }
+    property bool _usePulseFallback: false
+    property bool _usedFallbackConfig: false
+
+    Process {
+        id: fallbackConfigWriter
+        running: false
+        onExited: (code, status) => {
+            if (code === 0 && root.active) {
+                root._sourceUnavailable = false
+                root._usedFallbackConfig = true
+                root._processBars = root._generationBars
+                cavaProc.running = true
+            } else if (root.active) {
+                console.warn("[CavaService] Failed to write fallback cava config")
+                root._invalidateSource()
+            }
+        }
+    }
+
+    function _startWithFallbackConfig(): void {
+        const cfg = root._fallbackCavaConfig(root._generationBars)
+        root._processConfig = cfg
+        fallbackConfigWriter.command = ["sh", "-c", "printf '%s' \"$1\" > \"$2\"", "sh", cfg, root.configPath]
+        fallbackConfigWriter.running = true
+    }
+
     Process {
         id: configGen
         running: false
@@ -339,7 +384,8 @@ Singleton {
             } else if (code === 0 && root.active) {
                 const prefix = "CAVA_CONFIG\n"
                 if (!configOutput.text.startsWith(prefix + "[general]\n")) {
-                    root._invalidateSource()
+                    // Use independent fallback instead of leaving visualizers silent.
+                    root._startWithFallbackConfig()
                     return
                 }
                 const nextConfig = configOutput.text.slice(prefix.length)
@@ -351,12 +397,14 @@ Singleton {
                     return
                 }
                 root._sourceUnavailable = false
+                root._usedFallbackConfig = false
                 root._processConfig = nextConfig
                 root._processBars = root._generationBars
                 cavaProc.running = true
             } else if (root.active) {
-                // A missing or filtered source must never retain the old capture.
-                root._invalidateSource()
+                // inir-accel missing or failed on this device — fall back to direct
+                // pipewire/pulse cava config so visualizers work independently.
+                root._startWithFallbackConfig()
             }
         }
     }
@@ -368,6 +416,13 @@ Singleton {
         // A source that goes away (the one stream captured beside a filtered app, an unplugged sink) ends cava
         // instead of PipeWire relinking it to the microphone; the exit re-resolves the source.
         environment: ({ PIPEWIRE_PROPS: "{ node.dont-reconnect = true }" })
+        onExited: (code, status) => {
+            if (code !== 0 && root._usedFallbackConfig && !root._usePulseFallback && root.active) {
+                // Retry once with PulseAudio backend if PipeWire input failed.
+                root._usePulseFallback = true
+                root._startWithFallbackConfig()
+            }
+        }
         onRunningChanged: {
             if (!running) {
                 if (root._pendingRestart && root.active) {

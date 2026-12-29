@@ -145,6 +145,10 @@ if [[ -f "$INSTALL_DIR/assets/systemd/rio.service" ]] && command -v systemctl >/
     fi
 fi
 
+if ! command -v cava >/dev/null 2>&1; then
+    say "Note: 'cava' is not installed — audio visualizers need cava (e.g. sudo pacman -S cava)."
+fi
+
 case ":${PATH}:" in
     *":${BIN_DIR}:"*) ;;
     *) say "Note: add $BIN_DIR to your PATH to run 'rio' from any terminal." ;;
