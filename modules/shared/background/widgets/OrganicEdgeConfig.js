@@ -40,9 +40,10 @@ function defaultValues(keys) {
 }
 
 var compositionPresets = [
-    {name: "Horizon", icon: "horizontal_rule", description: "A broad lower ribbon with quiet tapered ends",
-        values: {edges: ["bottom"], span: 88, position: 50, depth: 188, taper: 18,
-            joinMode: "auto", cornerBlend: 55}},
+    {name: "Horizon", icon: "horizontal_rule", description: "A luminous lower horizon wave with balanced tapered ends",
+        values: {edges: ["bottom"], span: 96, position: 50, depth: 220, taper: 12,
+            joinMode: "auto", cornerBlend: 55, opacity: 100, bodyOpacity: 46,
+            crestStrength: 122, glow: 78, glowSpread: 68, thickness: 28}},
     {name: "Twin Rails", icon: "view_week", description: "Balanced vertical rails with independent motion",
         values: {edges: ["left", "right"], span: 86, position: 50, depth: 190, taper: 20,
             joinMode: "separate", cornerBlend: 44}},
@@ -79,14 +80,14 @@ var materialPresets = [
 ]
 
 var scenePresets = [
-    {name: "Quiet Horizon", icon: "water", description: "Soft adaptive ribbon that remains composed when the room is quiet",
-        values: {edges: ["bottom"], span: 90, position: 50, depth: 182, taper: 20, joinMode: "auto",
+    {name: "Quiet Horizon", icon: "water", description: "Luminous adaptive horizon ribbon with rich depth and soft glow",
+        values: {edges: ["bottom"], span: 96, position: 50, depth: 220, taper: 12, joinMode: "auto",
             cornerBlend: 55, style: "silk", shape: "ribbon", palette: "adaptive", colorMode: "flow",
-            effectMode: "shimmer", effectStrength: 24, thickness: 19, detail: 30, bodyOpacity: 18,
-            crestStrength: 86, glow: 38, glowSpread: 44, sensitivity: 66, audioRange: 70, pulse: 58,
-            beatGlow: 46, transientStrength: 58, bassDrive: 72, trebleDrive: 68, attack: 78, release: 62,
-            compression: 10, smoothing: 4, frequencyProfile: "flat", motionSpeed: 66, idleMotion: 9,
-            flowDirection: "clockwise", idleMode: "ambient", restPresence: 66, opacity: 92}},
+            effectMode: "shimmer", effectStrength: 52, thickness: 28, detail: 48, bodyOpacity: 46,
+            crestStrength: 122, glow: 78, glowSpread: 68, sensitivity: 82, audioRange: 88, pulse: 84,
+            beatGlow: 78, transientStrength: 82, bassDrive: 96, trebleDrive: 88, attack: 96, release: 76,
+            compression: 14, smoothing: 3, frequencyProfile: "flat", motionSpeed: 76, idleMotion: 16,
+            flowDirection: "clockwise", idleMode: "ambient", restPresence: 82, opacity: 100}},
     {name: "Aurora Rails", icon: "flare", description: "Two fine rails: bass bends the field, treble lights the threads",
         values: {edges: ["left", "right"], span: 100, position: 50, depth: 198, taper: 8,
             joinMode: "separate", cornerBlend: 45, style: "aurora", shape: "filament", palette: "wallpaper",
@@ -152,13 +153,13 @@ var scenePresets = [
 ]
 
 var legacyPresets = [
-    {name: "Silk Horizon", icon: "waves", description: "Elegant music ribbon along the lower edge",
+    {name: "Silk Horizon", icon: "waves", description: "Vibrant luminous music ribbon along the lower edge",
         values: {style: "silk", shape: "ribbon", palette: "adaptive", colorMode: "flow", effectMode: "shimmer", joinMode: "auto",
-            effectStrength: 44, edges: ["bottom"], span: 88, depth: 184, thickness: 21, taper: 18,
-            detail: 46, bodyOpacity: 24, crestStrength: 98, glow: 48, glowSpread: 48,
-            audioRange: 82, sensitivity: 76, pulse: 90, beatGlow: 62, transientStrength: 92,
-            bassDrive: 86, trebleDrive: 76, attack: 112, release: 78, compression: 14,
-            motionSpeed: 84, idleMotion: 16, opacity: 92, colorSpeed: 30}},
+            effectStrength: 54, edges: ["bottom"], span: 96, depth: 215, thickness: 26, taper: 12,
+            detail: 50, bodyOpacity: 44, crestStrength: 120, glow: 74, glowSpread: 64,
+            audioRange: 88, sensitivity: 84, pulse: 96, beatGlow: 76, transientStrength: 94,
+            bassDrive: 94, trebleDrive: 86, attack: 112, release: 78, compression: 14,
+            motionSpeed: 84, idleMotion: 18, opacity: 100, colorSpeed: 32}},
     {name: "Aurora Rails", icon: "flare", description: "Two luminous rails with airy high-frequency motion",
         values: {style: "aurora", shape: "filament", palette: "wallpaper", colorMode: "spectrum", effectMode: "echo", joinMode: "auto",
             effectStrength: 54, edges: ["left", "right"], span: 100, depth: 224, thickness: 18,
