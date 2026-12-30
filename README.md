@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/zenyxsa/Rio-shell/releases"><img src="https://img.shields.io/badge/release-v3.2.1-b4a0ff?style=flat-square&labelColor=3d3d42" alt="Release v3.2.1"></a>
+  <a href="https://github.com/zenyxsa/Rio-shell/releases"><img src="https://img.shields.io/badge/release-v1.1.3-b4a0ff?style=flat-square&labelColor=3d3d42" alt="Release v1.1.3"></a>
   <img src="https://img.shields.io/badge/Linux-Wayland-2f81f7?style=flat-square&labelColor=3d3d42" alt="Linux Wayland">
   <img src="https://img.shields.io/badge/compositors-Niri%20%7C%20Umbriel-7aa2f7?style=flat-square&labelColor=3d3d42" alt="Niri | Umbriel">
   <img src="https://img.shields.io/badge/built%20with-Quickshell%20%26%20Qt6-41cd52?style=flat-square&labelColor=3d3d42" alt="Built with Quickshell and Qt6">

@@ -2398,6 +2398,15 @@ Scope {
                 screenName: modelData?.name ?? ""
             }
 
+            BottomBarsVisualizer {
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.bottom: parent.bottom
+                height: 232
+                z: 19
+                screenName: bgRoot.screenName
+            }
+
             // Live snips on this desktop: here, not in a layer of their own, because niri stacks this window over any
             // later Bottom layer and it takes the pointer everywhere.
             Loader {

@@ -6,7 +6,7 @@
 # Safe to remove with: sudo pacman -R inir-deps
 
 pkgname=inir-deps
-pkgver=3.2.1
+pkgver=1.1.3
 pkgrel=2
 pkgdesc='Rio desktop shell - dependency tracker (meta-package)'
 url='https://github.com/zenyxsa/Rio-Shell'

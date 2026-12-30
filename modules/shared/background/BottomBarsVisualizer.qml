@@ -9,10 +9,12 @@ import qs.modules.common
 import qs.modules.common.widgets
 
 // Real vertical equalizer bars ("Bars") and stacked LED segments ("LED") along
-// the bottom edge, automatically skipping the center Dock zone, sitting behind
-// apps, and pausing when a window is open on the focused workspace.
-PanelWindow {
+// the bottom edge, rendered directly inside Background.qml (same surface as
+// wallpaper and widgets) so Niri never stacks quickshell:background over it on
+// boot or restart.
+Item {
     id: root
+    property string screenName: ""
 
     readonly property var organic: Config.options?.background?.edgeWidgets?.organic ?? ({})
     readonly property string shapeKey: String(root.organic?.shape ?? "")
@@ -34,26 +36,12 @@ PanelWindow {
         && Number(root.organic?.opacity ?? 0) === 0
         && Array.from(root.organic?.edges ?? []).includes("bottom")
         && !(Appearance._gameModeActive ?? false)
+        && !(GameMode.visualizersSuppressed ?? false)
         && !(GlobalStates.screenLocked ?? false)
         && !root.windowObscured
 
     visible: root.wanted
-    color: "transparent"
-    exclusiveZone: 0
-    // Ignore panel/chassis reservation zones so this overlay always spans the
-    // full output width (0..screenWidth) and stays centered on the Dock.
-    WlrLayershell.exclusionMode: ExclusionMode.Ignore
-    WlrLayershell.layer: WlrLayer.Bottom
-    WlrLayershell.namespace: "rio:bottom-bars"
-    WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
-    mask: Region {}
-
-    anchors {
-        left: true
-        right: true
-        bottom: true
-    }
-    implicitHeight: 232
+    enabled: false
 
     readonly property int ledSegments: 12
     readonly property int baseDockClearHalf: 230
@@ -81,7 +69,7 @@ PanelWindow {
     readonly property int dockClearHalf: {
         const state = root._irisState
         if (!state) return root.baseDockClearHalf
-        const name = root.screen?.name ?? ""
+        const name = root.screenName
         const shapes = state.dockBody?.[name] ?? []
         for (let i = 0; i < shapes.length; i++) {
             const s = shapes[i]

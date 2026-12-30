@@ -841,11 +841,6 @@ ShellRoot {
     }
 
     LazyLoader {
-        active: Config.ready && GlobalStates.deferredPanelsReady
-        source: "modules/shared/background/BottomBarsVisualizer.qml"
-    }
-
-    LazyLoader {
         active: Config.ready
             && (Config.options?.panelFamily ?? "iris") === "ii"
             && !root.iiAltSwitcherNoVisual

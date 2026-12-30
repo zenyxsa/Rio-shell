@@ -173,7 +173,7 @@ QtObject {
     readonly property string apiBase: "https://wallhaven.cc/api/v1"
     readonly property string apiSearchEndpoint: apiBase + "/search"
 
-    readonly property string catalogUserAgent: "Rio-Shell/3.2.1 (https://github.com/zenyxsa/Rio-Shell)"
+    readonly property string catalogUserAgent: "Rio-Shell/1.1.3 (https://github.com/zenyxsa/Rio-Shell)"
     // Donmai requires an identifying agent for its media CDN too. Qt Image
     // cannot attach that header per request; share a bounded, lazy local
     // download queue across every picker instead of retrying rejected URLs.
