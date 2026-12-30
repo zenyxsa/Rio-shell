@@ -29,6 +29,20 @@ window-rule {
     default-column-width { proportion 0.66667; }
 }
 
+// Screen-share floating indicator bars (e.g. Meet/Chromium "is sharing your screen."):
+// keep them out of the screencast itself, non-intrusive, and unfocused.
+window-rule {
+    match title=r#"(?i)(is sharing (your screen|a window|a tab)|screen sharing)"#
+
+    open-floating true
+    open-focused false
+    block-out-from "screencast"
+    default-floating-position x=0 y=12 relative-to="bottom"
+    border { off; }
+    focus-ring { off; }
+    shadow { off; }
+}
+
 // Gaming surfaces: force true fullscreen and disable rounding/clipping/borders
 // so Steam and outside games stay clean with direct scanout and no bar/dock overlap.
 window-rule {
