@@ -1149,6 +1149,32 @@ Singleton {
         }
     }
 
+    property var _hiddenShareBars: ({})
+
+    // Chromium/Electron's "Hide" button on the screen-share bar sends
+    // xdg_toplevel::set_minimized, which Niri 26.04 drops with no IPC event.
+    // Auto-stash the bar to an empty workspace so it stays completely hidden
+    // without interrupting the active screen share.
+    function _autoHideScreenShareBar(win) {
+        if (!root.actionReady || !win || !win.is_floating)
+            return
+        const title = String(win.title ?? "")
+        if (!/(is sharing (your screen|a window|a tab)|screen sharing)/i.test(title))
+            return
+        if (root._hiddenShareBars[win.id])
+            return
+        const next = Object.assign({}, root._hiddenShareBars)
+        next[win.id] = true
+        root._hiddenShareBars = next
+        const allWs = root.allWorkspaces ?? []
+        const occupied = new Set((root.windows ?? []).map(w => w.workspace_id))
+        const empty = allWs.filter(ws => !occupied.has(ws.id)).sort((a, b) => (b.idx ?? 0) - (a.idx ?? 0))[0]
+        if (empty && empty.id !== win.workspace_id)
+            moveWindowToWorkspaceById(win.id, empty.id, false)
+        else
+            moveWindowToWorkspace(win.id, 9, false)
+    }
+
     function handleWindowOpenedOrChanged(data) {
         if (!data.window)
             return
@@ -1169,6 +1195,9 @@ Singleton {
         }
         
         scheduleWindowsUpdate(updatedWindows)
+
+        if (existingIndex < 0)
+            root._autoHideScreenShareBar(window)
 
         // New window opened -- check if workspace needs un-maximize or maximize
         if (existingIndex < 0 && window.workspace_id !== undefined) {
