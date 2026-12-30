@@ -18,24 +18,17 @@ PanelWindow {
     readonly property string shapeKey: String(root.organic?.shape ?? "")
     readonly property bool isBarsMode: root.shapeKey === "cells"
     readonly property bool isLedMode: root.shapeKey === "ribbon"
-    readonly property bool windowObscured: {
-        const wsId = String(NiriService.focusedWorkspaceId ?? "")
-        if (!wsId) return false
-        const wins = NiriService.windows ?? []
-        for (let i = 0; i < wins.length; i++) {
-            if (String(wins[i]?.workspace_id ?? "") === wsId) return true
-        }
-        return false
-    }
-
+    // Always stay shown on the Bottom layer (strictly behind apps) so restarts
+    // and fresh starts never hide the Edge Wave until switching workspaces;
+    // only suppress during lockscreen, game mode, or fullscreen windows.
     readonly property bool wanted: Boolean(root.organic?.enable ?? false)
         && String(Config.options?.iris?.surround?.music ?? "widget") === "widget"
         && (root.isBarsMode || root.isLedMode)
         && Number(root.organic?.opacity ?? 0) === 0
         && Array.from(root.organic?.edges ?? []).includes("bottom")
         && !(Appearance._gameModeActive ?? false)
+        && !(GameMode.visualizersSuppressed ?? false)
         && !(GlobalStates.screenLocked ?? false)
-        && !root.windowObscured
 
     visible: root.wanted
     color: "transparent"

@@ -841,7 +841,7 @@ ShellRoot {
     }
 
     LazyLoader {
-        active: Config.ready && GlobalStates.deferredPanelsReady
+        active: Config.ready
         source: "modules/shared/background/BottomBarsVisualizer.qml"
     }
 
