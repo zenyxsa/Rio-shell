@@ -94,20 +94,20 @@ show_modification_summary() {
     if [[ -n "$mod_files_str" ]]; then
         mod_count=$(echo "$mod_files_str" | grep -c .)
         tui_subtitle "Modified files (${mod_count}):"
-        echo "$mod_files_str" | head -8 | while read -r f; do
+        while read -r f; do
             [[ -n "$f" ]] && echo "    $f"
-        done
-        [[ $mod_count -gt 8 ]] && tui_dim "    ... and $((mod_count - 8)) more"
+        done < <(head -n 8 <<<"$mod_files_str")
+        if [[ $mod_count -gt 8 ]]; then tui_dim "    ... and $((mod_count - 8)) more"; fi
     fi
 
     if [[ -n "$add_files_str" ]]; then
         add_count=$(echo "$add_files_str" | grep -c .)
         echo ""
         tui_subtitle "Files you added (${add_count}):"
-        echo "$add_files_str" | head -5 | while read -r f; do
+        while read -r f; do
             [[ -n "$f" ]] && echo "    $f"
-        done
-        [[ $add_count -gt 5 ]] && tui_dim "    ... and $((add_count - 5)) more"
+        done < <(head -n 5 <<<"$add_files_str")
+        if [[ $add_count -gt 5 ]]; then tui_dim "    ... and $((add_count - 5)) more"; fi
     fi
 }
 

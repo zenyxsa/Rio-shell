@@ -65,7 +65,9 @@ _rio_spin() {
         printf '\r  \033[1;32m✓\033[0m %s\033[K\n' "$label"
     else
         printf '\r  \033[1;31m✗\033[0m %s\033[K\n' "$label"
-        [[ -s "$log_tmp" ]] && sed 's/^/      /' "$log_tmp" >&2
+        if [[ -s "$log_tmp" ]]; then
+            sed 's/^/      /' "$log_tmp" >&2
+        fi
     fi
     rm -f "$log_tmp"
     return "$rc"
@@ -176,7 +178,9 @@ EOF
     fi
 
     local ver="unknown"
-    [[ -f "$repo/VERSION" ]] && ver="$(tr -d '[:space:]' < "$repo/VERSION")"
+    if [[ -f "$repo/VERSION" ]]; then
+        ver="$(tr -d '[:space:]' < "$repo/VERSION" 2>/dev/null || echo "unknown")"
+    fi
 
     printf '\n\033[1;35m  ╭────────────────────────────────────────────────╮\033[0m\n'
     printf '\033[1;35m  │\033[0m   \033[1mRio Shell %s\033[0m · %s · zenyxsa/Rio-shell   \033[1;35m│\033[0m\n' "$ver" "$RIO_CHANNEL"
@@ -261,8 +265,17 @@ EOF
         fi
     fi
 
+    # Re-exec the freshly pulled updater once so sync/restart always uses the newest logic.
+    if [[ "${RIO_UPDATED_SELF:-0}" != "1" && -f "$repo/scripts/rio" ]]; then
+        exec env RIO_UPDATED_SELF=1 RIO_REPO_ROOT="$repo" bash "$repo/scripts/rio" update --sync
+    fi
+
     _rio_set_status "progress:3:4:Syncing runtime files..."
-    _rio_sync_runtime "$repo"
+    if ! _rio_sync_runtime "$repo"; then
+        _rio_set_status "failed"
+        printf '\n  \033[1;31m✗\033[0m Runtime sync failed. Run \033[1mrio doctor\033[0m to inspect.\n\n' >&2
+        return 1
+    fi
     rm -f "$CACHE_FILE"
 
     if systemctl --user is-enabled rio.service >/dev/null 2>&1 || systemctl --user is-active rio.service >/dev/null 2>&1; then

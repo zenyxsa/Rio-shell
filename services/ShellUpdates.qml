@@ -390,8 +390,9 @@ Singleton {
         const rioBin = Quickshell.shellPath("scripts/rio")
         const updateCommand = useTerminal
             ? ["/usr/bin/env", "RIO_REPO_ROOT=" + repoDir, "bash", "-c",
-                "bash \"$1\" update; rc=$?; printf '\\n'; if [ $rc -eq 0 ]; then printf 'Press Enter to close...'; else printf 'Update stopped (exit %d). Press Enter to close...' $rc; fi; read -r _", "--", rioBin]
-            : ["/usr/bin/env", "RIO_REPO_ROOT=" + repoDir, "bash", rioBin, "update"]
+                "script=\"$1\"; [ -f \"$RIO_REPO_ROOT/scripts/rio\" ] && script=\"$RIO_REPO_ROOT/scripts/rio\"; bash \"$script\" update; rc=$?; printf '\\n'; if [ $rc -eq 0 ]; then printf 'Press Enter to close...'; else printf 'Update stopped (exit %d). Press Enter to close...' $rc; fi; read -r _", "--", rioBin]
+            : ["/usr/bin/env", "RIO_REPO_ROOT=" + repoDir, "bash", "-c",
+                "script=\"$1\"; [ -f \"$RIO_REPO_ROOT/scripts/rio\" ] && script=\"$RIO_REPO_ROOT/scripts/rio\"; exec bash \"$script\" update", "--", rioBin]
 
         if (useTerminal) {
             // First token of the configured terminal command (e.g. "kitty -1" -> "kitty").
