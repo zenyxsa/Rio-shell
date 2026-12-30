@@ -135,6 +135,13 @@ AbstractBackgroundWidget {
     Loader {
         anchors.fill: parent
         active: !root.familyFaced
+        readonly property bool shouldShow: GlobalStates.widgetEditMode || (root.hasPlayer && root.isPlaying)
+        visible: shouldShow || opacity > 0.005
+        opacity: shouldShow ? 1.0 : 0.0
+        Behavior on opacity {
+            enabled: root.animationsActive
+            NumberAnimation { duration: 300; easing.type: Easing.OutCubic }
+        }
         sourceComponent: Item {
             id: materialFace
             opacity: (!root.hasPlayer && root.idleFade && !GlobalStates.widgetEditMode) ? 0.25 : 1.0
