@@ -5,16 +5,21 @@
 <h1 align="center">Rio Shell</h1>
 
 <p align="center">
-  A sleek, independently maintained Linux desktop shell for <b>Niri</b> and <b>Umbriel</b>.<br>
-  Experimental support for <b>Hyprland</b> and <b>Jay</b>.
+  <strong>A sleek, independently maintained Linux desktop shell — GPU-rendered in Quickshell &amp; Qt6 for Niri &amp; Umbriel.</strong>
 </p>
 
 <p align="center">
-  <b>Brand:</b> ZenyxSA &nbsp;·&nbsp;
-  <b>Maintainer:</b> <a href="https://github.com/zenyxsa">zenyxsa</a> &nbsp;·&nbsp;
-  <b>License:</b> <a href="LICENSE">GPL-3.0</a> &nbsp;·&nbsp;
-  <b>Compositors:</b> Niri · Umbriel · Hyprland · Jay &nbsp;·&nbsp;
-  <b>Issues:</b> <a href="https://github.com/zenyxsa/Rio-shell/issues">Open Tracker</a>
+  <a href="https://github.com/zenyxsa/Rio-shell/releases"><img src="https://img.shields.io/badge/release-v3.2.1-b4a0ff?style=flat-square&labelColor=3d3d42" alt="Release v3.2.1"></a>
+  <img src="https://img.shields.io/badge/Linux-Wayland-2f81f7?style=flat-square&labelColor=3d3d42" alt="Linux Wayland">
+  <img src="https://img.shields.io/badge/compositors-Niri%20%7C%20Umbriel-7aa2f7?style=flat-square&labelColor=3d3d42" alt="Niri | Umbriel">
+  <img src="https://img.shields.io/badge/built%20with-Quickshell%20%26%20Qt6-41cd52?style=flat-square&labelColor=3d3d42" alt="Built with Quickshell and Qt6">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-2ecc71?style=flat-square&labelColor=3d3d42" alt="License GPL-3.0"></a>
+  <a href="https://github.com/zenyxsa"><img src="https://img.shields.io/badge/by-ZenyxSA-f472b6?style=flat-square&labelColor=3d3d42" alt="By ZenyxSA"></a>
+</p>
+
+<p align="center">
+  Experimental support for <b>Hyprland</b> and <b>Jay</b> &nbsp;·&nbsp;
+  <a href="https://github.com/zenyxsa/Rio-shell/issues">Issues</a>
 </p>
 
 <p align="center">
