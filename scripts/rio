@@ -212,7 +212,9 @@ EOF
         fi
         printf '  \033[1;32m✓\033[0m Rio Shell is up to date (\033[1m%s\033[0m).\n' "$local_sha"
         if ((force_sync)) || [[ -n "$rt_sha" && "$rt_sha" != "$local_sha" && "$check_only" -eq 0 ]]; then
-            [[ "$rt_sha" != "$local_sha" ]] && printf '  \033[36m→\033[0m Syncing runtime (\033[2m%s\033[0m → \033[1m%s\033[0m)...\n' "$rt_sha" "$local_sha"
+            if [[ "$rt_sha" != "$local_sha" ]]; then
+                printf '  \033[36m→\033[0m Syncing runtime (\033[2m%s\033[0m → \033[1m%s\033[0m)...\n' "$rt_sha" "$local_sha"
+            fi
             _rio_set_status "progress:3:4:Syncing runtime files..."
             _rio_sync_runtime "$repo"
             rm -f "$CACHE_FILE"
@@ -229,7 +231,7 @@ EOF
     local ahead behind
     read -r ahead behind <<<"$(git -C "$repo" rev-list --left-right --count "HEAD...origin/$RIO_BRANCH")"
     printf '\n  \033[1;35m•\033[0m Update available: \033[2m%s\033[0m → \033[1m%s\033[0m (%s commit(s))\n' "$local_sha" "$remote_sha" "$behind"
-    git -C "$repo" log --oneline "HEAD..origin/$RIO_BRANCH" | head -n 8 | sed 's/^/      /'
+    git -C "$repo" log --oneline -n 8 "HEAD..origin/$RIO_BRANCH" | sed 's/^/      /'
     printf '\n'
 
     if ((check_only)); then
