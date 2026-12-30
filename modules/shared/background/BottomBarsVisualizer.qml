@@ -28,16 +28,14 @@ PanelWindow {
         return false
     }
 
-    // Keep the Bottom-layer surface mounted immediately on boot/restart so switching
-    // workspaces isn't required; only hide on lockscreen, game mode, or fullscreen.
     readonly property bool wanted: Boolean(root.organic?.enable ?? false)
         && String(Config.options?.iris?.surround?.music ?? "widget") === "widget"
         && (root.isBarsMode || root.isLedMode)
         && Number(root.organic?.opacity ?? 0) === 0
         && Array.from(root.organic?.edges ?? []).includes("bottom")
         && !(Appearance._gameModeActive ?? false)
-        && !(GameMode.visualizersSuppressed ?? false)
         && !(GlobalStates.screenLocked ?? false)
+        && !root.windowObscured
 
     visible: root.wanted
     color: "transparent"
@@ -97,7 +95,7 @@ PanelWindow {
 
     CavaProcess {
         id: cava
-        active: root.wanted && root.visible && !root.windowObscured && !(GameMode.visualizersSuppressed ?? false)
+        active: root.wanted && root.visible
         sampleCount: 64
     }
 
