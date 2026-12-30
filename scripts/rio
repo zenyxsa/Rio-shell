@@ -83,7 +83,9 @@ _rio_progress_bar() {
     bar_done="${bar_done// /█}"
     bar_left="${bar_left// /░}"
     printf '\r  \033[1;35m%s\033[0m\033[2m%s\033[0m \033[1m%3d%%\033[0m  %s\033[K' "$bar_done" "$bar_left" "$pct" "$label"
-    (( cur >= total )) && printf '\n'
+    if (( cur >= total )); then
+        printf '\n'
+    fi
 }
 
 _rio_sync_runtime() {
@@ -115,7 +117,9 @@ _rio_sync_runtime() {
         _rio_spin "Extracting bundled Rio plugins (iris + prism)..." tar -xzf "$repo/assets/rio-plugins.tar.gz" -C "$data_dir/plugins"
         local p
         for p in iris prism; do
-            [[ -d "$data_dir/plugins/$p" ]] && ln -sfn "$data_dir/plugins/$p" "$target/modules/$p"
+            if [[ -d "$data_dir/plugins/$p" ]]; then
+                ln -sfn "$data_dir/plugins/$p" "$target/modules/$p"
+            fi
         done
         printf 'iris\nprism\n' > "$data_dir/plugins.list"
         printf 'iris\nprism\n' > "$target/plugins.list"
