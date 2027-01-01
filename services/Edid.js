@@ -64,14 +64,14 @@ function rangeOf(bytes) {
 }
 
 function parse(buffer) {
-    const bytes = new Uint8Array(buffer ?? new ArrayBuffer(0))
+    const bytes = new Uint8Array(buffer ? buffer : new ArrayBuffer(0))
     if (!usable(bytes)) return null
     const said = { freesync: null, hdmi: null, pq: false, hlg: false, peak: 0, deep: 8 }
     for (let base = 128; base + 128 <= bytes.length; base += 128)
         if (bytes[base] === 0x02 && bytes[base + 1] >= 3 && bytes[base + 2] >= 4) readCta(said, bytes, base)
     const coded = bytes[18] === 1 && bytes[19] >= 4 && (bytes[20] & 0x80) !== 0 ? (bytes[20] >> 4) & 7 : 0
     const range = rangeOf(bytes)
-    const vrr = said.freesync ?? said.hdmi
-    if (vrr && vrr.max === 0) vrr.max = range?.max ?? 0
+    const vrr = said.freesync || said.hdmi
+    if (vrr && vrr.max === 0) vrr.max = range ? range.max : 0
     return { vrr: vrr, range: range, hdr: said.pq, hlg: said.hlg, peak: said.peak, depth: Math.max(said.deep, coded > 0 ? 4 + 2 * coded : 0) }
 }
